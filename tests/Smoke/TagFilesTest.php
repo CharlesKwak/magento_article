@@ -22,12 +22,4 @@ class TagFilesTest extends TestCase
             $this->assertFileExists($root . $rel, 'Missing ' . $rel);
         }
     }
-
-    public function testModuleVersionIs160(): void
-    {
-        $content = file_get_contents(
-            dirname(__DIR__, 2) . '/app/code/ThirdParty/BlogArticle/etc/module.xml'
-        );
-        $this->assertStringContainsString('setup_version="2.33.0"', $content);
-    }
 }

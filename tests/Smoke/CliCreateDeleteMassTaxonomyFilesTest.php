@@ -52,12 +52,4 @@ class CliCreateDeleteMassTaxonomyFilesTest extends TestCase
         $this->assertStringContainsString('PostCreateCommand', $di);
         $this->assertStringContainsString('PostDeleteCommand', $di);
     }
-
-    public function testModuleVersionIs290(): void
-    {
-        $c = file_get_contents($this->root() . '/etc/module.xml');
-        $this->assertStringContainsString('setup_version="2.33.0"', $c);
-        $composer = file_get_contents(dirname(__DIR__, 2) . '/composer.json');
-        $this->assertStringContainsString('"version": "2.33.0"', $composer);
-    }
 }

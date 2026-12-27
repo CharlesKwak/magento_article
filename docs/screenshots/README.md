@@ -1,6 +1,6 @@
 # Storefront preview
 
-Run `php scripts/preview/build.php` from a source checkout with PHP 8.1 or newer and SimpleXML. This builds English and Korean examples of the unreleased journal layout for the Magento Blog Article Module (`thirdparty/module-blog-article`, `ThirdParty_BlogArticle`, released version 2.33.0 for Magento 2.4.x). The preview reads the actual storefront templates, CSS, translated labels and local WebP files. It requires no database, Composer installation or network access.
+Run `php scripts/preview/build.php` from a source checkout with PHP 8.1 or newer and SimpleXML. This builds English and Korean examples of the journal layout for the Magento Blog Article Module (`thirdparty/module-blog-article`, `ThirdParty_BlogArticle`, v2.34.0 for Magento 2.4.x with PHP ≥ 8.1). The preview reads the actual storefront templates, CSS, translated labels and local WebP files. It requires no database, Composer installation or network access.
 
 | Open locally | Contents |
 |---|---|

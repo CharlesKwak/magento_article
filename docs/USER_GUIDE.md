@@ -1,16 +1,15 @@
 # User Guide
 
-How to use **ThirdParty_BlogArticle** after it is installed on Magento 2.
+Use **Content → Blog Posts** to publish articles, connect products and preview buying guides. Review the links in **Blog Content Health** after catalog changes.
 
-Module: `ThirdParty_BlogArticle`  
-Version covered: **2.33.0**
+**Magento Blog Article Module** · `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · 2.34.0 · Magento Open Source or Adobe Commerce 2.4.x · `magento/framework` ^103.0 · PHP ≥ 8.1
 
 For install steps, see [INSTALLATION_GUIDE.md](./INSTALLATION_GUIDE.md).  
 For runtime dependencies and SBOM-style inventory, see [DEPENDENCIES_AND_SBOM.md](./DEPENDENCIES_AND_SBOM.md).
 
 ---
 
-## Development branch (unreleased)
+## Publishing and storefront features
 
 ### How do I keep buying guides current?
 
@@ -82,7 +81,7 @@ This module provides a **database-backed blog post list** with Admin management:
 | GraphQL | `/graphql` (`blogPosts`, `blogPost`) | Public read + search |
 | Widget | **Content → Widgets** | “Blog Article — Recent Posts” |
 
-### What you can do in v2.33.0
+### What you can do in v2.34.0
 
 - Search and page through the storefront blog list; open clean post/category/tag URLs.
 - Post detail: breadcrumbs, reading time, share/copy link, prev/next, clickable tags/category.
@@ -96,6 +95,8 @@ This module provides a **database-backed blog post list** with Admin management:
 - Moderate comments; optional spam protection, email notify, reCAPTCHA, and one-level replies.
 - Integrate via REST or GraphQL (including `submitBlogComment` and admin post mutations).
 - Configure list page size, list SEO meta, sidebar, comments, and media limits per store.
+- Show product cards, compare linked products and offer eligible direct cart additions.
+- Review content health by store, measure consented product activity and request optional AI suggestions.
 
 ### CLI cheat sheet
 
@@ -123,9 +124,9 @@ php bin/magento blogarticle:tag:delete 1 --force
 
 ### CSV import columns
 
-Required: `title`, `content`  
-Optional: `url_key`, `author`, `status`, `excerpt`, `category_id`, `tag_ids`, `store_id`, `published_at`, `meta_title`, `meta_description`, `featured_image`  
-`--update` overwrites rows whose `url_key` already exists.
+Native CSV requires `title` and `content`. Optional columns include `url_key`, `author`, `status`, `excerpt`, `category_id`, `tag_ids`, `product_skus`, `store_id`, `published_at`, `meta_title`, `meta_description` and `featured_image`.
+
+Use `--update` to update rows with matching URL keys. Omit product or tag columns to keep existing links. A blank cell in a supplied column clears those links. Review [import profiles and dry runs](MIGRATION.md) before applying changes.
 
 Export defaults to `var/export/blogarticle_*.csv`. Post export is import-compatible.
 
@@ -151,7 +152,7 @@ Export defaults to `var/export/blogarticle_*.csv`. Post export is import-compati
 
 ### 2.2 Open an article detail page
 
-Preferred clean URL:
+Use a published post's URL key and ID in the examples below. The welcome post starts as a draft on a clean installation.
 
 ```text
 https://<your-store-base-url>/blog/welcome-to-the-blog
@@ -202,10 +203,9 @@ query {
 | `title` | Fully HTML-escaped | Safe against title XSS |
 | `content` | Escaped with an **allow-list** of tags | Only safe subset of HTML is kept |
 
-**Allowed tags in content (v1.1.0):**  
-`p`, `br`, `em`, `strong`, `b`, `i`, `ul`, `ol`, `li`, `a`, `h2`, `h3`, `h4`
+The article body supports `p`, `br`, `em`, `strong`, `b`, `i`, `ul`, `ol`, `li`, `a`, `h2`, `h3`, `h4`, `blockquote`, `code`, `pre`, `figure` and `figcaption`.
 
-Scripts, iframes, and other tags are stripped/escaped by Magento’s escaper.
+The renderer checks `img` sources and attributes separately. Use JPG, JPEG, PNG, GIF, WebP or AVIF images at HTTP(S) URLs or in the Magento media directories `blogarticle/`, `wysiwyg/` or `catalog/product/`. Scripts and iframes are removed.
 
 **Operational guidance**
 
@@ -255,7 +255,8 @@ ACL: `ThirdParty_BlogArticle::posts` (config: `ThirdParty_BlogArticle::config`)
 4. Set **Status** to Enabled or Disabled.
 5. Optional: Featured Image URL, Meta Title, Meta Description, Excerpt, Published At (future = scheduled hide until then).
 6. Enter **Content** (required; basic HTML allowed).
-6. Click **Save Post** or **Save and Continue Edit**.
+7. To feature products, [select them by name or SKU](COMMERCE_GUIDES.md) and put `[blog-products]` in its own paragraph. Without the marker, linked cards appear below the article.
+8. Click **Save Post** or **Save and Continue Edit**.
 
 ### 3.4 Edit a post
 
@@ -281,7 +282,7 @@ Configure under:
 
 **System → Permissions → User Roles → [Role] → Role Resources**
 
-Grant **Blog Posts** (resource id `ThirdParty_BlogArticle::posts`).
+Grant **Blog Posts** (resource id `ThirdParty_BlogArticle::posts`). Check [additional permissions](INSTALLATION_GUIDE.md#73-acl-restricted-admin-roles) for the product picker, reports and editorial assistant.
 
 ---
 
@@ -300,7 +301,7 @@ Table: `thirdparty_blogarticle_post`
 | `creation_time` | timestamp | default now | Created at |
 | `update_time` | timestamp | auto | Updated at |
 
-There is no `store_id`, category, or media field.
+The same table stores `store_id`, `category_id`, `featured_image`, `published_at`, metadata and view counts. Product and tag links have separate tables. See the [database inventory](DEPENDENCIES_AND_SBOM.md#34-database-schema-artifact-data-plane).
 
 ### Sample data patch
 
@@ -309,50 +310,37 @@ On install/upgrade, if the table is empty, two posts are inserted:
 1. *Welcome to the blog*
 2. *Second sample post*
 
-The patch runs once, tracked in Magento `patch_list`, when the post table is empty. Development builds seed drafts. Previously published examples retain their existing status.
+Magento records the patch once in `patch_list`. The new examples are disabled. Previously published examples retain their existing status.
 
-### Optional SQL (advanced)
-
-```sql
-INSERT INTO thirdparty_blogarticle_post (title, content)
-VALUES ('My first article', '<p>Hello from <em>ThirdParty_BlogArticle</em>.</p>');
-
-UPDATE thirdparty_blogarticle_post
-SET title = 'Updated title', content = '<p>Updated body</p>'
-WHERE post_id = 1;
-
-DELETE FROM thirdparty_blogarticle_post WHERE post_id = 1;
-```
-
-Prefer the Admin UI for day-to-day work.
+Use Admin or the module's CLI commands for edits so the module can validate product and tag links.
 
 ---
 
 ## 5. Day-to-day operator checklist
 
 - [ ] Module enabled: `php bin/magento module:status ThirdParty_BlogArticle`
-- [ ] Sample or real posts visible on storefront
+- [ ] Published posts visible in the correct store views, drafts hidden
 - [ ] Operators know **Content → Blog Posts** for CRUD
 - [ ] Admin role has **Blog Posts** ACL if not using full admin
 - [ ] Content HTML stays within allowed tags
-- [ ] Backup before bulk SQL changes in production
+- [ ] Recoverable backup before bulk imports
 
 ---
 
 ## 6. Multi-store / localization notes
 
-| Topic | Behavior in v2.33.0 |
+| Topic | Behavior in v2.34.0 |
 |---|---|
 | Multi-website / store view | Posts may target a store via `store_id` (0/NULL = all views) |
-| Translation of post content | Not supported; store raw title/content per row only |
-| Magento i18n for UI strings | Admin labels use `__()`; no extensive phrase package |
+| Translation of post content | Each post has one title and body. Review optional AI translations before saving separate posts with distinct URL keys for each store view. |
+| Magento i18n for UI strings | The module includes English (`en_US`) and Korean (`ko_KR`) dictionaries. |
 
 ---
 
 ## 7. FAQ
 
 **Q: I installed the module but the blog page is blank / empty message.**  
-A: Table has no rows (seed may have been skipped if data already existed). Use **Add New Post** in Admin.
+A: Fresh installations start with disabled examples. Check the status, scheduled publication time and store view of your articles under **Content → Blog Posts**.
 
 **Q: Where do I add a post?**  
 A: **Content → Blog Posts → Add New Post**.
@@ -370,7 +358,7 @@ A: No. Listing is a direct DB collection load.
 A: Storefront allow-list strips unsafe HTML. This is intentional.
 
 **Q: How do I change the URL from `/blog`?**  
-A: Change the frontend route `frontName` in `etc/frontend/routes.xml` and redeploy. No Admin config in v1.1.0.
+A: There is no Admin setting for the route. A custom route change requires reviewing links, the router, redirects and discovery endpoints together.
 
 **Q: License?**  
 A: Root `LICENSE` is GPL-2.0; `composer.json` uses `GPL-2.0-only`.
@@ -449,8 +437,8 @@ Use for promotions, newsletters, or product banners without editing module templ
 
 ## Catalog & traffic (v2.11)
 
-- On each post edit form, **Related Product SKUs** accepts comma-separated SKUs or product IDs.
-- Linked products appear on the post detail page; linked posts appear on the product page (config under **Catalog Integration**).
+- On each post edit form, **Related Product SKUs** accepts comma-separated references. Use `sku:00123` to preserve leading zeros and `id:123` for a numeric ID. An unprefixed token tries a SKU match first.
+- Eligible products appear on the post detail page. Linked posts appear on the product page when configured under **Catalog Integration**.
 - Opening a post increments **view_count**. Sidebar **Most Viewed** ranks by this counter.
 - Author archive: `/blog/author/{slug}` where slug is the author name with spaces as hyphens (case-insensitive).
 
@@ -542,7 +530,7 @@ The list page RSS link automatically includes the active filter.
 Magento **Marketing → SEO & Search → Site Map** includes:
 
 - `/blog/`
-- `/blog/{post}`
+- `/blog/{post}` for eligible published posts. A post marked `noindex` or `none` is excluded.
 - `/blog/category/{url_key}`
 - `/blog/tag/{url_key}`
 
@@ -565,7 +553,7 @@ Magento **Marketing → SEO & Search → Site Map** includes:
 - Blog list and filter pages emit Open Graph / Twitter tags and JSON-LD:
   - `CollectionPage` for the listing
   - `BreadcrumbList` (Home → Blog → optional filter)
-- Post detail JSON-LD includes both `Article` and `BreadcrumbList` under `@graph`.
+- Post detail JSON-LD includes an article typed as `Article` and `BlogPosting`, plus a `BreadcrumbList` under `@graph`.
 
 ### GraphQL related posts limit
 
@@ -607,7 +595,7 @@ On **Content → Blog Posts → Edit**, set **Meta Robots**:
 - NOINDEX,FOLLOW / INDEX,NOFOLLOW / NOINDEX,NOFOLLOW
 
 ### Lazy-load images
-**Display → Lazy-load Featured Images** (default Yes) adds `loading="lazy"` to featured images.
+**Display → Lazy-load Featured Images** (default Yes) defers list images after the first. The first list image and post cover keep high priority.
 
 ### amphtml hint
 This module does **not** render AMP HTML. When you host AMP pages elsewhere:
@@ -633,7 +621,7 @@ Optional **Custom FAQ JSON**:
 ```json
 [{"question":"How do I subscribe?","answer":"Use the RSS link on the blog."}]
 ```
-If empty, built-in generic Q&A is used. On the development branch, readers can expand the same questions on the first unfiltered list page. The corresponding FAQPage data is omitted on filtered pages, later pages and stores that disallow discovery.
+If empty, built-in generic Q&A is used. Readers can expand the same questions on the first unfiltered list page. The corresponding FAQPage data is omitted on filtered pages, later pages and stores that disallow discovery.
 
 ### CLI robots
 ```bash
@@ -669,8 +657,7 @@ Post/comment saves purge **block** and **full_page** cache tags for `blogarticle
 **Content → Blog Posts** includes a **Views** column (from `view_count`).
 
 ### Post body images
-With **Display → Lazy-load Featured Images** enabled, images inside post HTML also receive `loading="lazy"` / `decoding="async"`.
-Allowed HTML now includes `img` (and figure/blockquote/code/pre).
+With **Display → Lazy-load Featured Images** enabled, eligible images inside post HTML receive `loading="lazy"` and `decoding="async"`. An explicit `loading="eager"` takes precedence.
 
 ---
 
@@ -682,7 +669,7 @@ Allowed HTML now includes `img` (and figure/blockquote/code/pre).
 ### Table of contents
 On post detail, if the body has enough `h2`–`h4` headings, an **On this page** TOC appears above the content. Headings get stable `id` attributes for anchor links.
 
-Configure under **Stores → Configuration → Blog Article → Display**:
+Configure under **Stores → Configuration → Third Party → Blog Article → Display**.
 
 | Setting | Default | Notes |
 |---|---|---|

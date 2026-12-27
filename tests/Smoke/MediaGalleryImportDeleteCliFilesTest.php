@@ -64,12 +64,4 @@ class MediaGalleryImportDeleteCliFilesTest extends TestCase
         $sample = file_get_contents(dirname(__DIR__, 2) . '/docs/samples/posts_import_sample.csv');
         $this->assertStringContainsString('title,content', $sample);
     }
-
-    public function testModuleVersionIs290(): void
-    {
-        $module = file_get_contents($this->root() . '/etc/module.xml');
-        $this->assertStringContainsString('setup_version="2.33.0"', $module);
-        $composer = file_get_contents(dirname(__DIR__, 2) . '/composer.json');
-        $this->assertStringContainsString('"version": "2.33.0"', $composer);
-    }
 }

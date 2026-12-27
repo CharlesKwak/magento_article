@@ -2,7 +2,7 @@
 
 Install the **Magento Blog Article Module** (`thirdparty/module-blog-article`, `ThirdParty_BlogArticle`) into an existing Magento Open Source or Adobe Commerce 2.4.x installation with PHP 8.1 or later. First choose the code revision, then install by **one** method and complete the [upgrade and verification steps](#5-enable-and-upgrade).
 
-The package and module still report **2.33.0**. The [v2.33.0 tag](https://github.com/CharlesKwak/magento_article/tree/v2.33.0) is an earlier snapshot. The default branch is `master`. For the unreleased work described here, use [develop](https://github.com/CharlesKwak/magento_article/tree/develop) and record the exact commit you test.
+Use [release v2.34.0](https://github.com/CharlesKwak/magento_article/releases/tag/v2.34.0) for the code and ZIP packages described here. Back up existing installations before upgrading. Review the [release notes](RELEASE_NOTES.md) for changes to product links, sample posts and optional services.
 
 ---
 
@@ -11,12 +11,12 @@ The package and module still report **2.33.0**. The [v2.33.0 tag](https://github
 After a successful install, the module:
 
 1. Registers itself with Magento as `ThirdParty_BlogArticle`.
-2. Creates the database table `thirdparty_blogarticle_post` (if it does not exist).
-3. On a fresh development install with an empty post table, creates two disabled examples. See [sample data](#6-sample-data) for upgrades and earlier versions.
+2. Creates the article, category, tag, link, comment and commerce analytics tables.
+3. On a fresh install with an empty post table, creates two disabled examples. See [sample data](#6-sample-data) for upgrades and earlier versions.
 4. Exposes a **storefront list page** at `/blog/index/index` (frontName: `blog`).
 5. Exposes an **Admin list + CRUD** under **Content → Blog Posts** (Add / Edit / Delete).
 
-### Capability matrix (v2.33.0)
+### Capability matrix (v2.34.0)
 
 | Capability | Status |
 |---|---|
@@ -44,6 +44,9 @@ After a successful install, the module:
 | Post table of contents (h2–h4) | **Supported** (Display config) |
 | Monthly archive URLs + sidebar | **Supported** |
 | Related posts by category/tags | **Supported** |
+| [Product cards, comparison and content health](COMMERCE_GUIDES.md) | Select products in Admin and review guides affected by catalog changes. Eligible simple products support direct cart additions. |
+| [Commerce analytics](ANALYTICS.md) and [editorial assistant](COMMERCE_GUIDES.md#how-can-an-editor-request-ai-suggestions) | Both disabled by default. Review consent and external processing before activation. |
+| [Discovery feeds and read-only WebMCP](AI_DISCOVERY.md) | Enabled by default for eligible public articles. Review settings per store. |
 
 For dependency and runtime inventory (PHP, MySQL, Magento, SBOM-style notes), see [DEPENDENCIES_AND_SBOM.md](./DEPENDENCIES_AND_SBOM.md).
 
@@ -124,37 +127,38 @@ $MAGENTO_ROOT/app/code/ThirdParty/BlogArticle/
 
 ### Method B — Composer via GitHub VCS
 
-From the Magento root, add the source repository once and select the development branch explicitly.
+From the Magento root, add the source repository once and pin the tagged version.
 
 ```bash
 cd "$MAGENTO_ROOT"
 composer config repositories.blogarticle vcs https://github.com/CharlesKwak/magento_article
-composer require thirdparty/module-blog-article:dev-develop
+composer require thirdparty/module-blog-article:2.34.0
 composer show thirdparty/module-blog-article
 ```
 
-For a tagged installation, use the exact constraint `2.33.0` in place of `dev-develop`. For an existing development install, use `composer update thirdparty/module-blog-article` on staging and review the lockfile changes. Retain the tested lockfile for subsequent builds. See [Composer setup](PACKAGIST.md) for revision and path details.
+The same `composer require` command switches a previous branch constraint to the release. Check the resolved version and review changes to `composer.lock` on staging. Retain the tested lockfile for subsequent builds. See [Composer setup](PACKAGIST.md) for revision and path details.
 
 ### Method C — Manual ZIP package
 
-If you received a ZIP built by `scripts/package_module.sh`:
+Download one ZIP from the [v2.34.0 release](https://github.com/CharlesKwak/magento_article/releases/tag/v2.34.0). **Extract it outside the Magento root** to protect the store's `composer.json` and other project files.
 
-1. Extract the archive.
-2. Ensure `app/code/ThirdParty/BlogArticle` lands under the Magento root (same layout as Method A).
-3. Continue with [§5 Enable and upgrade](#5-enable-and-upgrade).
+| Archive | What to install |
+|---|---|
+| `thirdparty-blog-article-2.34.0.zip` | Copy only the `app/code/ThirdParty/BlogArticle/` subtree as in Method A. |
+| `thirdparty-blog-article-module-2.34.0.zip` | Copy the extracted contents directly into `$MAGENTO_ROOT/app/code/ThirdParty/BlogArticle/`. This archive has `registration.php` at its root. |
 
-Build a local ZIP from this repository:
+Check that `$MAGENTO_ROOT/app/code/ThirdParty/BlogArticle/registration.php` exists before continuing. To build both packages locally, run these commands from a checkout of the release tag.
 
 ```bash
-./scripts/package_module.sh
-# → dist/thirdparty-blog-article-2.33.0.zip
+bash scripts/package_module.sh
+bash scripts/package_module.sh --module-root
 ```
 
 ---
 
 ## 5. Enable and upgrade
 
-Run these commands from **`$MAGENTO_ROOT`** as the Magento file owner. After updating an existing installation, run `setup:upgrade` even if the version string did not change. The development branch includes schema and data patches. Follow the host's maintenance and deployment procedure.
+Run these commands from **`$MAGENTO_ROOT`** as the Magento file owner. Run `setup:upgrade` to apply schema and data patches, including the analytics table introduced in 2.34.0. Follow the host's maintenance and deployment procedure.
 
 ```bash
 cd "$MAGENTO_ROOT"
@@ -199,6 +203,7 @@ Use a read-only database connection. Adjust the table names for your Magento tab
 ```sql
 SHOW TABLES LIKE 'thirdparty_blogarticle_post';
 DESCRIBE thirdparty_blogarticle_post;
+SHOW TABLES LIKE 'thirdparty_blogarticle_analytics';
 ```
 
 Expected columns:
@@ -217,11 +222,11 @@ Expected columns:
 
 ## 6. Sample data
 
-On the development branch, the first application of `AddSampleBlogPosts` inserts two **disabled** posts when the post table is empty. A populated table is left alone. Magento records successful data patches, so rerunning `setup:upgrade` on a store that already applied this patch does not create new examples or change their publishing status.
+In 2.34.0 the first application of `AddSampleBlogPosts` inserts two **disabled** posts when the post table is empty. A populated table is left alone. Magento records successful data patches, so rerunning `setup:upgrade` on a store that already applied this patch does not create new examples or change their publishing status.
 
 The earlier `v2.33.0` tag inserts enabled examples in an empty table. Check **Content → Blog Posts** after upgrading and review any public sample content before launch.
 
-For a staging check, use **Add New Post** and save a draft with a unique URL key. Record the selected store view, enable the post and leave the publication time blank or in the past. Keep test content off the production storefront. See the [User Guide](USER_GUIDE.md) for editing and the [migration guide](MIGRATION.md) for development CSV workflows.
+For a staging check, use **Add New Post** and save a draft with a unique URL key. Record the selected store view and leave the publication time blank or in the past. Keep test content off the production storefront. See the [User Guide](USER_GUIDE.md) for editing and the [migration guide](MIGRATION.md) for CSV workflows.
 
 ---
 
@@ -229,7 +234,7 @@ For a staging check, use **Add New Post** and save a draft with a unique URL key
 
 ### 7.1 Storefront
 
-1. Before publishing, verify a guest cannot open the draft URL. An empty list is expected on a fresh development installation.
+1. Before publishing, verify a guest cannot open the draft URL. An empty list is expected on a fresh installation.
 2. Publish the staging post from section 6. Open `/blog/`, search for its title, and follow the post link to `/blog/{url_key}` in the selected store view.
 3. If the post has an exclusive store scope, verify it stays hidden in other views. Check selected product links and images. On upgrades, compare the original post URLs, counts and relationships against the pre-upgrade inventory.
 4. Check the public REST list at `/rest/V1/blogarticle/posts` and send the following query to `/graphql` for the same store.
@@ -246,16 +251,14 @@ For a staging check, use **Add New Post** and save a draft with a unique URL key
 
 ### 7.3 ACL (restricted Admin roles)
 
-The module registers resource:
+Open **System → Permissions → User Roles → [Role] → Role Resources** and grant only the access a role needs. Save, sign in again and verify access with that role.
 
-- Resource ID: `ThirdParty_BlogArticle::posts`
-- Menu parent: **Content** (`Magento_Backend::content`)
-
-For a non-Administrator role:
-
-1. **System → Permissions → User Roles → [Role] → Role Resources**
-2. Allow **Blog Posts** (under the Admin tree as configured).
-3. Save, re-login as that user, confirm the menu appears.
+| Task | Required permissions |
+|---|---|
+| Edit posts | **Blog Posts** (`ThirdParty_BlogArticle::posts`). Product search also requires catalog product access. |
+| Review catalog warnings | **Blog Content Health** (`ThirdParty_BlogArticle::health`) and catalog product access |
+| View interaction counts | **Blog Commerce Analytics** (`ThirdParty_BlogArticle::analytics`) |
+| Request editorial suggestions | **Use Blog Editorial Assistant** (`ThirdParty_BlogArticle::assistant`), Blog Posts and catalog product access |
 
 ---
 
@@ -297,7 +300,7 @@ tail -n 100 var/log/exception.log
 |---|---|
 | [USER_GUIDE.md](./USER_GUIDE.md) | Admin editing and storefront features |
 | [PACKAGIST.md](./PACKAGIST.md) | Choosing a Composer version and checking installation paths |
-| [MIGRATION.md](./MIGRATION.md) | Development CSV imports, exports and URL redirects |
+| [MIGRATION.md](./MIGRATION.md) | CSV imports, exports and URL redirects |
 | [DEPENDENCIES_AND_SBOM.md](./DEPENDENCIES_AND_SBOM.md) | Dependency inventory, MySQL/PHP matrix, SBOM notes |
 | [RELEASE_NOTES.md](./RELEASE_NOTES.md) | Version history |
 | [README.md](../README.md) | Project overview, packaging, CI |

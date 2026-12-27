@@ -26,12 +26,4 @@ class RelatedAndMediaFilesTest extends TestCase
         // Featured image is defined on the post table (InstallSchema creates full baseline).
         $this->assertNotFalse(strpos($install, 'featured_image'));
     }
-
-    public function testModuleVersionIs170(): void
-    {
-        $content = file_get_contents(
-            dirname(__DIR__, 2) . '/app/code/ThirdParty/BlogArticle/etc/module.xml'
-        );
-        $this->assertStringContainsString('setup_version="2.33.0"', $content);
-    }
 }

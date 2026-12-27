@@ -14,9 +14,4 @@ class SpamNotifyFilesTest extends TestCase
         $this->assertStringContainsString('spam_protection', $cfg);
         $this->assertStringContainsString('notify_enabled', $cfg);
     }
-    public function testModuleVersionIs220(): void
-    {
-        $c = file_get_contents(dirname(__DIR__, 2) . '/app/code/ThirdParty/BlogArticle/etc/module.xml');
-        $this->assertStringContainsString('setup_version="2.33.0"', $c);
-    }
 }

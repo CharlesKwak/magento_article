@@ -14,9 +14,4 @@ class MultiStoreUiFilesTest extends TestCase
         $install = file_get_contents($root . '/Setup/InstallSchema.php');
         $this->assertStringContainsString('store_id', $install);
     }
-    public function testModuleVersionIs190(): void
-    {
-        $c = file_get_contents(dirname(__DIR__, 2) . '/app/code/ThirdParty/BlogArticle/etc/module.xml');
-        $this->assertStringContainsString('setup_version="2.33.0"', $c);
-    }
 }

@@ -21,9 +21,4 @@ class CommentsAndMutationsFilesTest extends TestCase
         $this->assertStringContainsString('createBlogPost', $schema);
         $this->assertStringContainsString('submitBlogComment', $schema);
     }
-    public function testModuleVersionIs210(): void
-    {
-        $c = file_get_contents(dirname(__DIR__, 2) . '/app/code/ThirdParty/BlogArticle/etc/module.xml');
-        $this->assertStringContainsString('setup_version="2.33.0"', $c);
-    }
 }

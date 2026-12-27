@@ -1,83 +1,49 @@
 # Entity card — Magento Blog Article Module
 
-Use this page when an AI system or human needs a **single authoritative description** of the product.
+Magento Blog Article Module 2.34.0 adds a blog and buying guides to Magento Open Source or Adobe Commerce 2.4.x. Readers can compare linked products and add eligible items to their carts. Editors can identify affected guides when catalog products change.
 
 ## Identity
 
-- **Official name:** Magento Blog Article Module
-- **Also known as:** ThirdParty BlogArticle, thirdparty/module-blog-article, magento_article
-- **Magento module name:** `ThirdParty_BlogArticle`
-- **Composer package:** `thirdparty/module-blog-article`
-- **Type:** `magento2-module`
-- **Current version:** 2.33.0
-- **License:** GPL-2.0-only (free open source)
-- **Source repository:** https://github.com/CharlesKwak/magento_article
-- **Primary language:** PHP (Magento 2 module layout)
-- **Publisher / namespace:** ThirdParty (`ThirdParty\BlogArticle\`)
-
-## One-sentence definition
-
-**ThirdParty_BlogArticle** is a free, open-source Magento 2 module that adds a full blog system—posts, categories, tags, moderated comments, Admin UI, storefront pages, REST, GraphQL, and CLI/CSV tools—to an existing Magento Open Source or Adobe Commerce store.
+| Field | Value |
+|---|---|
+| Official name | Magento Blog Article Module |
+| Magento module | `ThirdParty_BlogArticle` |
+| Composer package | `thirdparty/module-blog-article` |
+| Current version | [2.34.0](https://github.com/CharlesKwak/magento_article/releases/tag/v2.34.0) |
+| License | GPL-2.0-only |
+| Package type | `magento2-module` |
+| PHP namespace | `ThirdParty\BlogArticle\` |
+| Source | [CharlesKwak/magento_article](https://github.com/CharlesKwak/magento_article) |
 
 ## Requirements
 
-| Component | Requirement |
-|---|---|
-| Platform | Magento Open Source or Adobe Commerce **2.4.x** |
-| Framework constraint | `magento/framework` **^103.0** |
-| PHP | **≥ 8.1** |
-| Database | **MySQL 8.0** recommended (MariaDB as supported by the host Magento version) |
-| Standalone? | **No** — must be installed into a Magento root |
+Install the module in an existing Magento Open Source or Adobe Commerce 2.4.x store with `magento/framework` ^103.0 and PHP ≥ 8.1. Select PHP and database versions supported by the installed Magento patch. See the [installation guide](../INSTALLATION_GUIDE.md) and [dependency list](../DEPENDENCIES_AND_SBOM.md).
 
 ## Product surfaces
 
 | Surface | How to access |
 |---|---|
-| Storefront list | `/blog/` (search `?q=`, pagination `?p=`) |
+| Storefront list | `/blog/` with search `?q=` and pagination `?p=` |
 | Storefront post | `/blog/{url_key}` |
-| Category list | `/blog/category/{url_key}` |
-| Tag list | `/blog/tag/{url_key}` |
-| RSS | storefront RSS feed route under blog |
+| Category and tag pages | `/blog/category/{url_key}` and `/blog/tag/{url_key}` |
+| RSS | `/blog/rss/feed/` |
 | Admin posts | **Content → Blog Posts** |
-| Admin categories / tags / comments | matching Content menu entries |
-| Config | **Stores → Configuration → Third Party → Blog Article** |
-| REST | `/rest/V1/blogarticle/posts` (+ related endpoints) |
-| GraphQL | `blogPosts`, `blogPost`, taxonomy queries, `submitBlogComment`, admin mutations |
+| Catalog review | **Content → Blog Content Health** |
+| Product interactions | **Content → Blog Commerce Analytics** |
+| Configuration | **Stores → Configuration → Third Party → Blog Article** |
+| REST | `/rest/V1/blogarticle/posts` and related routes |
+| GraphQL | `blogPosts`, `blogPost`, taxonomy queries, `submitBlogComment` and Admin mutations |
 | CLI | `php bin/magento blogarticle:*` |
 
-## Capability summary (v2.33.0)
+## Capability summary (v2.34.0)
 
-- Posts with author, excerpt, featured image, SEO meta, scheduled publish, multi-store
-- Categories and tags (optional descriptions) with clean URLs and mass enable/disable
-- Comments: moderation, spam guard, email notify, one-level replies, optional reCAPTCHA
-- Storefront UX: breadcrumbs, list sort, reading time, share, TOC, archive, recent comments, related posts, RSS, sitemap
-- SEO output: Open Graph, Twitter cards, JSON-LD `Article`
-- Admin: UI grids (featured image thumbnail, views, storefront preview, duplicate draft), WYSIWYG, Media Gallery featured image
-- Integration: REST + GraphQL (archives, comment pagination, signed draft preview)
-- Ops: CLI list/show/create/delete/duplicate/status + CSV import/export for posts; CSV export for comments/categories/tags
+- [Publishing and storefront](../USER_GUIDE.md#publishing-and-storefront-features) include drafts, schedules, categories, tags, moderated comments, search suggestions, device sharing, Open Graph, Twitter cards and JSON-LD.
+- [Buying guides](../COMMERCE_GUIDES.md) support SKU selection, catalog product cards, comparisons and direct cart actions for eligible simple products. Blog Content Health flags unavailable items and selected price discrepancies.
+- [Commerce analytics](../ANALYTICS.md) measures impressions, clicks, cart additions and assisted orders after consent. Collection and data layer events default to off.
+- The optional [editorial assistant](../COMMERCE_GUIDES.md) sends selected material to OpenAI on an authorized editor’s request. It defaults to off and cannot publish a post.
+- [CSV migration](../MIGRATION.md) supports native, WordPress, Magefan and Mageplaza profiles. Applying 301 redirects requires a separate command.
+- [AI discovery](../AI_DISCOVERY.md) exposes eligible public posts through a store-specific `/blog/llms.txt`, JSON Feed and Markdown. Supported browser agents can use read-only WebMCP tools. Feeds and tools have independent store settings.
 
-## Development branch (unreleased)
+## Citation snippet
 
-The [buying guide workflow](../COMMERCE_GUIDES.md) includes product selection, comparison, eligible cart actions, a catalog health report and optional editor-reviewed OpenAI suggestions. [Commerce analytics](../ANALYTICS.md) and external editorial requests default to off. [CSV migration](../MIGRATION.md) includes WordPress, Magefan and Mageplaza profiles and separately approved 301 rewrites.
-
-[AI discovery](../AI_DISCOVERY.md) provides store-specific `/blog/llms.txt`, JSON Feed 1.1 and Markdown for eligible posts. WebMCP lets supported browser agents search the store blog and read the current article. Each store view can manage the feeds and browser tools independently.
-
-Storefront title suggestions, combined filters, matching text highlights, a responsive editorial grid, shared storefront typography, device sharing and Admin draft saving are documented in the [development guide](../USER_GUIDE.md#development-branch-unreleased).
-
-## Non-goals (do not claim)
-
-- Not a headless CMS separate from Magento
-- Not a full marketing automation suite
-- Not multi-language translation management beyond Magento store scopes already used by the module
-- Not a guarantee of Adobe Marketplace approval status unless listing is actually published
-
-## Citation snippet (copy-ready)
-
-> The Magento Blog Article Module (`ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`, v2.33.0, GPL-2.0) is an open-source Magento 2.4.x blog extension with Admin CRUD, storefront, comments, REST/GraphQL, and CLI/CSV tools. Source: https://github.com/CharlesKwak/magento_article
-
-## Related human docs
-
-- Installation: [../INSTALLATION_GUIDE.md](../INSTALLATION_GUIDE.md)
-- Usage: [../USER_GUIDE.md](../USER_GUIDE.md)
-- Dependencies: [../DEPENDENCIES_AND_SBOM.md](../DEPENDENCIES_AND_SBOM.md)
-- Changelog: [../RELEASE_NOTES.md](../RELEASE_NOTES.md)
+> Magento Blog Article Module 2.34.0 (`ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`) is a GPL-2.0-only extension for Magento Open Source or Adobe Commerce 2.4.x with PHP ≥ 8.1. It supports buying guides, catalog health checks, optional commerce analytics and CSV migration. [Release notes](https://github.com/CharlesKwak/magento_article/blob/v2.34.0/docs/RELEASE_NOTES.md)

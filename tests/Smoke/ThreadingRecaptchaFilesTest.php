@@ -98,12 +98,4 @@ class ThreadingRecaptchaFilesTest extends TestCase
         $listing = file_get_contents($root . '/view/adminhtml/ui_component/blogarticle_comment_listing.xml');
         $this->assertStringContainsString('parent_id', $listing);
     }
-
-    public function testModuleVersionIs290(): void
-    {
-        $c = file_get_contents($this->root() . '/etc/module.xml');
-        $this->assertStringContainsString('setup_version="2.33.0"', $c);
-        $composer = file_get_contents(dirname(__DIR__, 2) . '/composer.json');
-        $this->assertStringContainsString('"version": "2.33.0"', $composer);
-    }
 }

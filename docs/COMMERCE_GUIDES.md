@@ -2,7 +2,7 @@
 
 Connect an article to catalog products, place the product cards next to your recommendations and review the guide when the catalog changes. Use **Blog Content Health** to find articles that need attention. **Blog Commerce Analytics** can measure product interactions after consent.
 
-**Magento Blog Article Module** · `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · 2.33.0 plus unreleased development changes · Magento Open Source or Adobe Commerce 2.4.x with `magento/framework` ^103.0 and PHP ≥ 8.1.
+**Magento Blog Article Module** · `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · 2.34.0 · Magento Open Source or Adobe Commerce 2.4.x with `magento/framework` ^103.0 and PHP ≥ 8.1.
 
 ## How do I publish a shoppable article?
 

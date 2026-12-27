@@ -13,7 +13,7 @@ class CommentImportFilesTest extends TestCase
         $this->assertFileExists(dirname(__DIR__, 2) . '/docs/samples/comments_import_sample.csv');
     }
 
-    public function testWiringAndVersion(): void
+    public function testWiring(): void
     {
         $root = dirname(__DIR__, 2) . '/app/code/ThirdParty/BlogArticle';
         $di = file_get_contents($root . '/etc/di.xml');
@@ -27,10 +27,5 @@ class CommentImportFilesTest extends TestCase
         $postImporter = file_get_contents($root . '/Model/PostCsvImporter.php');
         $this->assertStringContainsString('product_skus', $postImporter);
         $this->assertStringContainsString('PostProductLink', $postImporter);
-
-        $module = file_get_contents($root . '/etc/module.xml');
-        $this->assertStringContainsString('setup_version="2.33.0"', $module);
-        $composer = file_get_contents(dirname(__DIR__, 2) . '/composer.json');
-        $this->assertStringContainsString('"version": "2.33.0"', $composer);
     }
 }

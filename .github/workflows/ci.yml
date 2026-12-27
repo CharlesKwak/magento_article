@@ -26,6 +26,8 @@ jobs:
         run: docker compose down -v
   build:
     runs-on: ubuntu-latest
+    outputs:
+      release: ${{ steps.package.outputs.release }}
     env:
       DUMMY_DATA_FILE: tests/Data/dummy_posts.json
     steps:
@@ -51,6 +53,63 @@ jobs:
           bash scripts/package_module.sh
           bash scripts/package_module.sh --module-root
           for archive in dist/*.zip; do unzip -tq "$archive"; done
+      - name: Prepare the 2.34.0 release files
+        id: package
+        if: >-
+          github.event_name == 'push' && github.ref == 'refs/heads/master' &&
+          github.repository == 'CharlesKwak/magento_article' &&
+          startsWith(github.event.head_commit.message, 'chore(release): publish v2.34.0')
+        run: |
+          set -euo pipefail
+          test "$(git log -1 --format=%s)" = 'chore(release): publish v2.34.0'
+          test "$(jq -r .version composer.json)" = '2.34.0'
+          mkdir release
+          cp dist/thirdparty-blog-article-{,module-}2.34.0.zip release/
+          awk '/^## 2\.34\.0 - / {copy=1; next} /^## / {copy=0} copy && !/^---$/ {print}' \
+            docs/RELEASE_NOTES.md > release/notes.md
+          grep -q '### Installation and upgrade' release/notes.md
+          cd release
+          sha256sum *.zip > SHA256SUMS
+          echo 'release=v2.34.0' >> "$GITHUB_OUTPUT"
+      - name: Store verified release files
+        if: steps.package.outputs.release == 'v2.34.0'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: blog-article-2.34.0
+          path: release/
+          if-no-files-found: error
+          retention-days: 3
+          overwrite: true
+
+  publish:
+    needs: [build, magento]
+    if: >-
+      github.event_name == 'push' && github.ref == 'refs/heads/master' &&
+      needs.build.outputs.release == 'v2.34.0'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: blog-article-2.34.0
+          path: release
+      - name: Publish v2.34.0 from the tested commit
+        working-directory: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          tags=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/v2.34.0" --jq '.[].ref')
+          if grep -Fxq 'refs/tags/v2.34.0' <<< "$tags"; then
+            echo 'The tag already exists. Leaving it untouched.'
+            exit 0
+          fi
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/master" --jq '.object.sha')" = "$GITHUB_SHA"
+          gh release create v2.34.0 *.zip SHA256SUMS \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest \
+            --title 'v2.34.0 · Shoppable guides and catalog health' --notes-file notes.md
 
   deploy:
     needs: [build, magento]

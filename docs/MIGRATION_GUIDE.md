@@ -1,10 +1,10 @@
 # Migration Guide — Importing posts into ThirdParty_BlogArticle
 
-This guide explains how to move blog content **into** `ThirdParty_BlogArticle` using the built-in **CSV import** (`blogarticle:post:import`). It is intentionally lightweight: no proprietary WordPress plugin dependency.
+Import articles from CSV with `blogarticle:post:import`. Start with a staging copy and a dry run, then verify article URLs, product links and store scopes.
 
-Module version: **2.33.0**
+**Magento Blog Article Module** · `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · 2.34.0 · Magento Open Source or Adobe Commerce 2.4.x · `magento/framework` ^103.0 · PHP ≥ 8.1
 
-For unreleased development builds, follow the [current CSV and redirect runbook](MIGRATION.md). It covers explicit SKU and ID references, media mappings, WordPress, Magefan, Mageplaza and store-scoped redirect rollback.
+Follow the [CSV and redirect guide](MIGRATION.md) for explicit SKU and ID references, media mappings, WordPress, Magefan, Mageplaza and store-scoped redirect rollback.
 
 ---
 
@@ -23,6 +23,9 @@ Optional:
 - `category_id`, `tag_ids` (comma-separated tag IDs)
 - `store_id`, `published_at`
 - `meta_title`, `meta_description`, `featured_image`
+- `product_skus` (for example `sku:00123` or `id:123`), `source_url` (for the redirect manifest)
+
+With `--update`, omit the product and tag columns to keep existing links. A blank value in a supplied column clears those links. New native rows default to enabled, so supply `status=disabled` for drafts.
 
 See [samples/posts_import_sample.csv](./samples/posts_import_sample.csv).
 
@@ -63,8 +66,8 @@ php bin/magento blogarticle:post:export --status=enabled
 
 ## 2. From WordPress
 
-1. In WordPress: **Tools → Export → Posts** (or use a CSV export plugin).
-2. Map fields:
+1. Export a CSV or convert WordPress XML to CSV before importing.
+2. Use `--format=wordpress` with the [supported WordPress fields](MIGRATION.md#which-columns-are-recognized), or map the source values to native CSV columns using this table.
 
 | WordPress | Blog Article CSV |
 |---|---|
@@ -81,19 +84,17 @@ php bin/magento blogarticle:post:export --status=enabled
 | Yoast/RankMath title | `meta_title` |
 | Yoast/RankMath description | `meta_description` |
 
-3. Run import with `--dry-run`, fix rows, then import.
-4. Re-upload images into Magento media if needed; update `featured_image` paths.
+3. Stage images in Magento media first. Supply the target paths or a [media map](MIGRATION.md#how-do-i-map-images-and-import-posts).
+4. Run import with `--dry-run`, fix rows, then import.
 
 ---
 
 ## 3. From Mageplaza / Magefan / other Magento blogs
 
-Typical approach:
-
-1. Export source tables (`mageplaza_blog_post`, etc.) via MySQL or Admin if available.
-2. Map to the CSV columns above.
-3. Categories/tags: create equivalents first, then fill `category_id` / `tag_ids`.
-4. Product links (v2.11+): after posts exist, re-enter **Related Product SKUs** in Admin or extend CSV later.
+1. Export a CSV using the [Mageplaza or Magefan profile](MIGRATION.md#which-columns-are-recognized). Other sources can use the native columns above.
+2. Flatten related data into each row. Match the target category, tags, products and store view. Supply `product_skus` with explicit SKU tokens when product IDs differ between installations.
+3. Run the importer with `--format=mageplaza` or `--format=magefan` and `--dry-run`. Review the report before removing `--dry-run`.
+4. Review and apply any redirects separately after the target articles are public.
 
 Product-to-post links live in `thirdparty_blogarticle_post_product` (post_id, product_id).
 

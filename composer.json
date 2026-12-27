@@ -1,11 +1,11 @@
 {
     "name": "thirdparty/module-blog-article",
-    "description": "Free open-source Magento 2 blog module: Admin CRUD, storefront, sidebar, widgets, comments, SEO, REST, GraphQL, CLI and CSV import/export.",
+    "description": "Magento 2 blog module for shoppable buying guides, catalog checks, opt-in commerce analytics, REST, GraphQL and CSV migration.",
     "type": "magento2-module",
     "license": [
         "GPL-2.0-only"
     ],
-    "version": "2.33.0",
+    "version": "2.34.0",
     "require": {
         "php": ">=8.1"
     },

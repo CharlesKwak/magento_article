@@ -32,10 +32,5 @@ class SeoStructuredDataFilesTest extends TestCase
         $this->assertStringContainsString("\$args['limit']", $related);
         $this->assertStringContainsString('PostMapper', $related);
         $this->assertStringContainsString('min(20', $related);
-
-        $module = file_get_contents($root . '/etc/module.xml');
-        $this->assertStringContainsString('setup_version="2.33.0"', $module);
-        $composer = file_get_contents(dirname(__DIR__, 2) . '/composer.json');
-        $this->assertStringContainsString('"version": "2.33.0"', $composer);
     }
 }

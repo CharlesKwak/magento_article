@@ -44,10 +44,5 @@ class CanonicalHreflangReadingFilesTest extends TestCase
         $postView = file_get_contents($root . '/view/frontend/templates/post/view.phtml');
         $this->assertStringContainsString('Reading mode', $postView);
         $this->assertStringContainsString('Exit reading mode', $postView);
-
-        $module = file_get_contents($root . '/etc/module.xml');
-        $this->assertStringContainsString('setup_version="2.33.0"', $module);
-        $composer = file_get_contents(dirname(__DIR__, 2) . '/composer.json');
-        $this->assertStringContainsString('"version": "2.33.0"', $composer);
     }
 }

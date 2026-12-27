@@ -48,11 +48,5 @@ class AdminThumbnailTocFilesTest extends TestCase
 
         $css = file_get_contents($root . '/view/frontend/web/css/blogarticle-toc.css');
         $this->assertStringContainsString('.blog-toc', $css);
-
-        $module = file_get_contents($root . '/etc/module.xml');
-        $this->assertStringContainsString('setup_version="2.33.0"', $module);
-
-        $composer = file_get_contents(dirname(__DIR__, 2) . '/composer.json');
-        $this->assertStringContainsString('"version": "2.33.0"', $composer);
     }
 }

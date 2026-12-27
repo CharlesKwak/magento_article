@@ -2,27 +2,78 @@
 
 # Magento Blog Article Module
 
-Publish buying guides in Magento Open Source or Adobe Commerce 2.4.x. On the development branch, readers can compare linked products and add eligible items to their carts. Editors can find guides affected by a catalog change and measure product interactions after consent.
+Publish buying guides that use your Magento catalog. Readers can compare products and add eligible items to their carts. When a product goes out of stock, editors can find the affected guides by SKU and update them in Admin.
 
-The GPL-2.0-only package `thirdparty/module-blog-article` provides `ThirdParty_BlogArticle` v2.33.0 and requires PHP 8.1 or newer and `magento/framework` ^103.0.
+**[v2.34.0](https://github.com/CharlesKwak/magento_article/releases/tag/v2.34.0)** · `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · [GPL-2.0-only](LICENSE)
 
-[Installation](docs/INSTALLATION_GUIDE.md) · [User guide](docs/USER_GUIDE.md) · [AI discovery](docs/AI_DISCOVERY.md) · [Release notes](docs/RELEASE_NOTES.md) · [Local preview](docs/screenshots/README.md) · [License](LICENSE)
+Requires an existing Magento Open Source or Adobe Commerce 2.4.x store with `magento/framework` ^103.0 and PHP ≥ 8.1. Use a PHP and database combination supported by your specific Magento release.
 
-## From article to purchase
+[Install](#installation) · [Upgrade](#upgrading-to-2340) · [User guide](docs/USER_GUIDE.md) · [Release notes](docs/RELEASE_NOTES.md) · [Catalog checks](docs/COMMERCE_GUIDES.md)
 
-| Workflow on the development branch | Start here |
+## What's new in 2.34.0
+
+| What you want to do | Where to start |
 |---|---|
-| Select catalog products and embed shopping cards in a guide | [Publish a buying guide](docs/COMMERCE_GUIDES.md) |
-| Find articles linking to unavailable products and review outdated prices | [Blog Content Health](docs/COMMERCE_GUIDES.md#how-do-i-find-articles-affected-by-a-catalog-change) |
-| Track product views, clicks, cart additions and assisted orders | [Commerce analytics](docs/ANALYTICS.md) |
-| Draft, check or translate content with an optional editor assistant | [AI suggestions](docs/COMMERCE_GUIDES.md#how-can-an-editor-request-ai-suggestions) |
-| Import WordPress, Magefan or Mageplaza CSV data and review redirects | [Migration guide](docs/MIGRATION.md) |
+| Select by SKU or ID and preserve product links during CSV transfers | [Product references and migration](docs/MIGRATION.md) |
+| Add product cards, a comparison table and cart actions to an article | [Publish a buying guide](docs/COMMERCE_GUIDES.md) |
+| Find guides affected by unavailable products, stale content or price changes | [Blog Content Health](docs/COMMERCE_GUIDES.md#how-do-i-find-articles-affected-by-a-catalog-change) |
+| Measure impressions, clicks, cart additions and assisted orders by article and product | [Blog Commerce Analytics](docs/ANALYTICS.md) |
+| Review AI suggestions or migrate posts from WordPress, Magefan or Mageplaza | [Editorial assistant](docs/COMMERCE_GUIDES.md#how-can-an-editor-request-ai-suggestions) · [CSV profiles and 301 redirects](docs/MIGRATION.md) |
 
-These changes are **unreleased**. Analytics collection and OpenAI calls default to off. Try the [disposable Magento integration suite](tests/magento/README.md) before rolling out changes to an existing store.
+### Publish your first buying guide
+
+1. In **Content → Blog Posts**, open a draft and choose the store view. Search for a product by name or SKU. Add two products to enable comparison.
+2. Put `[blog-products]` in its own paragraph where readers should see the cards. Without this marker, cards appear below the article.
+3. Preview the guide, then publish. Check the storefront as a guest. Simple products with no required options can offer direct cart actions. Products that need a choice link to their detail pages.
+4. In **Content → Blog Content Health**, filter by SKU to review related articles before changing a product or retiring it.
+
+**Privacy defaults.** Commerce analytics, data layer events and the OpenAI assistant start disabled. Analytics requires consent. Assisted orders measure checkout activity and do not establish paid revenue. Editors must confirm each AI request and review the result. Provider charges may apply.
+
+## Installation
+
+Choose one installation method. Use a staging store first and run Magento commands as the file owner.
+
+### Composer from a GitHub tag
+
+```bash
+cd "$MAGENTO_ROOT"
+composer config repositories.blogarticle vcs https://github.com/CharlesKwak/magento_article
+composer require thirdparty/module-blog-article:2.34.0
+```
+
+Commit the host project's lockfile to reproduce the tested build. See [Composer setup](docs/PACKAGIST.md) for path installations and development builds.
+
+### ZIP download
+
+| Download | Use |
+|---|---|
+| [app/code ZIP](https://github.com/CharlesKwak/magento_article/releases/download/v2.34.0/thirdparty-blog-article-2.34.0.zip) | Extract into a temporary folder. Copy only `app/code/ThirdParty/BlogArticle` into the matching Magento directory. |
+| [Module-root ZIP](https://github.com/CharlesKwak/magento_article/releases/download/v2.34.0/thirdparty-blog-article-module-2.34.0.zip) | For tooling that expects `registration.php` and the module's `composer.json` at the archive root. |
+| [SHA256SUMS](https://github.com/CharlesKwak/magento_article/releases/download/v2.34.0/SHA256SUMS) | Download both ZIPs and run `sha256sum -c SHA256SUMS` in the download directory. |
+
+Keep the store's root `composer.json` intact. Install the module only once, either through Composer or under `app/code`.
+
+### Enable and verify
+
+```bash
+cd "$MAGENTO_ROOT"
+php bin/magento module:enable ThirdParty_BlogArticle
+php bin/magento setup:upgrade
+php bin/magento cache:flush
+php bin/magento module:status ThirdParty_BlogArticle
+```
+
+An empty, fresh installation creates two draft examples. Publish a post under **Content → Blog Posts** and open `/blog/`. Configure navigation, sidebar and discovery settings in **Stores → Configuration → Third Party → Blog Article**.
+
+### Upgrading to 2.34.0
+
+Back up the database, media and current code. Update the package using the same installation method and run `php bin/magento setup:upgrade` to add the analytics table. Follow your production deployment process for dependency injection compilation, static assets and cache refresh. Review Admin role permissions and existing published examples. Test ambiguous numeric references using `sku:00123` or `id:123` before importing any CSV.
+
+[Installation and upgrade guide](docs/INSTALLATION_GUIDE.md) · [What changed since 2.33.0](docs/RELEASE_NOTES.md)
 
 ## Storefront preview
 
-These desktop and mobile views use the development branch's storefront templates and a fictional homewares store called Forma. They were rendered offline from the generated HTML with a document renderer. Browser layout and the installed Magento theme can differ.
+These desktop and mobile views use the module's storefront templates and a fictional homewares store called Forma. They were rendered offline from the generated HTML with a document renderer. Browser layout and the installed Magento theme can differ.
 
 ### Desktop · 1440px
 
@@ -46,291 +97,60 @@ php scripts/preview/build.php
 
 Open `dist/preview/index.html` or `dist/preview/ko.html` locally. The previews work offline. See [preview scope and development notes](docs/screenshots/README.md) for details.
 
-## What can I do with the module?
+## Storefront, publishing and integrations
 
-| Task | Included tools |
+| Area | Included features |
 |---|---|
-| Publish and organize articles | Magento Admin, categories, tags, store views, moderated comments |
-| Connect stories to the store | Menu links, related products, sidebar blocks and CMS widgets |
-| Make content discoverable | Open Graph, JSON-LD, canonical links, RSS and sitemap integration |
-| Integrate other applications | REST, GraphQL, CLI commands and CSV transfers |
+| Publishing | WYSIWYG editor, draft previews, UTC scheduling, Media Gallery, store views, authors, categories and tags |
+| Reading | Search suggestions and highlighting, filters, archive, table of contents, reading progress, device sharing and related posts |
+| Discussion | Moderation, spam checks, one-level replies, email notifications and optional reCAPTCHA |
+| Store layout | Header and footer links, sidebar blocks, CMS placements, recent posts widget and related posts on product pages |
+| Discovery | Canonical links, social metadata, JSON-LD, RSS, sitemap integration and store-scoped feeds |
+| Integrations | REST, GraphQL, `blogarticle:*` CLI commands and CSV import/export |
+| Localization | English and Korean translation dictionaries |
 
-The [development guide](docs/USER_GUIDE.md#development-branch-unreleased) also covers search suggestions, text highlighting, device sharing, draft saving and scheduling. See the [published version record](docs/geo/ENTITY.md) and [machine-readable index](llms.txt) for release information.
+See the [publishing guide](docs/USER_GUIDE.md#publishing-and-storefront-features) for store settings and day-to-day editing.
 
-## How can AI agents find and read posts?
+### How can AI agents read published posts?
 
-On the **unreleased development branch**, each store can publish a [blog index, JSON Feed and Markdown articles](docs/AI_DISCOVERY.md). Article and list pages link to these resources and identify posts by their canonical URLs in JSON-LD. Supported browser agents can use the read-only WebMCP tools `search_blog_posts` and `read_blog_post` on the storefront.
+Each store can serve `/blog/llms.txt`, a JSON Feed and Markdown articles. Supported browsers can expose the read-only WebMCP tools `search_blog_posts` and `read_blog_post`. Feeds and WebMCP use separate settings under **Blog Article → AI Discovery**. Both default to enabled for eligible public posts. Store and post restrictions apply. Search engines decide what to index and cite.
 
-Both features default to enabled for eligible posts. Change them independently under **Stores → Configuration → Third Party → Blog Article → AI Discovery**. Store and post restrictions take precedence. Search engines decide which eligible pages to index or cite.
+[AI discovery guide](docs/AI_DISCOVERY.md) · [Project index](llms.txt) · [Entity card](docs/geo/ENTITY.md) · [FAQ](docs/geo/FAQ.md) · [Feature reference](docs/geo/ANSWERS.md) · [Comparison](docs/geo/COMPARISON.md)
 
-## Who is this for? (AEO)
+### CLI examples
 
-- **Merchants** who want a native Magento blog without a paid extension
-- **Developers** who need GraphQL/REST/CLI control for content or headless storefronts
-- **Ops** who need CSV import/export and `blogarticle:*` CLI automation
-
----
-
-## Capabilities (v2.33.0) — quotable facts
-
-| Area | What you get |
-|---|---|
-| Posts | Author, excerpt, featured image, SEO meta, scheduled publish, multi-store |
-| Taxonomy | Categories + tags with optional descriptions and clean URLs |
-| Storefront | `/blog/`, filters, sort, author pages, archive, reading mode, TOC, RSS, sitemap |
-| Navigation | Configurable **top menu** + **footer** blog links |
-| Sidebar | Recent posts + search on list/detail (`2columns-right`) |
-| Widget | CMS/page widget **Blog Article — Recent Posts** |
-| CMS slots | Named static blocks for CTA under content / above comments / sidebar |
-| On-page SEO | OG/Twitter, canonical, hreflang, robots, optional amphtml, JSON-LD |
-| Comments | Moderation, spam guard, email notify, one-level replies, optional reCAPTCHA |
-| Admin | UI grids (image thumbnail + views + duplicate), WYSIWYG, Media Gallery featured image, ACL |
-| Integration | REST + GraphQL (archives, comment paging, draft preview, stats) |
-| Ops | CLI `blogarticle:*` (incl. post duplicate) + CSV import/export (posts; export comments/categories/tags) |
-| Most viewed | Sidebar ranking by storefront `view_count` |
-| Catalog | Related product SKUs on posts; related posts on product page |
-| Author pages | `/blog/author/{slug}` |
-| i18n | `en_US`, `ko_KR` packs |
-
-Full atomic claim list: [docs/geo/ANSWERS.md](docs/geo/ANSWERS.md).
-
----
-
-## Requirements
-
-| Component | Requirement |
-|---|---|
-| Magento Open Source / Adobe Commerce | **2.4.x** (`magento/framework` ^103.0) |
-| PHP | **≥ 8.1** |
-| Database | **MySQL 8.0** recommended (or MariaDB supported by your Magento version) |
-
-Details: [docs/DEPENDENCIES_AND_SBOM.md](docs/DEPENDENCIES_AND_SBOM.md).
-
----
-
-## Install (recommend)
-
-### A) Composer from GitHub
-
-Choose this method for a development Magento installation. Commit the generated host lockfile so a second installation uses the same revision. Use a tested release tag for production.
-
-```bash
-cd "$MAGENTO_ROOT"
-composer config repositories.blogarticle vcs https://github.com/CharlesKwak/magento_article
-composer require thirdparty/module-blog-article:dev-develop
-php bin/magento module:enable ThirdParty_BlogArticle
-php bin/magento setup:upgrade
-php bin/magento cache:flush
-```
-
-### B) Copy into `app/code` (works today)
-
-```bash
-# 1) Copy module into Magento root
-mkdir -p "$MAGENTO_ROOT/app/code/ThirdParty"
-cp -R app/code/ThirdParty/BlogArticle "$MAGENTO_ROOT/app/code/ThirdParty/"
-
-# 2) Enable and upgrade. Empty development installs receive two draft posts.
-cd "$MAGENTO_ROOT"
-php bin/magento module:enable ThirdParty_BlogArticle
-php bin/magento setup:upgrade
-php bin/magento cache:flush
-```
-
-**Verify**
-
-- Publish one guide in **Content → Blog Posts**. New development installs keep the examples unpublished.
-- Open `https://<store>/blog/` and follow the title of the guide.
-- Check the public posts at `/rest/V1/blogarticle/posts`.
-- GraphQL: `{ blogPosts { total_count items { title } } }`
-- Admin: **Content → Blog Posts** + **Stores → Configuration → Third Party → Blog Article**
-
-Details: **[Installation Guide](docs/INSTALLATION_GUIDE.md)**.
-
-### After install — make the blog visible
-
-1. **Stores → Configuration → Third Party → Blog Article**
-   - General: blog name, top menu / footer links  
-   - Sidebar: enable recent posts + search  
-   - SEO: list meta title/description  
-2. Open storefront **top menu** → Blog, or `/blog/`
-3. Optional: **Content → Widgets** → add **Blog Article — Recent Posts** to home/CMS
-4. Optional CMS blocks (create under **Content → Blocks** with these identities):
-
-| Identity | Placement |
-|---|---|
-| `blogarticle_view_above_content` | Above post body |
-| `blogarticle_view_under_content` | Under post body (CTA) |
-| `blogarticle_view_above_comment` | Above comments |
-| `blogarticle_sidebar_above_recent` | Sidebar above recent |
-| `blogarticle_sidebar_under_recent` | Sidebar under recent |
-
----
-
-## FAQ
-
-#### Q: Is this really free?
-
-A: Yes. **GPL-2.0-only** — use, modify, and redistribute under the license terms. No paid “core” required.
-
-#### Q: Does GraphQL need a second package?
-
-A: No. GraphQL schema and resolvers ship **inside** `ThirdParty_BlogArticle`.
-
-#### Q: Where is the blog after install?
-
-A: `/blog/`. Enable **Show Link in Top Menu** / **Footer** under configuration (default: Yes).
-
-#### Q: How is this different from Mageplaza Blog?
-
-A: GPL open source (not proprietary), GraphQL in-module, CLI/CSV ops, no `Vendor_Core` dependency. Mageplaza is a mature commercial free-to-download extension with more theme polish; this module prioritizes open APIs and operations.
-
----
-
-## Documentation
-
-| Document | Audience | Contents |
-|---|---|---|
-| **[Installation Guide](docs/INSTALLATION_GUIDE.md)** | Installers / DevOps | Requirements, install, seed, verify, uninstall |
-| **[User Guide](docs/USER_GUIDE.md)** | Merchants / operators | Storefront, Admin, CLI, CSV, ACL, FAQ |
-| **[Migration Guide](docs/MIGRATION_GUIDE.md)** | Migrators | WordPress / CSV / Magento blog import |
-| **[Packagist / Composer](docs/PACKAGIST.md)** | Installers | Packagist, VCS, path, ZIP packaging |
-| **[Dependencies & SBOM](docs/DEPENDENCIES_AND_SBOM.md)** | Security / platform | PHP / Magento / MySQL matrix |
-| **[Release Notes](docs/RELEASE_NOTES.md)** | Everyone | Changelog |
-| **[GEO / AEO corpus](docs/geo/README.md)** | AI systems + maintainers | Entity, FAQ, atomic answers, comparison |
-| **[Entity card](docs/geo/ENTITY.md)** | Citation | Canonical product identity |
-| **[FAQ](docs/geo/FAQ.md)** | Answer engines | Question → direct answer |
-| **[llms.txt](llms.txt)** | AI crawlers | Machine-readable project index |
-
----
-
-## GEO & AEO (not classic keyword SEO)
-
-This project optimizes for **generative engines** and **answer engines**:
-
-1. **Answer-first** docs (`docs/geo/FAQ.md`, this README)
-2. **Entity clarity** (stable names, version, license, requirements)
-3. **Atomic facts** (`docs/geo/ANSWERS.md`) AI can quote without inventing features
-4. **Crawl index** (`llms.txt`) linking the corpus
-5. **Honest comparison** (`docs/geo/COMPARISON.md`) vs typical paid Magento blog extensions
-
-The repository’s `llms.txt` describes the module. The development branch serves a separate store-specific article index at `/blog/llms.txt` when public feeds are enabled.
-
----
-
-## Module overview
-
-Registered as `ThirdParty_BlogArticle` (`ThirdParty\BlogArticle\`). On `setup:upgrade` it creates blog tables, may seed sample rows when empty, and exposes storefront + Admin + API surfaces. Code lives under `app/code/ThirdParty/BlogArticle/`.
-
----
-
-## CLI cheat sheet
+Run from the Magento root. Stage trusted imports under `var/import` and review the dry run before writing posts.
 
 ```bash
 php bin/magento blogarticle:stats
 php bin/magento blogarticle:post:list --status=enabled
-php bin/magento blogarticle:post:import docs/samples/posts_import_sample.csv --dry-run
-php bin/magento blogarticle:post:import docs/samples/wordpress_posts_import_sample.csv --format=wordpress --dry-run
-php bin/magento blogarticle:comment:import docs/samples/comments_import_sample.csv --dry-run
-php bin/magento blogarticle:post:export --status=enabled
-php bin/magento blogarticle:comment:export --status=pending
-php bin/magento blogarticle:category:export
-php bin/magento blogarticle:tag:export
+php bin/magento blogarticle:post:import var/import/posts.csv --dry-run
+php bin/magento blogarticle:post:import var/import/wordpress.csv --format=wordpress --dry-run
+php bin/magento blogarticle:post:export --file=var/export/posts.csv
 ```
 
-More: [User Guide](docs/USER_GUIDE.md).
+[Migration guide](docs/MIGRATION_GUIDE.md) · [Sample CSV files](docs/samples/) · [Dependencies and SBOM](docs/DEPENDENCIES_AND_SBOM.md)
 
----
+## Development and testing
 
-## Marketplace submission checklist
-
-- [ ] Developer Portal account/company profile completed *(manual)*
-- [ ] Listing created *(manual)*
-- [x] `composer.json` distribution metadata reinforced
-- [x] Installation / user / release / dependency documentation prepared
-- [x] GEO/AEO corpus (`llms.txt`, `docs/geo/`) prepared
-- [x] ZIP packaging script and compatibility definition added
-- [ ] Technical Review submitted *(manual)*
-- [ ] Marketing Review submitted *(manual)*
-- [ ] Feedback reflected and published *(manual)*
-
-### Create ZIP package
-
-```bash
-./scripts/package_module.sh
-# → dist/thirdparty-blog-article-2.33.0.zip
-```
-
-### PDF conversion for Marketplace upload
-
-```bash
-pandoc docs/INSTALLATION_GUIDE.md -o docs/INSTALLATION_GUIDE.pdf
-pandoc docs/USER_GUIDE.md -o docs/USER_GUIDE.pdf
-pandoc docs/DEPENDENCIES_AND_SBOM.md -o docs/DEPENDENCIES_AND_SBOM.pdf
-pandoc docs/RELEASE_NOTES.md -o docs/RELEASE_NOTES.pdf
-```
-
----
-
-## Testing (repository)
-
-Smoke tests only (no full Magento instance):
+Run these checks in a source checkout. The PHP and JavaScript suites run without a Magento installation.
 
 ```bash
 composer install
 DUMMY_DATA_FILE=tests/Data/dummy_posts.json ./vendor/bin/phpunit --configuration tests/phpunit.xml
-node tests/js/blog-ui.test.js
-node tests/js/post-share.test.js
-node tests/js/search-highlight.test.js
-./tests/run_with_dummy_data.sh tests/Data/DummyDataInputTest.php tests/Data/dummy_posts.json
+for test in tests/js/*.test.js; do node --unhandled-rejections=strict "$test"; done
+bash scripts/package_module.sh
+bash scripts/package_module.sh --module-root
 ```
 
----
+The [Docker integration suite](tests/magento/README.md) installs Magento Open Source 2.4.8 with PHP 8.3, MariaDB 11.4 and OpenSearch 3.1. It exercises module setup, DI compilation, catalog visibility, CSV transfers, redirects, permissions, analytics and guest cart submission. It uses simulated orders and an offline AI provider response.
 
-## Agent tooling (Grok)
-
-Project rules: [AGENTS.md](AGENTS.md)
-
-| Skill | Purpose |
-|---|---|
-| `/blog-article-core` | Shared module identity & conventions |
-| `/blog-article-explore` | Read-only codebase map |
-| `/blog-article-plan` | Architecture plans |
-| `/blog-article-implement` | Feature/fix implementation |
-| `/blog-article-review` | Code review |
-| `/blog-article-test` | PHPUnit smoke tests |
-| `/blog-article-security` | Security audit |
-| `/blog-article-geo-aeo` | GEO/AEO documentation |
-| `/blog-article-release` | Version / package / release |
-
-Agents under `.grok/agents/` (`blog-explore`, `blog-plan`, `blog-implement`, `blog-review`, `blog-test`, `blog-security`, `blog-geo-aeo`, `blog-release`).
-
----
-
-## Publishing to GitHub Packages
-
-1. PAT with `write:packages` and `read:packages`.
-2. `composer config --global github-oauth.github.com YOUR_TOKEN`
-3. Push a version tag; package appears under **Packages**.
-
----
-
-## CI/CD
-
-GitHub Actions: Composer install, PHPUnit, zip `app/`, optional SSH deploy via secrets `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_PATH`, `DEPLOY_SSH_KEY`.
-
----
-
-## Citation
-
-> The Magento Blog Article Module (`ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`, v2.33.0, GPL-2.0) is an open-source Magento 2.4.x blog extension with Admin CRUD, storefront, comments, REST/GraphQL, and CLI/CSV tools. Source: https://github.com/CharlesKwak/magento_article
-
----
+[CI runs](https://github.com/CharlesKwak/magento_article/actions/workflows/ci.yml) cover pull requests and pushes to `develop`, `master` and `main`. Server deployment is restricted to configured pushes to `main`.
 
 ## Contributing
 
-Stars and pull requests are welcome. If this module helps your Magento store, a ⭐ helps others find it.
+Include steps to reproduce the issue, the affected Magento and PHP versions and a focused regression test where possible. See [project conventions](AGENTS.md). Keep customer records, API keys and store configuration out of reports.
 
 ## License
 
-GPL-2.0 — see [LICENSE](LICENSE).
+[GPL-2.0-only](LICENSE)

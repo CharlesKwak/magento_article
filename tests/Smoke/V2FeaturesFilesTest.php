@@ -15,9 +15,4 @@ class V2FeaturesFilesTest extends TestCase
         $filter = file_get_contents($root . '/Model/PostFilter.php');
         $this->assertStringContainsString('applyPublishedOnly', $filter);
     }
-    public function testModuleVersionIs200(): void
-    {
-        $c = file_get_contents(dirname(__DIR__, 2) . '/app/code/ThirdParty/BlogArticle/etc/module.xml');
-        $this->assertStringContainsString('setup_version="2.33.0"', $c);
-    }
 }

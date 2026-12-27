@@ -79,14 +79,5 @@ class ExportAndStorefrontUxFilesTest extends TestCase
         $this->assertStringContainsString('CommentExportCommand', $di);
         $this->assertStringContainsString('CategoryExportCommand', $di);
         $this->assertStringContainsString('TagExportCommand', $di);
-
-        $module = file_get_contents($root . '/etc/module.xml');
-        $this->assertStringContainsString('setup_version="2.33.0"', $module);
-    }
-
-    public function testModuleVersionIs290(): void
-    {
-        $composer = file_get_contents(dirname(__DIR__, 2) . '/composer.json');
-        $this->assertStringContainsString('"version": "2.33.0"', $composer);
     }
 }

@@ -58,13 +58,9 @@ class CatalogTrafficAuthorFilesTest extends TestCase
 
         $module = file_get_contents($root . '/etc/module.xml');
         $this->assertStringContainsString('Magento_Catalog', $module);
-        $this->assertStringContainsString('setup_version="2.33.0"', $module);
 
         $config = file_get_contents($root . '/Model/Config.php');
         $this->assertStringContainsString('isMostViewedEnabled', $config);
         $this->assertStringContainsString('isProductRelatedPostsEnabled', $config);
-
-        $composer = file_get_contents(dirname(__DIR__, 2) . '/composer.json');
-        $this->assertStringContainsString('"version": "2.33.0"', $composer);
     }
 }

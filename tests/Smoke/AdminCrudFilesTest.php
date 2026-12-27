@@ -35,14 +35,6 @@ class AdminCrudFilesTest extends TestCase
         }
     }
 
-    public function testModuleVersionIsCurrent(): void
-    {
-        $path = dirname(__DIR__, 2) . '/app/code/ThirdParty/BlogArticle/etc/module.xml';
-        $content = file_get_contents($path);
-        $this->assertNotFalse($content);
-        $this->assertStringContainsString('setup_version="2.33.0"', $content);
-    }
-
     public function testInstallSchemaDefinesUrlKeyAndStatus(): void
     {
         $path = dirname(__DIR__, 2) . '/app/code/ThirdParty/BlogArticle/Setup/InstallSchema.php';

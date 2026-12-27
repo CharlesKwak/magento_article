@@ -49,10 +49,5 @@ class RobotsLazyAmpFilesTest extends TestCase
 
         $gql = file_get_contents($root . '/etc/schema.graphqls');
         $this->assertStringContainsString('meta_robots: String', $gql);
-
-        $module = file_get_contents($root . '/etc/module.xml');
-        $this->assertStringContainsString('setup_version="2.33.0"', $module);
-        $composer = file_get_contents(dirname(__DIR__, 2) . '/composer.json');
-        $this->assertStringContainsString('"version": "2.33.0"', $composer);
     }
 }

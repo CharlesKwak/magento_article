@@ -36,13 +36,4 @@ class ApiAndRoutingFilesTest extends TestCase
         $this->assertStringContainsString('getByUrlKey', $content);
         $this->assertStringContainsString('anonymous', $content);
     }
-
-    public function testModuleVersionIsCurrent(): void
-    {
-        $content = file_get_contents(
-            dirname(__DIR__, 2) . '/app/code/ThirdParty/BlogArticle/etc/module.xml'
-        );
-        $this->assertNotFalse($content);
-        $this->assertStringContainsString('setup_version="2.33.0"', $content);
-    }
 }

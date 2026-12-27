@@ -2,7 +2,7 @@
 
 Each store view can publish feeds and let supported browser agents search and read public posts. Neither feature guarantees indexing, ranking or citations.
 
-**Magento Blog Article Module** · `ThirdParty_BlogArticle` · `thirdparty/module-blog-article` · 2.33.0, unreleased `develop` changes · Magento Open Source or Adobe Commerce 2.4.x · PHP ≥ 8.1
+**Magento Blog Article Module** · `ThirdParty_BlogArticle` · `thirdparty/module-blog-article` · 2.34.0 · Magento Open Source or Adobe Commerce 2.4.x · `magento/framework` ^103.0 · PHP ≥ 8.1
 
 ## Which posts can readers access?
 

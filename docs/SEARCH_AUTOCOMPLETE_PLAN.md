@@ -1,8 +1,8 @@
 # Search Autocomplete — Design & Implementation Plan
 
-**Development status (unreleased)**
+**Implementation status in 2.34.0**
 
-The storefront endpoint and both inputs are implemented. The original design below records the proposed work. The current implementation searches titles with `PostFilter::applyTitleSearch()`, sharing literal wildcard escaping with full search. The store comes from Magento, the response uses `Cache-Control: no-store`, and the UI styles live in `blogarticle.css`.
+The storefront endpoint and both inputs are implemented. The original design below records the proposed work. The current implementation searches titles with `PostFilter::applyTitleSearch()`, sharing literal wildcard escaping with full search. The store comes from Magento, the response uses `Cache-Control: no-store`, and the UI styles live in `blogarticle-search.css`.
 
 The single-segment post matcher already excludes the two-segment route `/blog/search/suggest`. Keeping `search` available preserves existing links to `/blog/search`. The optional GraphQL extension remains deferred.
 

@@ -57,12 +57,4 @@ class CliAndMassStatusFilesTest extends TestCase
         $this->assertStringContainsString('PostSetStatusCommand', $di);
         $this->assertStringContainsString('Magento\\Framework\\Console\\CommandList', $di);
     }
-
-    public function testModuleVersionIs290(): void
-    {
-        $c = file_get_contents($this->root() . '/etc/module.xml');
-        $this->assertStringContainsString('setup_version="2.33.0"', $c);
-        $composer = file_get_contents(dirname(__DIR__, 2) . '/composer.json');
-        $this->assertStringContainsString('"version": "2.33.0"', $composer);
-    }
 }

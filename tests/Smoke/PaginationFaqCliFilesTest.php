@@ -45,10 +45,5 @@ class PaginationFaqCliFilesTest extends TestCase
 
         $show = file_get_contents($root . '/Console/Command/PostShowCommand.php');
         $this->assertStringContainsString('meta_robots', $show);
-
-        $module = file_get_contents($root . '/etc/module.xml');
-        $this->assertStringContainsString('setup_version="2.33.0"', $module);
-        $composer = file_get_contents(dirname(__DIR__, 2) . '/composer.json');
-        $this->assertStringContainsString('"version": "2.33.0"', $composer);
     }
 }

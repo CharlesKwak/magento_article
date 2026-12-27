@@ -1,11 +1,8 @@
 # Dependencies & SBOM-oriented inventory
 
-This document describes what **ThirdParty_BlogArticle** depends on, what runs in production versus development, and how an installing operator should think about MySQL, PHP, and Magento versions.
+**Magento Blog Article Module** 2.34.0 (`thirdparty/module-blog-article`, `ThirdParty_BlogArticle`) runs inside Magento Open Source or Adobe Commerce 2.4.x with PHP ≥ 8.1 and `magento/framework` ^103.0.
 
-It is an **SBOM-style inventory for humans**, not a machine-generated CycloneDX/SPDX file. Generate a formal SBOM from your Magento root if compliance tooling requires it (see [§6](#6-generating-a-machine-readable-sbom)).
-
-Module version: **2.33.0**  
-Package name: `thirdparty/module-blog-article`
+This inventory describes runtime services and development dependencies. Generate a formal SBOM from your Magento root if compliance tooling requires it (see [§6](#6-generating-a-machine-readable-sbom)).
 
 ---
 
@@ -15,7 +12,7 @@ Package name: `thirdparty/module-blog-article`
 |---|---|
 | Application host | Magento Open Source or Adobe Commerce **2.4.x** |
 | Language runtime | **PHP ≥ 8.1** (use the version pair Adobe documents for your Magento patch) |
-| Database | **MySQL 8.0** recommended (or MariaDB version supported by that Magento patch) |
+| Database | A MySQL or MariaDB version supported by the host Magento patch |
 | Search / cache | Elasticsearch/OpenSearch + Redis as required by **Magento**, not by this module |
 | Module third-party PHP libs at runtime | **None** beyond Magento Framework |
 
@@ -29,31 +26,17 @@ Your Magento 2.4.x stack
 
 ---
 
-## 2. Compatibility matrix (declared / inferred)
+## 2. Compatibility and verification
 
-> Status legend: **Declared** = written in `composer.json` or docs; **Inferred** = from Magento 2.4 conventions; **Verified** = covered by automated Magento integration tests in this repo (**none today**).
+Check [Adobe’s system requirements](https://experienceleague.adobe.com/en/docs/commerce-operations/installation-guide/system-requirements) for the exact Magento patch and confirm the deployment on staging.
 
-| Component | Constraint | Status | Notes |
-|---|---|---|---|
-| Magento / Adobe Commerce | 2.4.x (framework ^103.0) | Declared | `composer.json` → `magento/framework: ^103.0` |
-| PHP | ≥ 8.1 | Declared | Upper bound not pinned; follow Magento’s matrix |
-| MySQL | 8.0.x recommended | Inferred | Module uses Magento DDL types only |
-| MariaDB | Magento-supported 10.x line | Inferred | No MariaDB-specific SQL |
-| Elasticsearch / OpenSearch | Magento-required version | Inferred | Module does not query search engine |
-| Redis | Optional/recommended by Magento | Inferred | Module has no direct Redis API use |
-| RabbitMQ | Magento optional | N/A | Not used |
-| Varnish | Magento optional | N/A | FPC may cache the blog page like any other |
+| Scope | Environment |
+|---|---|
+| Module metadata | PHP ≥ 8.1 is required by Composer. The framework requirement appears in `suggest` and `extra.magento` because the host supplies Magento. |
+| Repository tests | PHP 8.1, PHPUnit 10 and Node.js |
+| [Docker integration tests](https://github.com/CharlesKwak/magento_article/tree/v2.34.0/tests/magento) | Magento Open Source 2.4.8, PHP 8.3, MariaDB 11.4 and OpenSearch 3.1 |
 
-### 2.1 Suggested pairings (operator starting point)
-
-Always prefer Adobe’s official system requirements for your exact Magento version. The table below is a **practical starting point** for 2.4.x stores, not a certification claim.
-
-| Magento line | PHP (typical) | MySQL (typical) | Module |
-|---|---|---|---|
-| 2.4.4 – 2.4.5 | 8.1 | 8.0 | Expected compatible |
-| 2.4.6 | 8.1 / 8.2 | 8.0 | Expected compatible |
-| 2.4.7 | 8.2 / 8.3 | 8.0 | Expected compatible (validate PHP ≤ framework support) |
-| 2.3.x | 7.4 / 8.1 (varies) | 5.7 / 8.0 | **Not targeted** (`magento/framework` ^103) |
+The integration suite covers one Magento Open Source configuration. Test Adobe Commerce, other patch levels, custom themes and third-party checkout flows on the target stack.
 
 ---
 
@@ -63,7 +46,7 @@ Always prefer Adobe’s official system requirements for your exact Magento vers
 
 | Component | Version / constraint | Supplier | License (as packaged) | Required |
 |---|---|---|---|---|
-| `ThirdParty_BlogArticle` source | 1.4.0 | This repository | GPL-2.0 (root `LICENSE`; `composer.json` → `GPL-2.0-only`) | Yes |
+| `ThirdParty_BlogArticle` source | 2.34.0 | This repository | GPL-2.0-only | Yes |
 | PHP | ≥ 8.1 | php.net / distro | PHP License | Yes |
 | `magento/framework` | ^103.0 | Adobe / Magento | OSL-3.0 / AFL-3.0 (Magento components) | Yes (peer via Magento) |
 
@@ -77,7 +60,9 @@ These are not Composer requires of the module, but every Magento store already i
 | Component | Role relative to this module |
 |---|---|
 | Magento application (OS/Commerce) | Hosts controllers, layout, blocks, ACL, setup |
-| MySQL / MariaDB | Stores `thirdparty_blogarticle_post` |
+| MySQL / MariaDB | Stores articles, terms, links, comments and aggregate counters |
+| Catalog, inventory, checkout and cookies | Supply product availability, cart operations and consent checks |
+| URL rewrites | Store redirects created by the explicit migration command |
 | Web server (Nginx/Apache) | Serves storefront & Admin |
 | Magento DB adapter (`pdo_mysql`) | Table create & collection load |
 | Magento Adminhtml / Backend | Admin menu, ACL, backend controllers |
@@ -88,25 +73,26 @@ Locked versions from this repository’s `composer.lock` (dev tree). **Do not de
 
 | Package | Locked version | Purpose |
 |---|---|---|
-| `phpunit/phpunit` | 10.5.47 | Test runner |
+| `phpunit/phpunit` | 10.5.64 | Test runner |
 | `phpunit/php-code-coverage` | 10.1.16 | Coverage |
 | `phpunit/php-file-iterator` | 4.1.0 | PHPUnit support |
 | `phpunit/php-invoker` | 4.0.0 | PHPUnit support |
 | `phpunit/php-text-template` | 3.0.1 | PHPUnit support |
 | `phpunit/php-timer` | 6.0.0 | PHPUnit support |
-| `myclabs/deep-copy` | 1.13.1 | Test helper |
-| `nikic/php-parser` | 5.5.0 | Parser (coverage ecosystem) |
+| `myclabs/deep-copy` | 1.13.4 | Test helper |
+| `nikic/php-parser` | 5.8.0 | Parser (coverage ecosystem) |
 | `phar-io/manifest` | 2.0.4 | PHAR metadata |
 | `phar-io/version` | 3.2.1 | Version parsing |
 | `sebastian/cli-parser` | 2.0.1 | PHPUnit ecosystem |
 | `sebastian/code-unit` | 2.0.0 | PHPUnit ecosystem |
 | `sebastian/code-unit-reverse-lookup` | 3.0.0 | PHPUnit ecosystem |
-| `sebastian/comparator` | 5.0.3 | PHPUnit ecosystem |
+| `sebastian/comparator` | 5.0.5 | PHPUnit ecosystem |
 | `sebastian/complexity` | 3.2.0 | PHPUnit ecosystem |
 | `sebastian/diff` | 5.1.1 | PHPUnit ecosystem |
 | `sebastian/environment` | 6.1.0 | PHPUnit ecosystem |
-| `sebastian/exporter` | 5.1.2 | PHPUnit ecosystem |
-| (+ other `sebastian/*` locked with PHPUnit 10) | — | PHPUnit ecosystem |
+| `sebastian/exporter` | 5.1.4 | PHPUnit ecosystem |
+| `theseer/tokenizer` | 1.3.1 | Coverage |
+| Other `sebastian/*` packages | See `composer.lock` | PHPUnit ecosystem |
 
 Declared in `composer.json`:
 
@@ -118,13 +104,14 @@ Declared in `composer.json`:
 
 ### 3.4 Database schema artifact (data plane)
 
-| Object | Name | Created by |
-|---|---|---|
-| Table | `thirdparty_blogarticle_post` | `Setup/InstallSchema.php` on `setup:upgrade` |
-| Columns | `post_id`, `title`, `content`, `creation_time` | Same |
-| Magento setup registry | `setup_module.module = ThirdParty_BlogArticle` | Magento setup |
+Run `setup:upgrade` to apply the module's declarative schema and patches. Each module table uses the prefix `thirdparty_blogarticle_` after any Magento table prefix.
 
-No foreign keys, no views, no triggers, no stored procedures.
+| Table suffix | Contents |
+|---|---|
+| `post`, `category`, `tag` | Articles, metadata and taxonomy |
+| `post_tag`, `post_product` | Article relationships |
+| `comment` | Comment author, optional email, text, reply relationship and approval |
+| `analytics` | Impressions, clicks, cart additions and assisted orders by UTC day, store, post and product |
 
 ---
 
@@ -132,9 +119,11 @@ No foreign keys, no views, no triggers, no stored procedures.
 
 | Destination | Used by module at runtime? |
 |---|---|
-| External HTTP APIs | No |
-| CDN | No |
-| Telemetry / analytics | No |
+| [OpenAI Responses API](COMMERCE_GUIDES.md#how-can-an-editor-request-ai-suggestions) | Optional. Disabled by default. A confirmed editorial request sends selected text and task-specific context to OpenAI. |
+| Google reCAPTCHA | Optional. When enabled, the comment form uses Google resources and the server verifies tokens with Google. |
+| External images | Browsers may fetch media from configured hosts or URLs in articles. |
+| [Commerce analytics](ANALYTICS.md) | Disabled by default. Consented events use the store's own endpoint. Optional data layer events can be forwarded by merchant-configured tags. |
+| [AI discovery](AI_DISCOVERY.md) | Store-hosted public endpoints and browser tools are enabled by default for eligible posts. These features do not call an AI provider. |
 | License servers | No |
 | Composer / Packagist | Install-time only (if using Composer) |
 
@@ -144,11 +133,11 @@ No foreign keys, no views, no triggers, no stored procedures.
 
 | Topic | Note |
 |---|---|
-| Attack surface | Public storefront search/list/detail; public REST + GraphQL read; Admin CRUD/config behind ACL |
-| XSS | Storefront `content` uses HTML allow-list escaping; still restrict Admin access to trusted staff |
-| Secrets | Module introduces no new credentials or API keys |
+| Public access | Storefront search, articles, discovery endpoints, REST and GraphQL expose public content. Review store-level discovery and robots settings. |
+| Editor access | The storefront filters article HTML and image attributes. Limit Admin access and external editorial requests to authorized staff. |
+| Secrets | Optional reCAPTCHA and OpenAI integrations require credentials. The assistant key uses encrypted Magento configuration and is marked sensitive for export. |
 | License | Root `LICENSE` = GPL-2.0; `composer.json` = `GPL-2.0-only` (aligned from 1.1.0) |
-| PII | Default schema has no customer PII fields; content free-text may still contain personal data if authors paste it |
+| Personal data | Comments include a name and may contain an email address. Review retention, analytics consent and content selected for external requests. |
 
 ---
 
@@ -194,12 +183,10 @@ GitHub Actions workflow (`.github/workflows/ci.yml`) currently:
 | Runner | `ubuntu-latest` |
 | PHP | 8.1 |
 | Extensions (CI) | `mbstring`, `intl`, `dom` |
-| Commands | `composer install`, PHPUnit, zip `app/` |
-| Deploy | Optional SCP when branch is `main` and secrets are set |
-
-**Note for operators:** CI does **not** spin up Magento or MySQL. Green CI means repository smoke tests passed, not that Magento integration was verified.
-
-Also note the workflow listens to branch name `main`, while this project historically uses `master` / `develop`—align branch names if you rely on CI for every push.
+| Build | Composer install, PHPUnit, PHP and template syntax, JavaScript tests, preview build and ZIP checks |
+| Integration | Docker Compose provisions the Magento environment in section 2, installs and compiles the module, runs the fixtures and removes test services. |
+| Triggers | Pull requests, manual dispatch and pushes to `develop`, `master` or `main` |
+| Server deployment | Optional SCP on a `main` push after both jobs pass, when deployment secrets are configured |
 
 ---
 
@@ -212,10 +199,11 @@ Also note the workflow listens to branch name `main`, while this project histori
 - `README.md`
 - `LICENSE`
 - `docs/`
+- `llms.txt`
 
-Package artifact name: `thirdparty-blog-article-2.33.0.zip`.
+The default archive is `thirdparty-blog-article-2.34.0.zip`. The `--module-root` option creates `thirdparty-blog-article-module-2.34.0.zip` with module files, license and adjusted Composer autoload paths at the archive root. [Extract outside the store](INSTALLATION_GUIDE.md#method-c--manual-zip-package) to avoid overwriting Magento's root files.
 
-It does **not** ship `vendor/`, `composer.lock`, or Magento core. Target systems must already have Magento + PHP + MySQL.
+Both archives omit `vendor/`, `composer.lock` and Magento core. Install into an existing Magento environment.
 
 ---
 
@@ -224,6 +212,6 @@ It does **not** ship `vendor/`, `composer.lock`, or Magento core. Target systems
 | Document | Purpose |
 |---|---|
 | [INSTALLATION_GUIDE.md](./INSTALLATION_GUIDE.md) | Install & verify on Magento |
-| [USER_GUIDE.md](./USER_GUIDE.md) | Operate lists & manage posts via SQL |
+| [USER_GUIDE.md](./USER_GUIDE.md) | Manage articles and storefront settings |
 | [RELEASE_NOTES.md](./RELEASE_NOTES.md) | Changelog |
 | [README.md](../README.md) | Project overview |

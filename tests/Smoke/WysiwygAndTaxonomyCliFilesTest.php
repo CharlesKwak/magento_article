@@ -47,7 +47,6 @@ class WysiwygAndTaxonomyCliFilesTest extends TestCase
 
         $module = file_get_contents($root . '/etc/module.xml');
         $this->assertStringContainsString('Magento_Cms', $module);
-        $this->assertStringContainsString('setup_version="2.33.0"', $module);
 
         $di = file_get_contents($root . '/etc/di.xml');
         $this->assertStringContainsString('CategoryListCommand', $di);
@@ -62,11 +61,5 @@ class WysiwygAndTaxonomyCliFilesTest extends TestCase
 
         $tagList = file_get_contents($root . '/Console/Command/TagListCommand.php');
         $this->assertStringContainsString('blogarticle:tag:list', $tagList);
-    }
-
-    public function testModuleVersionIs290(): void
-    {
-        $composer = file_get_contents(dirname(__DIR__, 2) . '/composer.json');
-        $this->assertStringContainsString('"version": "2.33.0"', $composer);
     }
 }

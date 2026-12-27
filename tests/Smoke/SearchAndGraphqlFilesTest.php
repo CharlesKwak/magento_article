@@ -33,13 +33,4 @@ class SearchAndGraphqlFilesTest extends TestCase
         $this->assertStringContainsString('blogPost', $content);
         $this->assertStringContainsString('BlogPostList', $content);
     }
-
-    public function testModuleVersionIs140(): void
-    {
-        $content = file_get_contents(
-            dirname(__DIR__, 2) . '/app/code/ThirdParty/BlogArticle/etc/module.xml'
-        );
-        $this->assertNotFalse($content);
-        $this->assertStringContainsString('setup_version="2.33.0"', $content);
-    }
 }

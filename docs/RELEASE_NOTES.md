@@ -1,34 +1,39 @@
 # Release Notes
 
-## Unreleased
+## 2.34.0 - 2026-12-27
 
-- Added the [buying guide workflow](COMMERCE_GUIDES.md). The Admin product picker preserves numeric SKUs and rejects unknown references. Post, tag and product relationship writes share a transaction. Cards show catalog prices and availability, compare products and allow eligible simple products to be added to a cart.
-- Added **Blog Content Health**, a store-scoped review of product eligibility, age, search restrictions and unambiguous guest price differences. The optional editorial assistant supports human-reviewed text, product and link suggestions and translations.
-- Added [consent-based commerce analytics](ANALYTICS.md) with store, post and product counts for impressions, clicks, cart additions and assisted orders. Collection, data layer events and the assistant are disabled by default.
-- Added [CSV profiles and controlled 301 redirects](MIGRATION.md). Product SKUs survive export and reimport. Existing stores should back up content, media and rewrites and run a dry run before importing.
-- New sample articles start as drafts. Previously seeded content is unchanged. Blog sitemap entries exclude posts with noindex or none. Article images use a restricted set of URLs and attributes.
-- Run `setup:upgrade` for the analytics table, refresh ACL roles, compile DI, redeploy static assets as appropriate and clear Magento caches. Review consent choices before activating analytics.
+Magento Blog Article Module 2.34.0 connects buying guides to the store catalog. Readers can compare products and add eligible items to their carts. Editors can find guides affected by a catalog change and measure which articles assisted checkout.
 
-- Added [per-store feed and WebMCP settings](AI_DISCOVERY.md). Eligible posts now have a blog index at `/blog/llms.txt`, JSON Feed summaries and Markdown copies. Supported browsers expose read-only search and current-article tools. Both settings default to enabled and respect store and post robots restrictions.
-- Linked visible list entries to their canonical BlogPosting identifiers in JSON-LD. Article metadata includes the store language, author, category and valid publication and modification times when available. Enabled FAQs appear on the first unfiltered list page.
-- Preserved the post modification time when incrementing the view count. Previously recorded timestamps remain unchanged.
+`thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · GPL-2.0-only · Magento Open Source or Adobe Commerce 2.4.x · `magento/framework` ^103.0 · PHP ≥ 8.1, subject to the host's requirements.
 
-- The journal layout pairs a large cover with the first story, adapts the remaining cards to one, two or three columns and limits article text to a 720px reading column. Supporting blocks appear below the stories.
-- Storefront templates and CSS are split by feature. Run `php scripts/preview/build.php` in the source repository for English and Korean examples using the module templates and sample content.
+### Added
 
-- Aligned post cards, filters, sidebar lists and article sections with a six-size type scale and 4px spacing steps. Added layered card and button borders, distinct keyboard focus and contrast tests for the default palette. Current filters and page numbers are labels. Reply buttons appear only when their handler is ready.
+- **Product selection and shopping.** Search by SKU or name in Admin. Place `[blog-products]` in its own paragraph to show images, catalog prices, availability and product comparison. Eligible simple products support direct cart additions. Signed previews disable purchases. [Buying guides](https://github.com/CharlesKwak/magento_article/blob/v2.34.0/docs/COMMERCE_GUIDES.md)
+- **Blog Content Health.** Filter published guides by store, SKU and age. Inspect missing or disabled products, website and visibility mismatches, stock warnings and indexing restrictions. The price check compares a single unambiguous article amount with the guest price of one linked simple product.
+- **Blog Commerce Analytics.** Count consented impressions, product clicks, cart additions and assisted orders by store, post and product. Optional data layer events work with a merchant's tag manager. Assisted orders indicate checkout activity, not paid revenue. [Measurement and consent](https://github.com/CharlesKwak/magento_article/blob/v2.34.0/docs/ANALYTICS.md)
+- **Editorial assistant.** Request a guide, recommendations, claim review, internal links, an excerpt or a translation. The editor must confirm each request and review the suggestion. The optional integration requires an OpenAI project key and may incur charges.
+- **Migration.** Import supported WordPress, Magefan and Mageplaza CSV snapshots. Map staged media and existing categories and tags. Preview and explicitly apply store-specific 301 redirects, then roll back eligible redirects using the manifest. [Migration runbook](https://github.com/CharlesKwak/magento_article/blob/v2.34.0/docs/MIGRATION.md)
+- **Public discovery.** Store-specific article indexes, JSON Feed, Markdown and read-only WebMCP tools respect post and store restrictions. Feeds and WebMCP default to enabled and have independent switches. [AI discovery](https://github.com/CharlesKwak/magento_article/blob/v2.34.0/docs/AI_DISCOVERY.md)
 
-- The [CSS Custom Highlight API](https://developer.mozilla.org/en-US/docs/Web/API/CSS_Custom_Highlight_API) marks matching text in result titles, authors and excerpts on supported browsers. No markup is inserted into post content.
-- Eligible devices offer native sharing of the post title and canonical URL. Social links remain available, and a selectable URL provides a fallback if clipboard access fails. Signed previews hide the share section.
-- A draft save conflict preserves the editor's input and restores the current publication state. UTC date validation now respects the supported MySQL timestamp range.
-- Fixed ambiguous numeric category and tag keys, removed stale taxonomy keys from generated links and clamped out-of-range pagination.
+### Changed and fixed
 
-- Storefront search can suggest up to eight titles after two characters. The list and sidebar use the same store-scoped setting and endpoint.
-- Search, category, tag, author, archive and sort selections survive navigation. Changing filters resets the page number. Post cards and bounded pagination adapt to narrow screens.
-- The list emits one set of pagination links, includes the page number in canonical and alternate URLs and marks search results `NOINDEX,FOLLOW`. Article descriptions fall back to the excerpt or body.
-- The first list image and article cover receive high fetch priority. Post lists batch tag lookups. Neighbor navigation requests one matching post in each direction.
-- Editors can save new and disabled posts as drafts, review visibility, enter an optional UTC publish date and check field lengths. Generated post keys avoid reserved paths even for titles with no ASCII letters or digits.
-- No schema changes. Refresh generated dependency injection metadata, deploy static assets for the active themes and locales and clean Magento caches as part of deployment.
+- Numeric SKUs retain leading zeroes. Explicit `sku:00123` and `id:123` remove ambiguity. Bare values try exact SKU matches first. REST and GraphQL accept product IDs. Invalid references stop saves before replacing links. Post, tag and product changes share a transaction.
+- The storefront filters ineligible catalog products. CSV export and reimport preserve product SKUs. Approved article images retain alt text and captions through restricted HTML rendering.
+- The responsive journal layout includes search suggestions, match highlighting and native sharing with fallbacks. Keyboard focus, text contrast, pagination, filter state and narrow layouts received updates.
+- Editors can save drafts and schedule posts in UTC. Save conflicts preserve editor input. New sample posts start as drafts. Existing examples keep their publication status.
+- Public article metadata uses canonical identifiers. The sitemap excludes posts with `noindex` or `none`. View counts no longer change the last edit time.
+- Fixed routing loops, Admin ACL structure, related-post queries and REST update IDs. Added real Magento Open Source 2.4.8 installation, DI compilation and guest cart checks to CI.
+
+### Installation and upgrade
+
+1. Back up the store database, media and code. Test on staging. Choose the GitHub VCS constraint `2.34.0` or a single ZIP format. The application ZIP includes the `app/code` path. Copy only the module directory into Magento. The module-root ZIP is for tools that expect `registration.php` at the root.
+2. Run `php bin/magento setup:upgrade` to create the `thirdparty_blogarticle_analytics` table. Use your normal deployment process to recompile DI, deploy static assets for active themes and locales and refresh caches.
+3. Review Admin role permissions and previously published sample content. Check numeric product references, dry-run imports and verify a guide in each store view.
+4. Commerce analytics, data layer events and the editorial assistant start **disabled**. Configure consent and review the information sent to the AI provider before enabling them.
+
+[Installation guide](https://github.com/CharlesKwak/magento_article/blob/v2.34.0/docs/INSTALLATION_GUIDE.md) · [Full comparison](https://github.com/CharlesKwak/magento_article/compare/v2.33.0...v2.34.0)
+
+---
 
 ## 2.33.0 - 2026-07-14
 

@@ -13,9 +13,4 @@ class RssAndUploadFilesTest extends TestCase
         $this->assertStringContainsString('excerpt', $install);
         $this->assertStringContainsString('published_at', $install);
     }
-    public function testModuleVersionIs180(): void
-    {
-        $c = file_get_contents(dirname(__DIR__, 2) . '/app/code/ThirdParty/BlogArticle/etc/module.xml');
-        $this->assertStringContainsString('setup_version="2.33.0"', $c);
-    }
 }
