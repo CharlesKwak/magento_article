@@ -11,7 +11,11 @@ Open either file in a browser. Search for a word, combine a category with a tag,
 
 ## What is simulated?
 
-Forma, its six articles, authors, dates and view counts are sample data. The cover images in [media](media/) are AI-generated illustrations for this example store. The [index illustration](journal-list.webp) and [article illustration](journal-post.webp) in the README use this content and the module palette. They are documentation artwork, not live Magento captures. The prior [Admin grid example](admin-posts.png) is a legacy mockup.
+Forma, its six articles, authors, dates and view counts are sample data. The cover images in [media](media/) are AI-generated illustrations for this example store.
+
+The README shows the [desktop list](journal-list.webp), [desktop article](journal-post.webp), [mobile list](journal-list-mobile.webp) and [mobile article](journal-post-mobile.webp). These are static HTML renders of the English sample at 1440px and 390px, respectively. Mobile images use double resolution for readability. The article is the second sample post, available at `index.html#post-2`.
+
+The images were produced offline using WeasyPrint 70 from the generated HTML. Width rules were resolved for each layout. Print-specific styles supplied form controls, text wrapping and grid behavior where the renderer differs from a browser. These images illustrate the templates and sample content. They do not verify browser or device behavior. The prior [Admin grid example](admin-posts.png) is a legacy mockup.
 
 The preview includes a sample store header. The module uses the installed Magento theme's header. Filtering and sorting work in memory. Magento routing, autocomplete requests, comments, sharing, feeds, pagination and Admin actions need a real store for end-to-end checks. The full extension requires Magento Open Source or Adobe Commerce with `magento/framework` ^103.0.
 

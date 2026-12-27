@@ -6,15 +6,23 @@ Publish and manage a store blog in Magento Open Source or Adobe Commerce 2.4.x. 
 
 ## Storefront preview
 
-The **unreleased development branch** presents the first illustrated story beside its cover on wide screens. Readers can search, sort and filter the collection by both category and tag.
+These desktop and mobile views use the development branch's storefront templates and a fictional homewares store called Forma. They were rendered offline from the generated HTML with a document renderer. Browser layout and the installed Magento theme can differ.
 
-![Journal index with a stoneware cover story, category and tag filters, and a grid of related editorial photography](docs/screenshots/journal-list.webp)
+### Desktop · 1440px
 
-Open a story for a larger cover, author and publication details, linked tags and a narrower reading column.
+![Journal index with category filters, the lead story and a three-column article grid](docs/screenshots/journal-list.webp)
 
-![Article about an oak reading chair with a centered heading, author, publication date and reading time](docs/screenshots/journal-post.webp)
+![Article with an oak chair cover, table of contents and a narrow reading column](docs/screenshots/journal-post.webp)
 
-These illustrations use sample stories and generated photography for a fictional homewares store. Build the **English and Korean** previews from the module templates with PHP 8.1 or newer and SimpleXML.
+### Mobile · 390px
+
+| Journal index | Article |
+| --- | --- |
+| ![Single-column index with stacked search controls and a featured story](docs/screenshots/journal-list-mobile.webp) | ![Mobile article with title, metadata, cover and table of contents](docs/screenshots/journal-post-mobile.webp) |
+
+### Try the interactive preview
+
+Build the **English and Korean** previews from the module templates with PHP 8.1 or newer and SimpleXML.
 
 ```bash
 php scripts/preview/build.php
