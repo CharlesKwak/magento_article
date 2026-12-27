@@ -2,14 +2,32 @@ name: CI/CD
 
 on:
   push:
-    branches: [ main ]
+    branches: [ develop, master, main ]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
+  magento:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      COMPOSE_FILE: tests/magento/compose.yaml
+    steps:
+      - uses: actions/checkout@v5
+      - name: Start disposable services
+        run: docker compose up -d --wait --wait-timeout 240
+      - name: Install, compile and test Magento Open Source
+        run: docker compose exec -T shop bash /checks/run.sh
+      - name: Remove test services and anonymous volumes
+        if: always()
+        run: docker compose down -v
   build:
     runs-on: ubuntu-latest
     env:
-      DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+      DUMMY_DATA_FILE: tests/Data/dummy_posts.json
     steps:
       - name: Checkout code
         uses: actions/checkout@v5
@@ -20,12 +38,32 @@ jobs:
           extensions: mbstring, intl, dom
       - name: Install dependencies
         run: composer install --no-interaction --no-progress
-      - name: Run tests
-        run: ./vendor/bin/phpunit --configuration tests/phpunit.xml
+      - name: PHP tests and syntax
+        run: |
+          ./vendor/bin/phpunit --configuration tests/phpunit.xml
+          find app tests scripts/preview -type f \( -name '*.php' -o -name '*.phtml' \) -print0 | xargs -0 -n1 php -l
+      - name: JavaScript behavior and preview build
+        run: |
+          for test in tests/js/*.test.js; do node --unhandled-rejections=strict "$test"; done
+          php scripts/preview/build.php
+      - name: Verify module archives
+        run: |
+          bash scripts/package_module.sh
+          bash scripts/package_module.sh --module-root
+          for archive in dist/*.zip; do unzip -tq "$archive"; done
+
+  deploy:
+    needs: [build, magento]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+    steps:
+      - uses: actions/checkout@v5
       - name: Package module
         run: zip -r module.zip app
       - name: Deploy to server
-        if: github.ref == 'refs/heads/main' && env.DEPLOY_HOST != ''
+        if: env.DEPLOY_HOST != ''
         env:
           HOST: ${{ secrets.DEPLOY_HOST }}
           USER: ${{ secrets.DEPLOY_USER }}
