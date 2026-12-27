@@ -37,4 +37,16 @@ $description = $block->getFilterDescription();
             <?= /* @noEscape */ $block->fetchView($block->getTemplateFile('ThirdParty_BlogArticle::list/pager.phtml')) ?>
         <?php endif; ?>
     <?php endif; ?>
+    <?php $questions = $block->getFaqItems(); ?>
+    <?php if ($questions): ?>
+        <section class="blog-faq" aria-labelledby="blog-faq-heading">
+            <h2 id="blog-faq-heading"><?= $block->escapeHtml(__('Frequently asked questions')) ?></h2>
+            <?php foreach ($questions as $item): ?>
+                <details>
+                    <summary><?= $block->escapeHtml($item['question']) ?></summary>
+                    <p><?= $block->escapeHtml($item['answer']) ?></p>
+                </details>
+            <?php endforeach; ?>
+        </section>
+    <?php endif; ?>
 </div>

@@ -8,6 +8,8 @@ use Magento\Framework\View\Element\Template;
 use Magento\Framework\View\Element\Template\Context;
 use Magento\Store\Model\StoreManagerInterface;
 use ThirdParty\BlogArticle\Model\Config;
+use ThirdParty\BlogArticle\Model\Discovery\ArticleText;
+use ThirdParty\BlogArticle\Model\Discovery\RobotsPolicy;
 use ThirdParty\BlogArticle\Model\ResourceModel\Category\Collection as CategoryCollection;
 use ThirdParty\BlogArticle\Model\ResourceModel\Tag\Collection as TagCollection;
 use ThirdParty\BlogArticle\Model\FeaturedImageUploader;
@@ -72,7 +74,7 @@ class Article extends Template implements IdentityInterface
         $this->pageConfig->getTitle()->set($this->getListPageTitle());
         $this->pageConfig->setDescription($this->getListPageDescription());
         if ($this->getSearchQuery() !== '') {
-            $this->pageConfig->setRobots('NOINDEX,FOLLOW');
+            $this->pageConfig->setRobots(RobotsPolicy::forPage($this->config->getDefaultRobots(), 'NOINDEX,FOLLOW'));
         }
         $canonical = $this->getCanonicalUrl();
         if ($canonical !== '') {
@@ -508,10 +510,10 @@ class Article extends Template implements IdentityInterface
     {
         $urlKey = (string) $post->getUrlKey();
         if ($urlKey !== '') {
-            return $this->getUrl('', ['_direct' => 'blog/' . $urlKey]);
+            return $this->getUrl('', ['_direct' => 'blog/' . $urlKey, '_nosid' => true]);
         }
 
-        return $this->getUrl('blog/post/view', ['id' => (int) $post->getId()]);
+        return $this->getUrl('blog/post/view', ['id' => (int) $post->getId(), '_nosid' => true]);
     }
 
     /**
@@ -661,7 +663,7 @@ class Article extends Template implements IdentityInterface
      */
     public function getFaqItems(): array
     {
-        if (!$this->config->isListFaqSchemaEnabled()) {
+        if (!$this->config->isListFaqSchemaEnabled() || $this->getCurrentPage() !== 1 || $this->getListFilters()) {
             return [];
         }
         $items = $this->config->getListFaqSchemaItems();
@@ -702,9 +704,9 @@ class Article extends Template implements IdentityInterface
 
     public function getListPageDescription(): string
     {
-        $description = trim(strip_tags($this->getFilterDescription()));
+        $description = ArticleText::plainText($this->getFilterDescription(), 200);
         if ($description !== '') {
-            return mb_substr($description, 0, 200, 'UTF-8');
+            return $description;
         }
         $metaDescription = $this->config->getListMetaDescription();
         if ($metaDescription !== '') {
@@ -739,6 +741,9 @@ class Article extends Template implements IdentityInterface
         ];
         // First post featured image as list preview when available.
         foreach ($this->getPosts() as $post) {
+            if (!RobotsPolicy::allowsIndexing($post->getData('meta_robots'))) {
+                continue;
+            }
             $image = $this->getFeaturedImageUrl($post);
             if ($image !== '') {
                 $tags[] = ['property' => 'og:image', 'content' => $image];
@@ -749,16 +754,43 @@ class Article extends Template implements IdentityInterface
         return $tags;
     }
 
-    /**
-     * JSON-LD: CollectionPage + BreadcrumbList for list/filter views.
-     */
+    /** Use the displayed collection and its original positions, even when a card opts out. */
+    private function getStructuredListItems(): array
+    {
+        $position = ($this->getCurrentPage() - 1) * $this->getPageSize();
+        $items = [];
+        foreach ($this->getPosts() as $post) {
+            ++$position;
+            if (!RobotsPolicy::allowsDiscovery($post->getData('meta_robots'))) {
+                continue;
+            }
+            $url = $this->getPostUrl($post);
+            $items[] = [
+                '@type' => 'ListItem',
+                'position' => $position,
+                'url' => $url,
+                'item' => [
+                    '@type' => 'BlogPosting',
+                    '@id' => $url . '#article',
+                    'url' => $url,
+                    'headline' => (string) $post->getTitle(),
+                ],
+            ];
+        }
+        return $items;
+    }
+
     public function getJsonLd(): string
     {
+        if (!$this->config->allowsDiscovery() || $this->getSearchQuery() !== '') {
+            return '';
+        }
         $blogName = $this->config->getBlogName();
-        $listUrl = $this->getUrl('blog/index/index');
+        $listUrl = $this->getUrl('', $this->listRoute([]));
         $pageUrl = $this->getCanonicalUrl();
         $breadcrumb = [
             '@type' => 'BreadcrumbList',
+            '@id' => $pageUrl . '#breadcrumb',
             'itemListElement' => [
                 [
                     '@type' => 'ListItem',
@@ -784,20 +816,34 @@ class Article extends Template implements IdentityInterface
             ];
         }
 
-        $graph = [
-            [
-                '@type' => 'CollectionPage',
-                'name' => $this->getListPageTitle(),
-                'description' => $this->getListPageDescription(),
-                'url' => $pageUrl,
-                'isPartOf' => [
-                    '@type' => 'Blog',
-                    'name' => $blogName,
-                    'url' => $listUrl,
-                ],
+        $page = [
+            '@type' => 'CollectionPage',
+            '@id' => $pageUrl,
+            'name' => $this->getListPageTitle(),
+            'description' => $this->getListPageDescription(),
+            'url' => $pageUrl,
+            'breadcrumb' => ['@id' => $breadcrumb['@id']],
+            'isPartOf' => [
+                '@type' => 'Blog',
+                '@id' => $listUrl . '#blog',
+                'name' => $blogName,
+                'url' => $listUrl,
             ],
-            $breadcrumb,
         ];
+        $locale = trim((string) $this->storeManager->getStore()->getConfig('general/locale/code'));
+        if ($locale !== '') {
+            $page['inLanguage'] = str_replace('_', '-', $locale);
+        }
+        $items = $this->getStructuredListItems();
+        if ($items) {
+            $page['mainEntity'] = [
+                '@type' => 'ItemList',
+                '@id' => $pageUrl . '#posts',
+                'numberOfItems' => $this->getTotalCount(),
+                'itemListElement' => $items,
+            ];
+        }
+        $graph = [$page, $breadcrumb];
 
         $faqItems = $this->getFaqItems();
         if ($faqItems) {
@@ -820,6 +866,7 @@ class Article extends Template implements IdentityInterface
             if ($entities) {
                 $graph[] = [
                     '@type' => 'FAQPage',
+                    '@id' => $pageUrl . '#faq',
                     'mainEntity' => $entities,
                 ];
             }
@@ -829,7 +876,10 @@ class Article extends Template implements IdentityInterface
             '@context' => 'https://schema.org',
             '@graph' => $graph,
         ];
-        return (string) json_encode($data, JSON_HEX_TAG | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+        return (string) json_encode(
+            $data,
+            JSON_HEX_TAG | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE
+        );
     }
 
     /**

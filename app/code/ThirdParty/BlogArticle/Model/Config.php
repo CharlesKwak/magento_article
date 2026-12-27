@@ -6,6 +6,7 @@ namespace ThirdParty\BlogArticle\Model;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\Encryption\EncryptorInterface;
 use Magento\Store\Model\ScopeInterface;
+use ThirdParty\BlogArticle\Model\Discovery\RobotsPolicy;
 
 class Config
 {
@@ -22,6 +23,8 @@ class Config
     public const XML_PATH_SEO_AMPHTML_PATTERN = 'blogarticle/seo/amphtml_url_pattern';
     public const XML_PATH_SEO_FAQ_ENABLED = 'blogarticle/seo/list_faq_schema_enabled';
     public const XML_PATH_SEO_FAQ_JSON = 'blogarticle/seo/list_faq_schema_json';
+    public const XML_PATH_DISCOVERY_FEEDS = 'blogarticle/discovery/feeds_enabled';
+    public const XML_PATH_WEBMCP = 'blogarticle/discovery/webmcp_enabled';
     public const XML_PATH_READING_MODE = 'blogarticle/display/reading_mode_link';
     public const XML_PATH_LAZY_LOAD = 'blogarticle/display/lazy_load_images';
     public const XML_PATH_TOC_ENABLED = 'blogarticle/display/toc_enabled';
@@ -72,6 +75,32 @@ class Config
             $storeId
         ));
         return $name !== '' ? $name : (string) __('Blog');
+    }
+
+    public function getDefaultRobots(?int $storeId = null): string
+    {
+        return (string) $this->scopeConfig->getValue(
+            'design/search_engine_robots/default_robots',
+            ScopeInterface::SCOPE_STORE,
+            $storeId
+        );
+    }
+
+    public function allowsDiscovery(?int $storeId = null): bool
+    {
+        return RobotsPolicy::allowsDiscovery($this->getDefaultRobots($storeId));
+    }
+
+    public function isDiscoveryFeedsEnabled(?int $storeId = null): bool
+    {
+        return $this->allowsDiscovery($storeId)
+            && $this->scopeConfig->isSetFlag(self::XML_PATH_DISCOVERY_FEEDS, ScopeInterface::SCOPE_STORE, $storeId);
+    }
+
+    public function isWebMcpEnabled(?int $storeId = null): bool
+    {
+        return $this->allowsDiscovery($storeId)
+            && $this->scopeConfig->isSetFlag(self::XML_PATH_WEBMCP, ScopeInterface::SCOPE_STORE, $storeId);
     }
 
     public function isShowTopMenu(?int $storeId = null): bool

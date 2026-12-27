@@ -38,6 +38,9 @@ class CatalogTrafficAuthorFilesTest extends TestCase
         $controller = file_get_contents($root . '/Controller/Post/View.php');
         $this->assertStringContainsString('PostViewCounter', $controller);
         $this->assertStringContainsString('increment', $controller);
+        $counter = file_get_contents($root . '/Model/PostViewCounter.php');
+        $this->assertStringContainsString('`view_count` = `view_count` + 1', $counter);
+        $this->assertStringContainsString('`update_time` = `update_time`', $counter);
 
         $router = file_get_contents($root . '/Controller/Router.php');
         $this->assertStringContainsString('blog/author/', $router);

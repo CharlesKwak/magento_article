@@ -86,7 +86,7 @@
                        showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Emit FAQPage Schema on Blog List</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
-                    <comment>Adds JSON-LD FAQPage on the blog list (built-in Q&amp;A or custom JSON below).</comment>
+                    <comment>Shows the same questions to readers and in JSON-LD on the first unfiltered blog page.</comment>
                 </field>
                 <field id="list_faq_schema_json" translate="label comment" type="textarea" sortOrder="70"
                        showInDefault="1" showInWebsite="1" showInStore="1">
@@ -150,6 +150,22 @@
                     <label>Show Share Links on Post</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                     <comment>Controls device sharing, link copying, email and social links on public posts.</comment>
+                </field>
+            </group>
+
+            <group id="discovery" translate="label" sortOrder="17" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>AI Discovery</label>
+                <field id="feeds_enabled" translate="label comment" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Publish Public Blog Feeds and Markdown</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Publishes a blog llms.txt index, JSON Feed and Markdown copies of eligible posts.</comment>
+                </field>
+                <field id="webmcp_enabled" translate="label comment" type="select" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Read-Only WebMCP Tools</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Enables public search and article endpoints for browser agents. WebMCP requires a supported secure browser context.</comment>
                 </field>
             </group>
 

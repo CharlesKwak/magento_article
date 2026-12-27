@@ -34,7 +34,12 @@ namespace Magento\Framework\Component {
 namespace Magento\Framework\View\Element {
     class Template
     {
+        public function __construct($context = null, array $data = []) {}
     }
+}
+
+namespace Magento\Framework\View\Element\Template {
+    class Context {}
 }
 
 namespace Magento\Framework\Data {
@@ -54,6 +59,11 @@ namespace Magento\Framework\DB\Sql {
 }
 
 namespace Magento\Framework {
+    class Url
+    {
+        public const REWRITE_REQUEST_PATH_ALIAS = 'rewrite_request_path';
+    }
+
     interface UrlInterface
     {
         public function getUrl($routePath = null, $routeParams = null);
@@ -168,6 +178,11 @@ namespace Magento\Framework\DataObject {
 }
 
 namespace Magento\Store\Model {
+    interface ScopeInterface
+    {
+        public const SCOPE_STORE = 'store';
+    }
+
     if (!interface_exists(StoreManagerInterface::class, false)) {
         interface StoreManagerInterface
         {
@@ -207,6 +222,86 @@ namespace Magento\Framework\Model\ResourceModel\Db\Collection {
             {
                 return count($this->_items);
             }
+        }
+    }
+}
+
+namespace Magento\Framework\App {
+    interface RouterInterface
+    {
+        public function match(RequestInterface $request);
+    }
+
+    class ActionFactory
+    {
+        public function create($actionName) {}
+    }
+
+    interface RequestInterface
+    {
+        public function getParam($key, $defaultValue = null);
+    }
+}
+
+namespace Magento\Framework\App\Action {
+    interface HttpGetActionInterface
+    {
+        public function execute();
+    }
+}
+
+namespace Magento\Framework\App\Config {
+    interface ScopeConfigInterface
+    {
+        public function getValue($path, $scopeType = null, $scopeCode = null);
+        public function isSetFlag($path, $scopeType = null, $scopeCode = null);
+    }
+}
+
+namespace Magento\Framework\Encryption {
+    interface EncryptorInterface {}
+}
+
+namespace Magento\Framework\Controller\Result {
+    class RawFactory
+    {
+        public function create(): Raw
+        {
+            return new Raw();
+        }
+    }
+
+    class Raw
+    {
+        public array $headers = [];
+        public int $status = 200;
+        public string $body;
+
+        public function setHeader($key, $value, $replace = false): self
+        {
+            $this->headers[$key] = $value;
+            return $this;
+        }
+
+        public function setHttpResponseCode($status): self
+        {
+            $this->status = $status;
+            return $this;
+        }
+
+        public function setContents($body): self
+        {
+            $this->body = $body;
+            return $this;
+        }
+    }
+}
+
+namespace {
+    if (!function_exists('__')) {
+        function __(string $phrase, ...$args): string
+        {
+            return preg_replace_callback('/%(\d+)/', static fn ($m) => $args[$m[1] - 1], $phrase);
         }
     }
 }

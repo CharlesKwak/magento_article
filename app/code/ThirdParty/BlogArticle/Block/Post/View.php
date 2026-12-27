@@ -15,6 +15,7 @@ use ThirdParty\BlogArticle\Api\PostRepositoryInterface;
 use ThirdParty\BlogArticle\Model\CategoryFactory;
 use ThirdParty\BlogArticle\Model\CommentSpamGuard;
 use ThirdParty\BlogArticle\Model\Config;
+use ThirdParty\BlogArticle\Model\Discovery\RobotsPolicy;
 use ThirdParty\BlogArticle\Model\FeaturedImageUploader;
 use ThirdParty\BlogArticle\Model\Post;
 use ThirdParty\BlogArticle\Model\PostFactory;
@@ -121,7 +122,7 @@ class View extends Template implements IdentityInterface
     }
 
     /**
-     * Robots meta content for the post (default INDEX,FOLLOW).
+     * Preserve stricter store-level robots settings when the post supplies its own metadata.
      */
     public function getRobotsContent(): string
     {
@@ -132,11 +133,16 @@ class View extends Template implements IdentityInterface
         if (!$post) {
             return '';
         }
-        $robots = strtoupper(trim((string) $post->getData('meta_robots')));
-        if ($robots === '') {
-            return 'INDEX,FOLLOW';
-        }
-        return $robots;
+        return RobotsPolicy::forPage($this->config->getDefaultRobots(), (string) $post->getData('meta_robots'));
+    }
+
+    /** Only public posts permitting indexing and snippets may supply discovery metadata. */
+    public function isIndexable(): bool
+    {
+        return $this->config->allowsDiscovery()
+            && $this->getPost() !== null
+            && !$this->isPreviewMode()
+            && RobotsPolicy::allowsDiscovery($this->getRobotsContent());
     }
 
     /**
@@ -382,8 +388,8 @@ class View extends Template implements IdentityInterface
                 $this->categoryInfo = [
                     'name' => (string) $category->getName(),
                     'url' => $key !== ''
-                        ? $this->getUrl('', ['_direct' => 'blog/category/' . $key])
-                        : $this->getUrl('blog/index/index', ['category_id' => (int) $category->getId()]),
+                        ? $this->getUrl('', ['_direct' => 'blog/category/' . $key, '_nosid' => true])
+                        : $this->getUrl('blog/index/index', ['category_id' => (int) $category->getId(), '_nosid' => true]),
                 ];
             }
         }
@@ -483,7 +489,7 @@ class View extends Template implements IdentityInterface
 
     public function getListUrl(): string
     {
-        return $this->getUrl('blog/index/index');
+        return $this->getUrl('', ['_direct' => 'blog/', '_nosid' => true]);
     }
 
     public function getCanonicalUrl(): string
@@ -799,7 +805,7 @@ class View extends Template implements IdentityInterface
         if ($slug === '') {
             return '';
         }
-        return $this->getUrl('', ['_direct' => 'blog/author/' . rawurlencode($slug)]);
+        return $this->getUrl('', ['_direct' => 'blog/author/' . rawurlencode($slug), '_nosid' => true]);
     }
 
     /**
@@ -844,23 +850,46 @@ class View extends Template implements IdentityInterface
      */
     public function getJsonLd(): string
     {
-        $post = $this->getPost();
-        if (!$post) {
+        if (!$this->isIndexable()) {
             return '';
         }
-        $description = $this->getMetaDescription();
+        $post = $this->getPost();
+        $canonical = $this->getCanonicalUrl();
+        $listUrl = $this->getListUrl();
+        $blogName = $this->config->getBlogName();
         $data = [
-            '@context' => 'https://schema.org',
-            '@type' => 'Article',
+            '@type' => ['Article', 'BlogPosting'],
+            '@id' => $canonical . '#article',
+            'url' => $canonical,
             'headline' => (string) $post->getTitle(),
-            'description' => $description,
             'mainEntityOfPage' => [
                 '@type' => 'WebPage',
-                '@id' => $this->getCanonicalUrl(),
+                '@id' => $canonical,
+                'breadcrumb' => ['@id' => $canonical . '#breadcrumb'],
             ],
-            'datePublished' => $this->formatOpenGraphDate((string) ($post->getPublishedAt() ?: $post->getCreationTime())),
-            'dateModified' => $this->formatOpenGraphDate((string) $post->getUpdateTime()),
+            'isPartOf' => [
+                '@type' => 'Blog',
+                '@id' => $listUrl . '#blog',
+                'name' => $blogName,
+                'url' => $listUrl,
+            ],
         ];
+        $locale = trim((string) $this->storeManager->getStore()->getConfig('general/locale/code'));
+        if ($locale !== '') {
+            $data['inLanguage'] = str_replace('_', '-', $locale);
+        }
+        $description = $this->getMetaDescription();
+        if ($description !== '') {
+            $data['description'] = $description;
+        }
+        $published = $this->formatOpenGraphDate((string) ($post->getPublishedAt() ?: $post->getCreationTime()));
+        $modified = $this->formatOpenGraphDate((string) $post->getUpdateTime());
+        if ($published !== '') {
+            $data['datePublished'] = $published;
+        }
+        if ($modified !== '' && $modified >= $published) {
+            $data['dateModified'] = $modified;
+        }
         $author = $this->getAuthorName();
         if ($author !== '') {
             $authorNode = [
@@ -886,8 +915,6 @@ class View extends Template implements IdentityInterface
             $data['image'] = [$image];
         }
 
-        $blogName = $this->config->getBlogName();
-        $listUrl = $this->getListUrl();
         $items = [
             [
                 '@type' => 'ListItem',
@@ -902,14 +929,13 @@ class View extends Template implements IdentityInterface
                 'item' => $listUrl,
             ],
         ];
-        $categoryName = $this->getCategoryName();
         $categoryUrl = $this->getCategoryUrl();
         $position = 3;
-        if ($categoryName !== '' && $categoryUrl !== '') {
+        if ($section !== '' && $categoryUrl !== '') {
             $items[] = [
                 '@type' => 'ListItem',
                 'position' => $position,
-                'name' => $categoryName,
+                'name' => $section,
                 'item' => $categoryUrl,
             ];
             $position++;
@@ -918,10 +944,11 @@ class View extends Template implements IdentityInterface
             '@type' => 'ListItem',
             'position' => $position,
             'name' => (string) $post->getTitle(),
-            'item' => $this->getCanonicalUrl(),
+            'item' => $canonical,
         ];
         $breadcrumb = [
             '@type' => 'BreadcrumbList',
+            '@id' => $canonical . '#breadcrumb',
             'itemListElement' => $items,
         ];
 
@@ -929,7 +956,10 @@ class View extends Template implements IdentityInterface
             '@context' => 'https://schema.org',
             '@graph' => [$data, $breadcrumb],
         ];
-        return (string) json_encode($graph, JSON_HEX_TAG | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+        return (string) json_encode(
+            $graph,
+            JSON_HEX_TAG | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE
+        );
     }
 
     /**
@@ -940,7 +970,7 @@ class View extends Template implements IdentityInterface
     public function getSocialMetaTags(): array
     {
         $post = $this->getPost();
-        if (!$post) {
+        if (!$post || !RobotsPolicy::allowsIndexing($this->getRobotsContent())) {
             return [];
         }
         $title = $this->getPageTitle();
@@ -1014,11 +1044,11 @@ class View extends Template implements IdentityInterface
         if ($value === '') {
             return '';
         }
-        $ts = strtotime($value . ' UTC');
-        if ($ts === false) {
+        $date = \DateTimeImmutable::createFromFormat('!Y-m-d H:i:s', $value, new \DateTimeZone('UTC'));
+        if (!$date || $date->format('Y-m-d H:i:s') !== $value) {
             return '';
         }
-        return gmdate('c', $ts);
+        return $date->format(DATE_ATOM);
     }
 
     public function getRootComments(): array

@@ -12,6 +12,15 @@ For runtime dependencies and SBOM-style inventory, see [DEPENDENCIES_AND_SBOM.md
 
 ## Development branch (unreleased)
 
+### How can AI search services and browser agents read my blog?
+
+Open **Stores → Configuration → Third Party → Blog Article → AI Discovery** in the target store view. Both options default to **Yes**.
+
+- **Publish Public Blog Feeds and Markdown** provides a list at `/blog/llms.txt`, a JSON Feed and a Markdown link on each eligible article.
+- **Enable Read-Only WebMCP Tools** lets a supported browser agent search published posts and read the current post. The supporting JSON routes are publicly accessible when enabled.
+
+Save the settings and refresh the configuration and full-page caches. Follow the [verification guide](AI_DISCOVERY.md) to check store scope, robots directives and crawler access. No AI provider credentials are required.
+
 ### How does the storefront organize blog posts?
 
 The list shows a page heading, search and sort controls, filters, a result count and post cards. Choose a linked title, thumbnail or **Read more** to open a post. A card's category, tags and author are labels. The current filter and page number are also labels. Links in article details let readers continue to an author, category or tag when a destination exists.
@@ -620,7 +629,7 @@ Optional **Custom FAQ JSON**:
 ```json
 [{"question":"How do I subscribe?","answer":"Use the RSS link on the blog."}]
 ```
-If empty, built-in generic Q&A is used.
+If empty, built-in generic Q&A is used. On the development branch, readers can expand the same questions on the first unfiltered list page. The corresponding FAQPage data is omitted on filtered pages, later pages and stores that disallow discovery.
 
 ### CLI robots
 ```bash

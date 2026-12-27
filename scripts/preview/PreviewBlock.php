@@ -59,6 +59,7 @@ final class PreviewBlock
     public function getCategoryIdFilter() { return null; }
     public function getTagIdFilter() { return null; }
     public function getFilterDescription() { return ''; }
+    public function getFaqItems(): array { return []; }
     public function getRssUrl() { return ''; }
     public function getSearchFormAction() { return '#list'; }
     public function isAutocompleteEnabled() { return false; }

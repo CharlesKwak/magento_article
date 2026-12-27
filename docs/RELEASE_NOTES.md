@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Added [per-store feed and WebMCP settings](AI_DISCOVERY.md). Eligible posts now have a blog index at `/blog/llms.txt`, JSON Feed summaries and Markdown copies. Supported browsers expose read-only search and current-article tools. Both settings default to enabled and respect store and post robots restrictions.
+- Linked visible list entries to their canonical BlogPosting identifiers in JSON-LD. Article metadata includes the store language, author, category and valid publication and modification times when available. Enabled FAQs appear on the first unfiltered list page.
+- Preserved the post modification time when incrementing the view count. Previously recorded timestamps remain unchanged.
+
 - The journal layout pairs a large cover with the first story, adapts the remaining cards to one, two or three columns and limits article text to a 720px reading column. Supporting blocks appear below the stories.
 - Storefront templates and CSS are split by feature. Run `php scripts/preview/build.php` in the source repository for English and Korean examples using the module templates and sample content.
 

@@ -32,6 +32,33 @@
     font-size: var(--blog-type-xs);
 }
 
+.blog-faq {
+    margin-top: var(--blog-space-12);
+    overflow-wrap: anywhere;
+}
+
+.blog-faq h2,
+.blog-faq p {
+    max-width: 68ch;
+    margin-bottom: var(--blog-space-4);
+}
+
+.blog-faq details {
+    border-top: 1px solid var(--blog-line);
+}
+
+.blog-faq summary {
+    padding-block: var(--blog-space-4);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.blog-faq summary:is(:hover, :focus-visible) {
+    color: var(--blog-accent);
+    text-decoration: underline;
+    text-underline-offset: var(--blog-space-1);
+}
+
 .blog-filter-description {
     max-width: 68ch;
     margin-bottom: var(--blog-space-6);

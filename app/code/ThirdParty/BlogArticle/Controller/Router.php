@@ -57,6 +57,16 @@ class Router implements RouterInterface
             return null;
         }
 
+        // Let Magento's standard router dispatch the rewritten path on the next pass.
+        if ($identifier === 'blog/llms.txt') {
+            $request->setPathInfo('/blog/discovery/llms')
+                ->setModuleName('blog')
+                ->setControllerName('discovery')
+                ->setActionName('llms')
+                ->setAlias(Url::REWRITE_REQUEST_PATH_ALIAS, $identifier);
+            return $this->actionFactory->create(Forward::class);
+        }
+
         // /blog/category/{url_key}
         if (preg_match('#^blog/category/([^/]+)/?$#', $identifier, $matches)) {
             $urlKey = rawurldecode($matches[1]);

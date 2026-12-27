@@ -53,5 +53,8 @@ class PostPublishingTest extends TestCase
         $this->assertSame('첫 글 & 설명', $post->getSeoDescription());
         $post->setExcerpt('');
         $this->assertSame(str_repeat('글', 200), $post->getSeoDescription());
+        $post->setExcerpt('<span data-nosnippet>private</span>');
+        $post->setContent('<p>Public</p><p hidden>private</p><script>private()</script><p>text</p>');
+        $this->assertSame('Public text', $post->getSeoDescription());
     }
 }

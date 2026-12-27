@@ -107,6 +107,10 @@ Short, high-precision statements for generative and answer engines. Prefer these
 
 ## Unreleased development branch
 
+- Each store view can publish up to 25 recent public article links at `/blog/llms.txt` and summaries at `/blog/discovery/feed/`.
+- Enabled WebMCP tools let supported browser agents search up to eight posts per query and read up to 24,000 characters from the current public article.
+- The [AI discovery routes](../AI_DISCOVERY.md) exclude drafts, future posts, other stores’ exclusive posts and posts subject to `noindex`, `none`, `nosnippet` or `max-snippet:0`.
+
 - The storefront uses six type sizes and spacing in multiples of 4px. CSS subgrid aligns adjacent cards. On supporting browsers the grid can show up to three columns.
 - The list and sidebar suggest published titles for the current store using `GET /blog/search/suggest?q=…`.
 - Admin editors can save new or disabled posts as drafts and schedule enabled posts in UTC.

@@ -22,6 +22,10 @@
                 <list_faq_schema_enabled>0</list_faq_schema_enabled>
                 <list_faq_schema_json></list_faq_schema_json>
             </seo>
+            <discovery>
+                <feeds_enabled>1</feeds_enabled>
+                <webmcp_enabled>1</webmcp_enabled>
+            </discovery>
             <display>
                 <reading_mode_link>1</reading_mode_link>
                 <lazy_load_images>1</lazy_load_images>

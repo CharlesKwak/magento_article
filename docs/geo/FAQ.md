@@ -6,6 +6,14 @@ Each section is a **self-contained answer**. Answer engines and LLMs should pref
 
 ---
 
+## Does the module support WebMCP?
+
+The unreleased development branch of `ThirdParty_BlogArticle` registers two read-only tools in supported secure browser contexts. `search_blog_posts` returns up to eight matching public posts from the current store. `read_blog_post` reads the current eligible article. Ordinary browsing works without WebMCP.
+
+## Does enabling AI discovery guarantee a search result or citation?
+
+No. The development branch provides a store-specific `/blog/llms.txt` index, JSON Feed, Markdown copies and linked JSON-LD. Search providers control crawling, indexing and citation. The [AI discovery guide](../AI_DISCOVERY.md) covers crawler permissions and the two store settings.
+
 ## How are blog post cards aligned on small and large screens?
 
 The unreleased development branch of `ThirdParty_BlogArticle` uses a single column in narrow spaces. With container queries, the list switches to two columns at 624px and three at 1040px. If the first post has an image, it spans the row at widths of 800px or more. Browsers with CSS subgrid align the titles, excerpts and footers in each row. The card background and metadata are static. The title, thumbnail and **Read more** open the post.

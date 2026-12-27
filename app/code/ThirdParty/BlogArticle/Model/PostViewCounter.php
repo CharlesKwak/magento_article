@@ -29,9 +29,10 @@ class PostViewCounter
         ) {
             return;
         }
+        // Keep MySQL's ON UPDATE timestamp unchanged for views that do not edit the post.
         $connection->query(
             sprintf(
-                'UPDATE %s SET `view_count` = `view_count` + 1 WHERE `post_id` = ?',
+                'UPDATE %s SET `view_count` = `view_count` + 1, `update_time` = `update_time` WHERE `post_id` = ?',
                 $table
             ),
             [$postId]

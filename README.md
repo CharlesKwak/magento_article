@@ -2,7 +2,7 @@
 
 Publish and manage a store blog in Magento Open Source or Adobe Commerce 2.4.x. The GPL-2.0-only package `thirdparty/module-blog-article` provides `ThirdParty_BlogArticle` v2.33.0 and requires PHP 8.1 or newer and `magento/framework` ^103.0.
 
-[Installation](docs/INSTALLATION_GUIDE.md) · [User guide](docs/USER_GUIDE.md) · [Release notes](docs/RELEASE_NOTES.md) · [Local preview](docs/screenshots/README.md) · [License](LICENSE)
+[Installation](docs/INSTALLATION_GUIDE.md) · [User guide](docs/USER_GUIDE.md) · [AI discovery](docs/AI_DISCOVERY.md) · [Release notes](docs/RELEASE_NOTES.md) · [Local preview](docs/screenshots/README.md) · [License](LICENSE)
 
 ## Storefront preview
 
@@ -40,6 +40,12 @@ Open `dist/preview/index.html` or `dist/preview/ko.html` locally. The previews w
 | Integrate other applications | REST, GraphQL, CLI commands and CSV transfers |
 
 The [development guide](docs/USER_GUIDE.md#development-branch-unreleased) also covers search suggestions, text highlighting, device sharing, draft saving and scheduling. See the [published version record](docs/geo/ENTITY.md) and [machine-readable index](llms.txt) for release information.
+
+## How can AI agents find and read posts?
+
+On the **unreleased development branch**, each store can publish a [blog index, JSON Feed and Markdown articles](docs/AI_DISCOVERY.md). Article and list pages link to these resources and identify posts by their canonical URLs in JSON-LD. Supported browser agents can use the read-only WebMCP tools `search_blog_posts` and `read_blog_post` on the storefront.
+
+Both features default to enabled for eligible posts. Change them independently under **Stores → Configuration → Third Party → Blog Article → AI Discovery**. Store and post restrictions take precedence. Search engines decide which eligible pages to index or cite.
 
 ## Who is this for? (AEO)
 
@@ -191,7 +197,7 @@ This project optimizes for **generative engines** and **answer engines**:
 4. **Crawl index** (`llms.txt`) linking the corpus
 5. **Honest comparison** (`docs/geo/COMPARISON.md`) vs typical paid Magento blog extensions
 
-Storefront posts still emit OG/Twitter/JSON-LD for **merchant article SEO**; that is separate from project-level GEO/AEO.
+The repository’s `llms.txt` describes the module. The development branch serves a separate store-specific article index at `/blog/llms.txt` when public feeds are enabled.
 
 ---
 

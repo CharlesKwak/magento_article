@@ -72,7 +72,7 @@
     text-decoration-thickness: 2px;
 }
 
-.blogarticle-ui :is(a[href], button, input, textarea, select):focus-visible {
+.blogarticle-ui :is(a[href], button, input, textarea, select, summary):focus-visible {
     outline: 3px solid var(--blog-accent);
     outline-offset: 3px;
 }

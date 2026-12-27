@@ -5,6 +5,7 @@ namespace ThirdParty\BlogArticle\Model;
 
 use Magento\Framework\DataObject\IdentityInterface;
 use Magento\Framework\Model\AbstractModel;
+use ThirdParty\BlogArticle\Model\Discovery\ArticleText;
 
 class Post extends AbstractModel implements IdentityInterface
 {
@@ -18,13 +19,8 @@ class Post extends AbstractModel implements IdentityInterface
         if ($description !== '') {
             return $description;
         }
-        $text = trim((string) $this->getExcerpt());
-        if ($text === '') {
-            $text = (string) $this->getContent();
-        }
-        $text = html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5, 'UTF-8');
-        $text = trim(preg_replace('/\s+/u', ' ', $text) ?? '');
-        return mb_substr($text, 0, 200, 'UTF-8');
+        $excerpt = ArticleText::plainText((string) $this->getExcerpt(), 200);
+        return $excerpt !== '' ? $excerpt : ArticleText::plainText((string) $this->getContent(), 200);
     }
 
     protected function _construct()

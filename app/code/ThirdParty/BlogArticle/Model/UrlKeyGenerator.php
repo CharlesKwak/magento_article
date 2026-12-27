@@ -9,7 +9,7 @@ class UrlKeyGenerator
 {
     /** The router owns these single-segment paths under /blog/. */
     public const RESERVED = [
-        'index', 'post', 'category', 'tag', 'author', 'archive', 'comment', 'rss', 'robots.txt',
+        'index', 'post', 'category', 'tag', 'author', 'archive', 'comment', 'rss', 'robots.txt', 'llms.txt',
     ];
 
     private CollectionFactory $collectionFactory;
