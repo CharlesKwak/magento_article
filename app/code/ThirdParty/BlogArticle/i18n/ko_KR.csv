@@ -67,7 +67,7 @@
 "%1 — Page %2","%1 — %2페이지"
 "Enable Blog Search Suggestions","블로그 검색 자동완성 사용"
 "Save as Draft","초안으로 저장"
-"This post is already enabled. Reload it before editing.","이미 활성화된 글입니다. 새로고침 후 수정해 주세요."
+"This post is now enabled. Your edits are unsaved. Review them before publishing.","현재 활성화된 글입니다. 변경 사항이 저장되지 않았으니 게시 전에 검토해 주세요."
 "Draft saved. It is hidden from the storefront.","초안을 저장했습니다. 스토어에는 표시되지 않습니다."
 "Enter a valid UTC publication date or leave it blank.","올바른 UTC 게시 일시를 입력하거나 비워 두세요."
 "Published At (UTC)","게시 일시(UTC)"

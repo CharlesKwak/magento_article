@@ -41,6 +41,10 @@ class BlogEnhancementsTest extends TestCase
         $this->assertStringContainsString('ThirdParty_BlogArticle::posts', $save);
         $this->assertStringContainsString('$saveDraft && $postId && $post->getIsActive()', $save);
         $this->assertStringContainsString("\$data['is_active'] = 0;", $save);
+        $this->assertMatchesRegularExpression(
+            '/if \(\$saveDraft && \$postId && \$post->getIsActive\(\)\) \{[^}]+dataPersistor->set\(/',
+            $save
+        );
         $this->assertStringContainsString('PublicationDate::normalize', $save);
         $this->assertLessThan(strpos($save, '$post->save()'), strpos($save, 'PublicationDate::normalize'));
     }

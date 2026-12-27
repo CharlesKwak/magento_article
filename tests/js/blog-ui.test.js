@@ -95,7 +95,7 @@ async function searchTest() {
 function editorTest() {
     const status = new Field();
     status.dataset = {draft: 'Disabled', scheduled: 'Scheduled %1 UTC', live: 'Live'};
-    const elements = {is_active: new Field('0'), published_at: new Field('2099-07-10T10:30')};
+    const elements = {is_active: new Field('0'), published_at: new Field('2037-07-10T10:30')};
     elements.published_at.validity = {badInput: false};
     for (const name of ['title', 'excerpt', 'meta_title', 'meta_description']) {
         elements[name] = new Field('제목');
@@ -105,7 +105,7 @@ function editorTest() {
     assert.equal(status.text, 'Disabled');
     elements.is_active.value = '1';
     elements.is_active.handlers.change();
-    assert.equal(status.text, 'Scheduled 2099-07-10 10:30 UTC');
+    assert.equal(status.text, 'Scheduled 2037-07-10 10:30 UTC');
     elements.published_at.value = '';
     elements.published_at.handlers.input();
     assert.equal(status.text, 'Live');

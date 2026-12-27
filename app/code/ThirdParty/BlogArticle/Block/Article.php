@@ -35,6 +35,7 @@ class Article extends Template implements IdentityInterface
     private ?CategoryCollection $categories = null;
     private ?TagCollection $tags = null;
     private ?array $postTagIds = null;
+    private array $taxonomyFilters = [];
 
     public function __construct(
         Context $context,
@@ -131,8 +132,9 @@ class Article extends Template implements IdentityInterface
             $this->postFilter->applyYearMonth($collection, $this->getYearFilter(), $this->getMonthFilter());
             $this->postFilter->applySort($collection, $this->getListSort());
             $collection->setPageSize($this->getPageSize());
-            $collection->setCurPage($this->getCurrentPage());
+            // Assign before resolving the current page, which may need the filtered count.
             $this->posts = $collection;
+            $collection->setCurPage($this->getCurrentPage());
         }
 
         return $this->posts;
@@ -160,53 +162,48 @@ class Article extends Template implements IdentityInterface
         return is_string($query) ? trim($query) : '';
     }
 
-    /**
-     * Category filter from ?cat=url_key or ?category_id=
-     *
-     * @return int|null
-     */
+    /** @return array{id:?int,key:string} */
+    private function taxonomyFilter(string $type): array
+    {
+        if (isset($this->taxonomyFilters[$type])) {
+            return $this->taxonomyFilters[$type];
+        }
+
+        $id = (int) $this->getRequest()->getParam($type === 'cat' ? 'category_id' : 'tag_id', 0);
+        $raw = $this->getRequest()->getParam($type);
+        $key = is_string($raw) ? strtolower(trim($raw)) : '';
+        $filter = ['id' => $id > 0 ? $id : null, 'key' => ''];
+        if ($id <= 0 && $key !== '') {
+            $items = $type === 'cat' ? $this->getActiveCategories() : $this->getActiveTags();
+            foreach ($items as $item) {
+                // Numeric URL keys like "1" and "01" refer to different entries.
+                if (strtolower((string) $item->getUrlKey()) === $key) {
+                    $filter = ['id' => (int) $item->getId(), 'key' => (string) $item->getUrlKey()];
+                    break;
+                }
+            }
+        }
+        return $this->taxonomyFilters[$type] = $filter;
+    }
+
     public function getCategoryIdFilter(): ?int
     {
-        $categoryId = (int) $this->getRequest()->getParam('category_id', 0);
-        if ($categoryId > 0) {
-            return $categoryId;
-        }
-
-        $key = $this->getCategoryKeyFilter();
-        $item = $key !== '' ? $this->getActiveCategories()->getItemByColumnValue('url_key', $key) : null;
-        return $item ? (int) $item->getId() : null;
+        return $this->taxonomyFilter('cat')['id'];
     }
 
-    /**
-     * @return string
-     */
     public function getCategoryKeyFilter(): string
     {
-        return trim((string) $this->getRequest()->getParam('cat', ''));
+        return $this->taxonomyFilter('cat')['key'];
     }
 
-    /**
-     * Tag filter from ?tag=url_key or ?tag_id=
-     *
-     * @return int|null
-     */
     public function getTagIdFilter(): ?int
     {
-        $tagId = (int) $this->getRequest()->getParam('tag_id', 0);
-        if ($tagId > 0) {
-            return $tagId;
-        }
-        $key = $this->getTagKeyFilter();
-        $item = $key !== '' ? $this->getActiveTags()->getItemByColumnValue('url_key', $key) : null;
-        return $item ? (int) $item->getId() : null;
+        return $this->taxonomyFilter('tag')['id'];
     }
 
-    /**
-     * @return string
-     */
     public function getTagKeyFilter(): string
     {
-        return trim((string) $this->getRequest()->getParam('tag', ''));
+        return $this->taxonomyFilter('tag')['key'];
     }
 
     /**
@@ -308,7 +305,7 @@ class Article extends Template implements IdentityInterface
     public function getCurrentPage(): int
     {
         $page = (int) $this->getRequest()->getParam('p', 1);
-        return max(1, $page);
+        return $page <= 1 ? 1 : min($page, max(1, $this->getLastPageNumber()));
     }
 
     /**

@@ -1,4 +1,6 @@
 <?php
+use ThirdParty\BlogArticle\Model\PublicationDate;
+
 /** @var \ThirdParty\BlogArticle\Block\Adminhtml\Post\Edit $block */
 $post = $block->getPost();
 $isActive = (int) ($post->getIsActive() ?? 1);
@@ -225,6 +227,8 @@ $isActive = (int) ($post->getIsActive() ?? 1);
                     <input class="admin__control-text"
                            type="datetime-local"
                            step="1"
+                           min="<?= $block->escapeHtmlAttr(str_replace(' ', 'T', PublicationDate::MIN)) ?>"
+                           max="<?= $block->escapeHtmlAttr(str_replace(' ', 'T', PublicationDate::MAX)) ?>"
                            id="published_at"
                            name="published_at"
                            aria-describedby="blog-schedule-hint"

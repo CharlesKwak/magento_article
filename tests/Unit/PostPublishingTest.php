@@ -14,6 +14,21 @@ class PostPublishingTest extends TestCase
         $this->assertSame('2027-01-01 00:00:01', PublicationDate::normalize('2027-01-01 00:00:01'));
     }
 
+    public function testPublicationTimestampBounds(): void
+    {
+        foreach (['1970-01-01 00:00:01', '2038-01-19 03:14:07'] as $value) {
+            $this->assertSame($value, PublicationDate::normalize($value));
+        }
+        foreach (['1970-01-01 00:00:00', '2038-01-19 03:14:08'] as $value) {
+            try {
+                PublicationDate::normalize($value);
+                $this->fail('Accepted an out-of-range timestamp.');
+            } catch (InvalidArgumentException $e) {
+                $this->assertSame('Invalid UTC publication date.', $e->getMessage());
+            }
+        }
+    }
+
     public function testCalendarRolloverIsRejected(): void
     {
         $this->expectException(InvalidArgumentException::class);

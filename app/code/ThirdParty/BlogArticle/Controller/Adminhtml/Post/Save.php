@@ -70,7 +70,14 @@ class Save extends Action implements HttpPostActionInterface
         $urlKeyInput = isset($data['url_key']) ? trim((string) $data['url_key']) : '';
         $saveDraft = !empty($data['save_as_draft']);
         if ($saveDraft && $postId && $post->getIsActive()) {
-            $this->messageManager->addErrorMessage(__('This post is already enabled. Reload it before editing.'));
+            // Preserve the editor's work without replacing the current publication state.
+            $data['is_active'] = 1;
+            $data['published_at'] = $post->getPublishedAt();
+            $data['tag_ids'] = $data['tag_ids'] ?? [];
+            $this->dataPersistor->set('blogarticle_post', $data);
+            $this->messageManager->addErrorMessage(
+                __('This post is now enabled. Your edits are unsaved. Review them before publishing.')
+            );
             return $resultRedirect->setPath('*/*/edit', ['post_id' => $postId]);
         }
         if ($saveDraft) {
