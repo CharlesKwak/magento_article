@@ -7,6 +7,11 @@ use ThirdParty\BlogArticle\Model\ResourceModel\Post\CollectionFactory;
 
 class UrlKeyGenerator
 {
+    /** The router owns these single-segment paths under /blog/. */
+    public const RESERVED = [
+        'index', 'post', 'category', 'tag', 'author', 'archive', 'comment', 'rss', 'robots.txt',
+    ];
+
     private CollectionFactory $collectionFactory;
 
     public function __construct(CollectionFactory $collectionFactory)
@@ -30,7 +35,7 @@ class UrlKeyGenerator
 
         $candidate = $base;
         $suffix = 1;
-        while ($this->exists($candidate, $excludePostId)) {
+        while (in_array($candidate, self::RESERVED, true) || $this->exists($candidate, $excludePostId)) {
             $candidate = $base . '-' . $suffix;
             $suffix++;
         }

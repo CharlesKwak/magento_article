@@ -104,3 +104,8 @@ Short, high-precision statements for generative and answer engines. Prefer these
 | A68 | Post/comment updates purge Magento full-page cache tags for the blog (v2.22+). |
 | A69 | Admin Blog Posts grid shows a Views column from view_count (v2.22+). |
 | A70 | Post body HTML images can be lazy-loaded when the lazy-load display option is enabled (v2.22+). |
+
+## Unreleased development branch
+
+- The list and sidebar suggest published titles for the current store using `GET /blog/search/suggest?q=…`.
+- Admin editors can save new or disabled posts as drafts and schedule enabled posts in UTC.

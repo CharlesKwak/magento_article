@@ -42,7 +42,10 @@ class RobotsLazyAmpFilesTest extends TestCase
         $listTpl = file_get_contents($root . '/view/frontend/templates/article.phtml');
         $this->assertStringContainsString('loading="lazy"', $listTpl);
         $postTpl = file_get_contents($root . '/view/frontend/templates/post/view.phtml');
-        $this->assertStringContainsString('loading="lazy"', $postTpl);
+        $this->assertStringContainsString('fetchpriority="high"', $listTpl);
+        $this->assertStringContainsString('fetchpriority="high"', $postTpl);
+        $this->assertStringNotContainsString('loading="lazy"', $postTpl);
+        $this->assertStringContainsString('loading="lazy"', $view);
 
         $gql = file_get_contents($root . '/etc/schema.graphqls');
         $this->assertStringContainsString('meta_robots: String', $gql);

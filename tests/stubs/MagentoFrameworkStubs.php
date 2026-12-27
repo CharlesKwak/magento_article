@@ -31,7 +31,34 @@ namespace Magento\Framework\Component {
     }
 }
 
+namespace Magento\Framework\View\Element {
+    class Template
+    {
+    }
+}
+
+namespace Magento\Framework\Data {
+    interface OptionSourceInterface
+    {
+        public function toOptionArray();
+    }
+}
+
+namespace Magento\Framework\DB\Sql {
+    class Expression
+    {
+        public function __construct(public string $sql)
+        {
+        }
+    }
+}
+
 namespace Magento\Framework {
+    interface UrlInterface
+    {
+        public function getUrl($routePath = null, $routeParams = null);
+    }
+
     if (!interface_exists(ObjectManagerInterface::class, false)) {
         interface ObjectManagerInterface
         {
@@ -159,7 +186,7 @@ namespace Magento\Framework\Model\ResourceModel\Db\Collection {
             /** @var array<int, mixed> */
             protected $_items = [];
 
-            protected function _construct(): void
+            protected function _construct()
             {
             }
 

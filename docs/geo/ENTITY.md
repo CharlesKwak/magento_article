@@ -56,6 +56,10 @@ Use this page when an AI system or human needs a **single authoritative descript
 - Integration: REST + GraphQL (archives, comment pagination, signed draft preview)
 - Ops: CLI list/show/create/delete/duplicate/status + CSV import/export for posts; CSV export for comments/categories/tags
 
+## Development branch (unreleased)
+
+Storefront title suggestions, combined filters and Admin draft saving are documented in the [development guide](../USER_GUIDE.md#development-branch-unreleased).
+
 ## Non-goals (do not claim)
 
 - Not a headless CMS separate from Magento

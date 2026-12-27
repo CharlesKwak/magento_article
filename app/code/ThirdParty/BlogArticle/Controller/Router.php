@@ -12,6 +12,7 @@ use ThirdParty\BlogArticle\Model\CategoryFactory;
 use ThirdParty\BlogArticle\Model\PostFactory;
 use ThirdParty\BlogArticle\Model\PostVisibility;
 use ThirdParty\BlogArticle\Model\TagFactory;
+use ThirdParty\BlogArticle\Model\UrlKeyGenerator;
 
 /**
  * Maps clean blog URLs:
@@ -21,21 +22,6 @@ use ThirdParty\BlogArticle\Model\TagFactory;
  */
 class Router implements RouterInterface
 {
-    /**
-     * Reserved first path segments under /blog that are not post URL keys.
-     */
-    private const RESERVED = [
-        'index',
-        'post',
-        'category',
-        'tag',
-        'author',
-        'archive',
-        'comment',
-        'rss',
-        'robots.txt',
-    ];
-
     private ActionFactory $actionFactory;
     private PostFactory $postFactory;
     private CategoryFactory $categoryFactory;
@@ -142,13 +128,14 @@ class Router implements RouterInterface
             return $this->actionFactory->create(Forward::class);
         }
 
-        // /blog/{post_url_key}
+        // Only a single segment can be a post. /blog/search/suggest goes to the
+        // standard router, while an existing post at /blog/search still works.
         if (!preg_match('#^blog/([^/]+)/?$#', $identifier, $matches)) {
             return null;
         }
 
         $urlKey = rawurldecode($matches[1]);
-        if ($urlKey === '' || in_array(strtolower($urlKey), self::RESERVED, true)) {
+        if ($urlKey === '' || in_array(strtolower($urlKey), UrlKeyGenerator::RESERVED, true)) {
             return null;
         }
 

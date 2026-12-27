@@ -1,9 +1,13 @@
 <?php
-/** @var \ThirdParty\BlogArticle\Block\Post\View $block */
-if (!$block->getPost()) {
+/** @var \Magento\Framework\View\Element\Template $block */
+$view = $block->getLayout()->getBlock('blog.post.view');
+if (!$view instanceof \ThirdParty\BlogArticle\Block\Post\View) {
     return;
 }
-foreach ($block->getSocialMetaTags() as $tag):
+if (!$view->getPost()) {
+    return;
+}
+foreach ($view->getSocialMetaTags() as $tag):
     $content = $block->escapeHtmlAttr((string) ($tag['content'] ?? ''));
     if (isset($tag['property'])):
         ?>
@@ -15,18 +19,18 @@ foreach ($block->getSocialMetaTags() as $tag):
         <?php
     endif;
 endforeach;
-foreach ($block->getHreflangLinks() as $alt):
+foreach ($view->getHreflangLinks() as $alt):
     ?>
 <link rel="alternate" hreflang="<?= $block->escapeHtmlAttr($alt['hreflang']) ?>" href="<?= $block->escapeUrl($alt['href']) ?>"/>
     <?php
 endforeach;
-$ampHtml = $block->getAmpHtmlUrl();
+$ampHtml = $view->getAmpHtmlUrl();
 if ($ampHtml !== ''):
     ?>
 <link rel="amphtml" href="<?= $block->escapeUrl($ampHtml) ?>"/>
     <?php
 endif;
-$jsonLd = $block->getJsonLd();
+$jsonLd = $view->getJsonLd();
 if ($jsonLd !== ''):
     ?>
 <script type="application/ld+json">

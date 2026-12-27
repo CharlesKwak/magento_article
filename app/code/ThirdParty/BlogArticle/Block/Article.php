@@ -7,14 +7,14 @@ use Magento\Framework\DataObject\IdentityInterface;
 use Magento\Framework\View\Element\Template;
 use Magento\Framework\View\Element\Template\Context;
 use Magento\Store\Model\StoreManagerInterface;
-use ThirdParty\BlogArticle\Model\CategoryFactory;
 use ThirdParty\BlogArticle\Model\Config;
+use ThirdParty\BlogArticle\Model\ResourceModel\Category\Collection as CategoryCollection;
+use ThirdParty\BlogArticle\Model\ResourceModel\Tag\Collection as TagCollection;
 use ThirdParty\BlogArticle\Model\FeaturedImageUploader;
 use ThirdParty\BlogArticle\Model\Post;
 use ThirdParty\BlogArticle\Model\PostFilter;
 use ThirdParty\BlogArticle\Model\PostTagLink;
 use ThirdParty\BlogArticle\Model\Seo\HreflangBuilder;
-use ThirdParty\BlogArticle\Model\TagFactory;
 use ThirdParty\BlogArticle\Model\ResourceModel\Category\CollectionFactory as CategoryCollectionFactory;
 use ThirdParty\BlogArticle\Model\ResourceModel\Post\Collection;
 use ThirdParty\BlogArticle\Model\ResourceModel\Post\CollectionFactory;
@@ -26,16 +26,15 @@ class Article extends Template implements IdentityInterface
     private PostFilter $postFilter;
     private Config $config;
     private CategoryCollectionFactory $categoryCollectionFactory;
-    private CategoryFactory $categoryFactory;
     private TagCollectionFactory $tagCollectionFactory;
-    private TagFactory $tagFactory;
     private PostTagLink $postTagLink;
     private FeaturedImageUploader $imageUploader;
     private StoreManagerInterface $storeManager;
     private HreflangBuilder $hreflangBuilder;
     private ?Collection $posts = null;
-    private array $categoryNameCache = [];
-    private array $tagNameCache = [];
+    private ?CategoryCollection $categories = null;
+    private ?TagCollection $tags = null;
+    private ?array $postTagIds = null;
 
     public function __construct(
         Context $context,
@@ -43,9 +42,7 @@ class Article extends Template implements IdentityInterface
         PostFilter $postFilter,
         Config $config,
         CategoryCollectionFactory $categoryCollectionFactory,
-        CategoryFactory $categoryFactory,
         TagCollectionFactory $tagCollectionFactory,
-        TagFactory $tagFactory,
         PostTagLink $postTagLink,
         FeaturedImageUploader $imageUploader,
         StoreManagerInterface $storeManager,
@@ -56,9 +53,7 @@ class Article extends Template implements IdentityInterface
         $this->postFilter = $postFilter;
         $this->config = $config;
         $this->categoryCollectionFactory = $categoryCollectionFactory;
-        $this->categoryFactory = $categoryFactory;
         $this->tagCollectionFactory = $tagCollectionFactory;
-        $this->tagFactory = $tagFactory;
         $this->postTagLink = $postTagLink;
         $this->imageUploader = $imageUploader;
         $this->storeManager = $storeManager;
@@ -73,16 +68,10 @@ class Article extends Template implements IdentityInterface
     {
         parent::_prepareLayout();
         $blogName = $this->config->getBlogName();
-        $metaTitle = $this->config->getListMetaTitle();
-        if ($metaTitle === '') {
-            $metaTitle = $blogName;
-        }
-        if ($metaTitle !== '') {
-            $this->pageConfig->getTitle()->set($metaTitle);
-        }
-        $metaDescription = $this->config->getListMetaDescription();
-        if ($metaDescription !== '') {
-            $this->pageConfig->setDescription($metaDescription);
+        $this->pageConfig->getTitle()->set($this->getListPageTitle());
+        $this->pageConfig->setDescription($this->getListPageDescription());
+        if ($this->getSearchQuery() !== '') {
+            $this->pageConfig->setRobots('NOINDEX,FOLLOW');
         }
         $canonical = $this->getCanonicalUrl();
         if ($canonical !== '') {
@@ -92,7 +81,6 @@ class Article extends Template implements IdentityInterface
                 ['attributes' => ['rel' => 'canonical']]
             );
         }
-        $this->addPaginationLinkRels();
 
         $breadcrumbs = $this->getLayout()->getBlock('breadcrumbs');
         if ($breadcrumbs) {
@@ -168,7 +156,8 @@ class Article extends Template implements IdentityInterface
      */
     public function getSearchQuery(): string
     {
-        return trim((string) $this->getRequest()->getParam('q', ''));
+        $query = $this->getRequest()->getParam('q');
+        return is_string($query) ? trim($query) : '';
     }
 
     /**
@@ -183,16 +172,9 @@ class Article extends Template implements IdentityInterface
             return $categoryId;
         }
 
-        $catKey = trim((string) $this->getRequest()->getParam('cat', ''));
-        if ($catKey === '') {
-            return null;
-        }
-
-        $category = $this->categoryFactory->create()->load($catKey, 'url_key');
-        if ($category->getId() && (int) $category->getIsActive()) {
-            return (int) $category->getId();
-        }
-        return null;
+        $key = $this->getCategoryKeyFilter();
+        $item = $key !== '' ? $this->getActiveCategories()->getItemByColumnValue('url_key', $key) : null;
+        return $item ? (int) $item->getId() : null;
     }
 
     /**
@@ -214,15 +196,9 @@ class Article extends Template implements IdentityInterface
         if ($tagId > 0) {
             return $tagId;
         }
-        $tagKey = trim((string) $this->getRequest()->getParam('tag', ''));
-        if ($tagKey === '') {
-            return null;
-        }
-        $tag = $this->tagFactory->create()->load($tagKey, 'url_key');
-        if ($tag->getId() && (int) $tag->getIsActive()) {
-            return (int) $tag->getId();
-        }
-        return null;
+        $key = $this->getTagKeyFilter();
+        $item = $key !== '' ? $this->getActiveTags()->getItemByColumnValue('url_key', $key) : null;
+        return $item ? (int) $item->getId() : null;
     }
 
     /**
@@ -273,10 +249,14 @@ class Article extends Template implements IdentityInterface
      */
     public function getActiveCategories()
     {
+        if ($this->categories !== null) {
+            return $this->categories;
+        }
         $collection = $this->categoryCollectionFactory->create();
         $collection->addFieldToFilter('is_active', 1);
         $collection->setOrder('sort_order', 'ASC');
         $collection->setOrder('name', 'ASC');
+        $this->categories = $collection;
         return $collection;
     }
 
@@ -285,9 +265,13 @@ class Article extends Template implements IdentityInterface
      */
     public function getActiveTags()
     {
+        if ($this->tags !== null) {
+            return $this->tags;
+        }
         $collection = $this->tagCollectionFactory->create();
         $collection->addFieldToFilter('is_active', 1);
         $collection->setOrder('name', 'ASC');
+        $this->tags = $collection;
         return $collection;
     }
 
@@ -297,33 +281,22 @@ class Article extends Template implements IdentityInterface
      */
     public function getCategoryName(Post $post): string
     {
-        $categoryId = (int) $post->getCategoryId();
-        if ($categoryId <= 0) {
-            return '';
-        }
-        if (!array_key_exists($categoryId, $this->categoryNameCache)) {
-            $category = $this->categoryFactory->create()->load($categoryId);
-            $this->categoryNameCache[$categoryId] = $category->getId()
-                ? (string) $category->getName()
-                : '';
-        }
-        return $this->categoryNameCache[$categoryId];
+        $category = $this->getActiveCategories()->getItemById((int) $post->getCategoryId());
+        return $category ? (string) $category->getName() : '';
     }
 
-    /**
-     * @param Post $post
-     * @return string[]
-     */
+    /** @return string[] */
     public function getTagNames(Post $post): array
     {
+        if ($this->postTagIds === null) {
+            $ids = array_keys($this->getPosts()->getItems());
+            $this->postTagIds = $this->postTagLink->getTagIdsForPosts($ids);
+        }
         $names = [];
-        foreach ($this->postTagLink->getTagIdsForPost((int) $post->getId()) as $tagId) {
-            if (!array_key_exists($tagId, $this->tagNameCache)) {
-                $tag = $this->tagFactory->create()->load($tagId);
-                $this->tagNameCache[$tagId] = $tag->getId() ? (string) $tag->getName() : '';
-            }
-            if ($this->tagNameCache[$tagId] !== '') {
-                $names[] = $this->tagNameCache[$tagId];
+        foreach ($this->postTagIds[(int) $post->getId()] ?? [] as $tagId) {
+            $tag = $this->getActiveTags()->getItemById($tagId);
+            if ($tag) {
+                $names[] = (string) $tag->getName();
             }
         }
         return $names;
@@ -372,78 +345,109 @@ class Article extends Template implements IdentityInterface
      */
     public function getPageUrl(int $page): string
     {
-        $params = ['_current' => true, '_use_rewrite' => true];
-        if ($page > 1) {
-            $params['p'] = $page;
-        } else {
-            $params['p'] = null;
-        }
-        return $this->getUrl('blog/index/index', $params);
+        return $this->getUrl('', $this->listRoute($this->getListFilters(), $page));
     }
 
-    /**
-     * @return string
-     */
+    /** @return int[] */
+    public function getVisiblePages(): array
+    {
+        $last = max(1, $this->getLastPageNumber());
+        $current = min($this->getCurrentPage(), $last);
+        $middle = range(max(1, $current - 1), min($last, $current + 1));
+        return array_values(array_unique([1, ...$middle, $last]));
+    }
+
+    public function isAutocompleteEnabled(): bool
+    {
+        return $this->config->isAutocompleteEnabled();
+    }
+
     public function getSearchFormAction(): string
     {
-        return $this->getUrl('blog/index/index');
+        return $this->getUrl('', ['_direct' => 'blog/']);
     }
 
-    /**
-     * @param string $urlKey
-     * @return string
-     */
+    /** Only carry recognized filters. Changing a filter always resets pagination. */
+    public function getListFilters(): array
+    {
+        $params = [
+            'cat' => $this->getCategoryKeyFilter(),
+            'tag' => $this->getTagKeyFilter(),
+            'author' => $this->getAuthorKeyFilter(),
+            'year' => $this->getYearFilter(),
+            'month' => $this->getMonthFilter(),
+            'q' => $this->getSearchQuery(),
+        ];
+        if ($params['cat'] === '') {
+            $params['category_id'] = $this->getCategoryIdFilter();
+        }
+        if ($params['tag'] === '') {
+            $params['tag_id'] = $this->getTagIdFilter();
+        }
+        if ($this->getListSort() !== $this->config->getDefaultListSort()) {
+            $params['sort'] = $this->getListSort();
+        }
+        return array_filter($params, static fn ($value) => $value !== null && $value !== '');
+    }
+
+    /** Keep the primary clean route and express extra filters as query parameters. */
+    private function listRoute(array $params, int $page = 1): array
+    {
+        $path = 'blog/';
+        if (isset($params['cat'])) {
+            $path = 'blog/category/' . rawurlencode($params['cat']);
+            unset($params['cat']);
+        } elseif (isset($params['tag'])) {
+            $path = 'blog/tag/' . rawurlencode($params['tag']);
+            unset($params['tag']);
+        } elseif (isset($params['author'])) {
+            $path = 'blog/author/' . rawurlencode($params['author']);
+            unset($params['author']);
+        } elseif (isset($params['year'])) {
+            $path = sprintf('blog/archive/%04d', $params['year']);
+            if (isset($params['month'])) {
+                $path .= sprintf('/%02d', $params['month']);
+            }
+            unset($params['year'], $params['month']);
+        }
+        if ($page > 1) {
+            $params['p'] = $page;
+        }
+        return ['_direct' => $path, '_query' => $params, '_nosid' => true];
+    }
+
     public function getCategoryFilterUrl(string $urlKey): string
     {
-        $urlKey = trim($urlKey);
+        $params = $this->getListFilters();
+        unset($params['cat'], $params['category_id']);
         if ($urlKey !== '') {
-            return $this->getUrl('', ['_direct' => 'blog/category/' . $urlKey]);
+            $params['cat'] = $urlKey;
         }
-        return $this->getUrl('blog/index/index');
+        return $this->getUrl('', $this->listRoute($params));
     }
 
     public function getTagFilterUrl(string $urlKey): string
     {
-        $urlKey = trim($urlKey);
+        $params = $this->getListFilters();
+        unset($params['tag'], $params['tag_id']);
         if ($urlKey !== '') {
-            return $this->getUrl('', ['_direct' => 'blog/tag/' . $urlKey]);
+            $params['tag'] = $urlKey;
         }
-        return $this->getUrl('blog/index/index');
+        return $this->getUrl('', $this->listRoute($params));
     }
 
-    /**
-     * Heading when a category or tag filter is active.
-     */
-    /**
-     * Optional category description when the list is filtered by category.
-     */
     public function getCategoryDescription(): string
     {
-        $categoryId = $this->getCategoryIdFilter();
-        if (!$categoryId) {
-            return '';
-        }
-        $category = $this->categoryFactory->create()->load($categoryId);
-        if (!$category->getId() || !(int) $category->getIsActive()) {
-            return '';
-        }
-        return trim((string) $category->getData('description'));
+        $id = $this->getCategoryIdFilter();
+        $category = $id ? $this->getActiveCategories()->getItemById($id) : null;
+        return $category ? trim((string) $category->getData('description')) : '';
     }
 
-    /**
-     * Optional tag description when the list is filtered by tag.
-     */
     public function getTagDescription(): string
     {
-        $tagId = $this->getTagIdFilter();
-        if (!$tagId) {
-            return '';
-        }
-        $tag = $this->tagFactory->create()->load($tagId);
-        if (!$tag->getId() || !(int) $tag->getIsActive()) {
-            return '';
-        }
-        return trim((string) $tag->getData('description'));
+        $id = $this->getTagIdFilter();
+        $tag = $id ? $this->getActiveTags()->getItemById($id) : null;
+        return $tag ? trim((string) $tag->getData('description')) : '';
     }
 
     /**
@@ -460,33 +464,15 @@ class Article extends Template implements IdentityInterface
 
     public function getFilterHeading(): string
     {
-        $catKey = $this->getCategoryKeyFilter();
-        if ($catKey !== '') {
-            $category = $this->categoryFactory->create()->load($catKey, 'url_key');
-            if ($category->getId()) {
-                return (string) __('Category: %1', $category->getName());
-            }
-        }
         $categoryId = $this->getCategoryIdFilter();
-        if ($categoryId) {
-            $category = $this->categoryFactory->create()->load($categoryId);
-            if ($category->getId()) {
-                return (string) __('Category: %1', $category->getName());
-            }
-        }
-        $tagKey = $this->getTagKeyFilter();
-        if ($tagKey !== '') {
-            $tag = $this->tagFactory->create()->load($tagKey, 'url_key');
-            if ($tag->getId()) {
-                return (string) __('Tag: %1', $tag->getName());
-            }
+        $category = $categoryId ? $this->getActiveCategories()->getItemById($categoryId) : null;
+        if ($category) {
+            return (string) __('Category: %1', $category->getName());
         }
         $tagId = $this->getTagIdFilter();
-        if ($tagId) {
-            $tag = $this->tagFactory->create()->load($tagId);
-            if ($tag->getId()) {
-                return (string) __('Tag: %1', $tag->getName());
-            }
+        $tag = $tagId ? $this->getActiveTags()->getItemById($tagId) : null;
+        if ($tag) {
+            return (string) __('Tag: %1', $tag->getName());
         }
         $authorKey = $this->getAuthorKeyFilter();
         if ($authorKey !== '') {
@@ -613,57 +599,21 @@ class Article extends Template implements IdentityInterface
      */
     public function getCanonicalUrl(): string
     {
-        $cat = $this->getCategoryKeyFilter();
-        if ($cat !== '') {
-            return $this->getUrl('', ['_direct' => 'blog/category/' . $cat]);
-        }
-        $tag = $this->getTagKeyFilter();
-        if ($tag !== '') {
-            return $this->getUrl('', ['_direct' => 'blog/tag/' . $tag]);
-        }
-        $author = $this->getAuthorKeyFilter();
-        if ($author !== '') {
-            return $this->getUrl('', ['_direct' => 'blog/author/' . $author]);
-        }
-        $year = $this->getYearFilter();
-        if ($year !== null) {
-            $month = $this->getMonthFilter();
-            if ($month !== null) {
-                return $this->getUrl('', [
-                    '_direct' => sprintf('blog/archive/%04d/%02d', $year, $month),
-                ]);
-            }
-            return $this->getUrl('', ['_direct' => sprintf('blog/archive/%04d', $year)]);
-        }
-        return $this->getUrl('blog/index/index');
+        return $this->getUrl('', $this->canonicalRoute());
     }
 
-    /**
-     * Relative path used for multi-store hreflang generation.
-     */
+    private function canonicalRoute(): array
+    {
+        $filters = $this->getListFilters();
+        unset($filters['sort']);
+        return $this->listRoute($filters, $this->getCurrentPage());
+    }
+
     public function getHreflangPath(): string
     {
-        $cat = $this->getCategoryKeyFilter();
-        if ($cat !== '') {
-            return 'blog/category/' . $cat;
-        }
-        $tag = $this->getTagKeyFilter();
-        if ($tag !== '') {
-            return 'blog/tag/' . $tag;
-        }
-        $author = $this->getAuthorKeyFilter();
-        if ($author !== '') {
-            return 'blog/author/' . $author;
-        }
-        $year = $this->getYearFilter();
-        if ($year !== null) {
-            $month = $this->getMonthFilter();
-            if ($month !== null) {
-                return sprintf('blog/archive/%04d/%02d', $year, $month);
-            }
-            return sprintf('blog/archive/%04d', $year);
-        }
-        return 'blog/';
+        $route = $this->canonicalRoute();
+        $query = http_build_query($route['_query'], '', '&', PHP_QUERY_RFC3986);
+        return $route['_direct'] . ($query !== '' ? '?' . $query : '');
     }
 
     /**
@@ -707,17 +657,6 @@ class Article extends Template implements IdentityInterface
         return $links;
     }
 
-    private function addPaginationLinkRels(): void
-    {
-        foreach ($this->getPaginationLinkRels() as $link) {
-            $this->pageConfig->addRemotePageAsset(
-                $link['href'],
-                'link_rel',
-                ['attributes' => ['rel' => $link['rel']]]
-            );
-        }
-    }
-
     /**
      * Optional FAQPage JSON-LD items for the list page.
      *
@@ -758,19 +697,18 @@ class Article extends Template implements IdentityInterface
 
     public function getListPageTitle(): string
     {
-        $heading = $this->getFilterHeading();
-        if ($heading !== '') {
-            return $heading;
-        }
-        $metaTitle = $this->config->getListMetaTitle();
-        if ($metaTitle !== '') {
-            return $metaTitle;
-        }
-        return $this->config->getBlogName();
+        $title = $this->getFilterHeading() ?: $this->config->getListMetaTitle() ?: $this->config->getBlogName();
+        return $this->getCurrentPage() > 1
+            ? (string) __('%1 — Page %2', $title, $this->getCurrentPage())
+            : $title;
     }
 
     public function getListPageDescription(): string
     {
+        $description = trim(strip_tags($this->getFilterDescription()));
+        if ($description !== '') {
+            return mb_substr($description, 0, 200, 'UTF-8');
+        }
         $metaDescription = $this->config->getListMetaDescription();
         if ($metaDescription !== '') {
             return $metaDescription;
@@ -894,7 +832,7 @@ class Article extends Template implements IdentityInterface
             '@context' => 'https://schema.org',
             '@graph' => $graph,
         ];
-        return (string) json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+        return (string) json_encode($data, JSON_HEX_TAG | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
     }
 
     /**

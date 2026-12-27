@@ -2,9 +2,12 @@
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       layout="2columns-right"
       xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="ThirdParty_BlogArticle::css/blogarticle.css"/>
+    </head>
     <body>
         <referenceBlock name="head.additional">
-            <block class="ThirdParty\BlogArticle\Block\Article"
+            <block class="Magento\Framework\View\Element\Template"
                    name="blog.list.seo"
                    template="ThirdParty_BlogArticle::list/seo.phtml"/>
         </referenceBlock>

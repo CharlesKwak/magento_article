@@ -25,6 +25,11 @@ class Search extends Template
         return $this->config->isSidebarEnabled() && $this->config->isSidebarSearchEnabled();
     }
 
+    public function isAutocompleteEnabled(): bool
+    {
+        return $this->config->isAutocompleteEnabled();
+    }
+
     public function getFormAction(): string
     {
         return $this->getUrl('blog/index/index');
@@ -32,7 +37,8 @@ class Search extends Template
 
     public function getQuery(): string
     {
-        return trim((string) $this->getRequest()->getParam('q', ''));
+        $query = $this->getRequest()->getParam('q');
+        return is_string($query) ? trim($query) : '';
     }
 
     protected function _toHtml()

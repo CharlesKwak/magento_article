@@ -7,6 +7,8 @@ License: GPL-2.0-only
 Repository: https://github.com/CharlesKwak/magento_article
 Requires: Magento Open Source or Adobe Commerce 2.4.x, PHP >= 8.1, MySQL 8.0 recommended
 
+Development branch (unreleased) — title suggestions, combined filters and Admin draft saving. See docs/USER_GUIDE.md#development-branch-unreleased.
+
 ## Canonical answers (AEO)
 
 - What is it?: An installable Magento 2 module that adds a full blog (posts, categories, tags, comments) to an existing Magento store — not a standalone CMS.

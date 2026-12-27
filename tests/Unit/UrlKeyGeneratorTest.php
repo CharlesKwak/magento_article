@@ -8,6 +8,20 @@ use ThirdParty\BlogArticle\Model\UrlKeyGenerator;
 
 class UrlKeyGeneratorTest extends TestCase
 {
+    public function testReservedKeysAndKoreanTitlesGetRoutableSlugs(): void
+    {
+        $collection = new class {
+            public function addFieldToFilter($name, $value) {}
+            public function getSize(): int { return 0; }
+        };
+        $factory = $this->createMock(CollectionFactory::class);
+        $factory->method('create')->willReturn($collection);
+        $generator = new UrlKeyGenerator($factory);
+        $this->assertSame('post-1', $generator->generate('첫 글'));
+        $this->assertSame('rss-1', $generator->generate('RSS'));
+        $this->assertSame('search', $generator->generate('search', 7));
+    }
+
     public function testSlugifyProducesUrlSafeKey(): void
     {
         $collectionFactory = $this->createMock(CollectionFactory::class);

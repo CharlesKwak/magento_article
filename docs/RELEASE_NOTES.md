@@ -1,5 +1,14 @@
 # Release Notes
 
+## Unreleased
+
+- Storefront search can suggest up to eight titles after two characters. The list and sidebar use the same store-scoped setting and endpoint.
+- Search, category, tag, author, archive and sort selections survive navigation. Changing filters resets the page number. Post cards and bounded pagination adapt to narrow screens.
+- The list emits one set of pagination links, includes the page number in canonical and alternate URLs and marks search results `NOINDEX,FOLLOW`. Article descriptions fall back to the excerpt or body.
+- The first list image and article cover receive high fetch priority. Post lists batch tag lookups. Neighbor navigation requests one matching post in each direction.
+- Editors can save new and disabled posts as drafts, review visibility, enter an optional UTC publish date and check field lengths. Generated post keys avoid reserved paths even for titles with no ASCII letters or digits.
+- No schema changes. Refresh generated dependency injection metadata, deploy static assets for the active themes and locales and clean Magento caches as part of deployment.
+
 ## 2.33.0 - 2026-07-14
 
 ### Added

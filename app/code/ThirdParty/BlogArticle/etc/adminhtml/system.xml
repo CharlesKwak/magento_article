@@ -44,6 +44,11 @@
                     <source_model>ThirdParty\BlogArticle\Model\Source\ListSort</source_model>
                     <comment>Default order for blog list, filters, and RSS. Visitors may override with ?sort=.</comment>
                 </field>
+                <field id="autocomplete_enabled" translate="label" type="select" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Blog Search Suggestions</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
             </group>
 
             <group id="seo" translate="label" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="1">

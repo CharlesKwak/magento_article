@@ -42,6 +42,35 @@ class PostTagLink
     }
 
     /**
+     * Load the links for one storefront page in one query.
+     *
+     * @param int[] $postIds
+     * @return array<int, int[]>
+     */
+    public function getTagIdsForPosts(array $postIds): array
+    {
+        if (!$postIds) {
+            return [];
+        }
+        $connection = $this->resource->getConnection();
+        $table = $this->resource->getTableName(self::TABLE);
+        if (!$connection->isTableExists($table)) {
+            return [];
+        }
+        $rows = $connection->fetchAll(
+            $connection->select()
+                ->from($table, ['post_id', 'tag_id'])
+                ->where('post_id IN (?)', $postIds)
+                ->order('tag_id ASC')
+        );
+        $links = [];
+        foreach ($rows as $row) {
+            $links[(int) $row['post_id']][] = (int) $row['tag_id'];
+        }
+        return $links;
+    }
+
+    /**
      * Replace all tag links for a post.
      *
      * @param int $postId

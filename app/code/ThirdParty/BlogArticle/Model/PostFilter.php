@@ -22,8 +22,7 @@ class PostFilter
             return;
         }
 
-        $escaped = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $search);
-        $like = '%' . $escaped . '%';
+        $like = $this->containsPattern($search);
 
         $collection->addFieldToFilter(
             ['title', 'content', 'url_key', 'excerpt', 'author', 'meta_title'],
@@ -38,10 +37,17 @@ class PostFilter
         );
     }
 
-    /**
-     * @param Collection $collection
-     * @return void
-     */
+    /** Keep type-ahead queries off the full content and excerpt columns. */
+    public function applyTitleSearch(Collection $collection, string $query): void
+    {
+        $collection->addFieldToFilter('title', ['like' => $this->containsPattern($query)]);
+    }
+
+    private function containsPattern(string $search): string
+    {
+        return '%' . str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $search) . '%';
+    }
+
     public function applyActiveOnly(Collection $collection): void
     {
         $collection->addFieldToFilter('is_active', 1);
@@ -135,7 +141,7 @@ class PostFilter
 
         switch ($sort) {
             case Source\ListSort::OLDEST:
-                $collection->getSelect()->order($dateAsc);
+                $collection->getSelect()->order($dateAsc)->order('main_table.post_id ASC');
                 break;
             case Source\ListSort::TITLE_ASC:
                 $collection->setOrder('title', 'ASC');
@@ -149,11 +155,11 @@ class PostFilter
                         'IFNULL(main_table.view_count, 0) DESC'
                     )
                 );
-                $collection->getSelect()->order($dateDesc);
+                $collection->getSelect()->order($dateDesc)->order('main_table.post_id DESC');
                 break;
             case Source\ListSort::NEWEST:
             default:
-                $collection->getSelect()->order($dateDesc);
+                $collection->getSelect()->order($dateDesc)->order('main_table.post_id DESC');
                 break;
         }
     }

@@ -3,13 +3,14 @@
       layout="2columns-right"
       xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <head>
+        <css src="ThirdParty_BlogArticle::css/blogarticle.css"/>
         <css src="ThirdParty_BlogArticle::css/blogarticle-toc.css"/>
         <css src="ThirdParty_BlogArticle::css/blogarticle-progress.css"/>
     </head>
     <body>
         <referenceBlock name="page.main.title" remove="true"/>
         <referenceBlock name="head.additional">
-            <block class="ThirdParty\BlogArticle\Block\Post\View"
+            <block class="Magento\Framework\View\Element\Template"
                    name="blog.post.seo"
                    template="ThirdParty_BlogArticle::post/seo.phtml"/>
         </referenceBlock>

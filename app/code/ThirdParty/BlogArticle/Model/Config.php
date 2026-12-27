@@ -13,6 +13,7 @@ class Config
     public const XML_PATH_SHOW_TOP_MENU = 'blogarticle/general/show_top_menu';
     public const XML_PATH_SHOW_FOOTER_LINK = 'blogarticle/general/show_footer_link';
     public const XML_PATH_PAGE_SIZE = 'blogarticle/list/page_size';
+    public const XML_PATH_AUTOCOMPLETE = 'blogarticle/list/autocomplete_enabled';
     public const XML_PATH_LIST_SORT = 'blogarticle/list/default_sort';
     public const XML_PATH_LIST_META_TITLE = 'blogarticle/seo/list_meta_title';
     public const XML_PATH_LIST_META_DESCRIPTION = 'blogarticle/seo/list_meta_description';
@@ -86,6 +87,15 @@ class Config
     {
         return $this->scopeConfig->isSetFlag(
             self::XML_PATH_SHOW_FOOTER_LINK,
+            ScopeInterface::SCOPE_STORE,
+            $storeId
+        );
+    }
+
+    public function isAutocompleteEnabled(?int $storeId = null): bool
+    {
+        return $this->scopeConfig->isSetFlag(
+            self::XML_PATH_AUTOCOMPLETE,
             ScopeInterface::SCOPE_STORE,
             $storeId
         );

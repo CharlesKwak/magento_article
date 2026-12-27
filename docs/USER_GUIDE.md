@@ -10,6 +10,25 @@ For runtime dependencies and SBOM-style inventory, see [DEPENDENCIES_AND_SBOM.md
 
 ---
 
+## Development branch (unreleased)
+
+### How do I find a post?
+
+Enter two or more characters in the list or sidebar search box. The dropdown shows up to eight matching titles from published posts in the current store. Use the arrow keys and Enter to open a suggestion, or press Escape to dismiss it. Pressing Enter without selecting a title submits a full search. The full search also checks the content, URL key, excerpt, author and meta title.
+
+On the list, choose a category and a tag in either order. **All** clears only that group. **Clear all filters** returns to the default list and sort. The suggestion dropdown always searches the store's published titles, independent of the list filters.
+
+To turn off suggestions for a store view, go to **Stores → Configuration → Third Party → Blog Article → Storefront List → Enable Blog Search Suggestions**. Choose **No**, save and refresh the configuration cache. The ordinary search form remains available without JavaScript.
+
+### How do I prepare or schedule a post?
+
+1. In **Content → Blog Posts**, enter a title and content. Choose **Save as Draft** to keep a new or disabled post hidden and continue editing. Use **Preview draft** after saving.
+2. For scheduled publication, choose **Enabled** and enter the date and time in **Published At (UTC)**. For example, 09:00 in Seoul is 00:00 UTC on the same day.
+3. Check the visibility message and choose **Save Post** or **Save and Continue Edit**. An enabled post with no future publication date is public after saving. A disabled post remains hidden even after its scheduled date.
+4. To unpublish a live post, explicitly choose **Disabled** and save. Editing the live post does not create a separate draft revision.
+
+The storefront gives the first list image and the post cover high priority. The lazy loading option applies to subsequent list images and eligible images in the article body. If the meta description is empty, the module uses up to 200 characters from the excerpt or article body.
+
 ## 1. Product overview
 
 This module provides a **database-backed blog post list** with Admin management:

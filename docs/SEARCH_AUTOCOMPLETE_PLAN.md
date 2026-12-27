@@ -1,8 +1,12 @@
 # Search Autocomplete — Design & Implementation Plan
 
-Status: **planned, not implemented**. This document is the working plan for adding
-search autocomplete (type-ahead suggestions) to the blog search inputs. Written
-2026-07-15; implementation scheduled for a follow-up session.
+**Development status (unreleased)**
+
+The storefront endpoint and both inputs are implemented. The original design below records the proposed work. The current implementation searches titles with `PostFilter::applyTitleSearch()`, sharing literal wildcard escaping with full search. The store comes from Magento, the response uses `Cache-Control: no-store`, and the UI styles live in `blogarticle.css`.
+
+The single-segment post matcher already excludes the two-segment route `/blog/search/suggest`. Keeping `search` available preserves existing links to `/blog/search`. The optional GraphQL extension remains deferred.
+
+Run `vendor/bin/phpunit --configuration tests/phpunit.xml` and `node tests/js/blog-ui.test.js` for standalone checks. Use the runtime checklist in section 5.2 on a Magento instance before release.
 
 ---
 

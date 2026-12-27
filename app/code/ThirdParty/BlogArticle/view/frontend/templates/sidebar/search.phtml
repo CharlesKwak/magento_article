@@ -11,9 +11,15 @@
                 <label class="label" for="blogarticle-sidebar-q">
                     <span><?= $block->escapeHtml(__('Search')) ?></span>
                 </label>
-                <div class="control">
-                    <input type="text"
+                <div class="control blog-suggest-field">
+                    <input type="search"
                            id="blogarticle-sidebar-q"
+                           <?php if ($block->isAutocompleteEnabled()): ?>
+                               data-mage-init='{"ThirdParty_BlogArticle/js/search-suggest":{}}'
+                               data-suggest-url="<?= $block->escapeUrl($block->getUrl('blog/search/suggest')) ?>"
+                               data-suggest-label="<?= $block->escapeHtmlAttr(__('Search suggestions')) ?>"
+                               data-suggest-empty="<?= $block->escapeHtmlAttr(__('No matching titles')) ?>"
+                           <?php endif; ?>
                            name="q"
                            value="<?= $block->escapeHtmlAttr($block->getQuery()) ?>"
                            placeholder="<?= $block->escapeHtmlAttr(__('Search posts…')) ?>"/>

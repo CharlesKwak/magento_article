@@ -12,6 +12,7 @@ use ThirdParty\BlogArticle\Model\FeaturedImageUploader;
 use ThirdParty\BlogArticle\Model\PostFactory;
 use ThirdParty\BlogArticle\Model\PostProductLink;
 use ThirdParty\BlogArticle\Model\PostTagLink;
+use ThirdParty\BlogArticle\Model\PublicationDate;
 use ThirdParty\BlogArticle\Model\UrlKeyGenerator;
 
 class Save extends Action implements HttpPostActionInterface
@@ -67,6 +68,14 @@ class Save extends Action implements HttpPostActionInterface
         $author = isset($data['author']) ? trim((string) $data['author']) : '';
         $content = isset($data['content']) ? trim((string) $data['content']) : '';
         $urlKeyInput = isset($data['url_key']) ? trim((string) $data['url_key']) : '';
+        $saveDraft = !empty($data['save_as_draft']);
+        if ($saveDraft && $postId && $post->getIsActive()) {
+            $this->messageManager->addErrorMessage(__('This post is already enabled. Reload it before editing.'));
+            return $resultRedirect->setPath('*/*/edit', ['post_id' => $postId]);
+        }
+        if ($saveDraft) {
+            $data['is_active'] = 0;
+        }
         $isActive = !empty($data['is_active']) ? 1 : 0;
         $categoryId = isset($data['category_id']) && $data['category_id'] !== ''
             ? (int) $data['category_id']
@@ -79,7 +88,14 @@ class Save extends Action implements HttpPostActionInterface
         $metaDescription = isset($data['meta_description']) ? trim((string) $data['meta_description']) : '';
         $metaRobots = isset($data['meta_robots']) ? trim((string) $data['meta_robots']) : '';
         $excerpt = isset($data['excerpt']) ? trim((string) $data['excerpt']) : '';
-        $publishedAt = isset($data['published_at']) ? trim((string) $data['published_at']) : '';
+        $data['tag_ids'] = $tagIds;
+        try {
+            $publishedAt = PublicationDate::normalize((string) ($data['published_at'] ?? ''));
+        } catch (\InvalidArgumentException $e) {
+            $this->messageManager->addErrorMessage(__('Enter a valid UTC publication date or leave it blank.'));
+            $this->dataPersistor->set('blogarticle_post', $data);
+            return $resultRedirect->setPath('*/*/edit', ['post_id' => $postId ?: null]);
+        }
         $storeId = isset($data['store_id']) && $data['store_id'] !== ''
             ? (int) $data['store_id']
             : null;
@@ -116,7 +132,7 @@ class Save extends Action implements HttpPostActionInterface
         $post->setMetaTitle($metaTitle !== '' ? $metaTitle : null);
         $post->setMetaDescription($metaDescription !== '' ? $metaDescription : null);
         $post->setData('meta_robots', $metaRobots !== '' ? $metaRobots : null);
-        $post->setPublishedAt($publishedAt !== '' ? $publishedAt : null);
+        $post->setPublishedAt($publishedAt);
         $post->setIsActive($isActive);
         $post->setCategoryId($categoryId);
         $post->setStoreId($storeId && $storeId > 0 ? $storeId : null);
@@ -126,10 +142,12 @@ class Save extends Action implements HttpPostActionInterface
             $this->postTagLink->setTagsForPost((int) $post->getId(), $tagIds);
             $productSkus = isset($data['product_skus']) ? (string) $data['product_skus'] : '';
             $this->postProductLink->setProductsFromInput((int) $post->getId(), $productSkus);
-            $this->messageManager->addSuccessMessage(__('The blog post has been saved.'));
+            $this->messageManager->addSuccessMessage(
+                $saveDraft ? __('Draft saved. It is hidden from the storefront.') : __('The blog post has been saved.')
+            );
             $this->dataPersistor->clear('blogarticle_post');
 
-            if ($this->getRequest()->getParam('back')) {
+            if ($saveDraft || $this->getRequest()->getParam('back')) {
                 return $resultRedirect->setPath('*/*/edit', ['post_id' => $post->getId()]);
             }
 

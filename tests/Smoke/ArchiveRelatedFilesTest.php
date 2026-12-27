@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 use PHPUnit\Framework\TestCase;
+use ThirdParty\BlogArticle\Model\UrlKeyGenerator;
 
 class ArchiveRelatedFilesTest extends TestCase
 {
@@ -24,7 +25,8 @@ class ArchiveRelatedFilesTest extends TestCase
         $this->assertStringContainsString('blogarticle-archive', $tpl);
 
         $router = file_get_contents($root . '/Controller/Router.php');
-        $this->assertStringContainsString("'archive'", $router);
+        $this->assertStringContainsString('UrlKeyGenerator::RESERVED', $router);
+        $this->assertContains('archive', UrlKeyGenerator::RESERVED);
         $this->assertStringContainsString('blog/archive/', $router);
         $this->assertStringContainsString("setParam('year'", $router);
 

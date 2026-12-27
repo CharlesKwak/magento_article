@@ -71,7 +71,7 @@ class View extends Action implements HttpGetActionInterface
         $resultPage = $this->resultPageFactory->create();
         $metaTitle = trim((string) $post->getMetaTitle());
         $resultPage->getConfig()->getTitle()->set($metaTitle !== '' ? $metaTitle : $post->getTitle());
-        $metaDescription = trim((string) $post->getMetaDescription());
+        $metaDescription = $post->getSeoDescription();
         if ($metaDescription !== '') {
             $resultPage->getConfig()->setDescription($metaDescription);
         }

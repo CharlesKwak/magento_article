@@ -42,8 +42,7 @@ class DuplicateSearchBreadcrumbFilesTest extends TestCase
         $this->assertStringContainsString("'meta_title'", $filter);
 
         $view = file_get_contents($root . '/Block/Post/View.php');
-        $this->assertStringContainsString("addCrumb(\n                'category'", $view)
-            || $this->assertStringContainsString("'category'", $view);
+        $this->assertMatchesRegularExpression("/addCrumb\\(\\s*'category'/", $view);
         $this->assertStringContainsString('getCategoryName()', $view);
         $this->assertStringContainsString('getCategoryUrl()', $view);
 

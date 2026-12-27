@@ -47,8 +47,8 @@ class View extends Template implements IdentityInterface
     private ?array $related = null;
     private ?array $relatedProducts = null;
     private ?array $neighbors = null;
-    private array $tagNameCache = [];
-    private array $tagMetaCache = [];
+    private ?array $tags = null;
+    private ?array $categoryInfo = null;
     private HreflangBuilder $hreflangBuilder;
     private PostVisibility $postVisibility;
     /** @var array<int, array{id:string,level:int,text:string}>|null */
@@ -332,62 +332,62 @@ class View extends Template implements IdentityInterface
      */
     public function getTags(): array
     {
+        if ($this->tags !== null) {
+            return $this->tags;
+        }
         $post = $this->getPost();
         if (!$post) {
             return [];
         }
         $tags = [];
         foreach ($this->postTagLink->getTagIdsForPost((int) $post->getId()) as $tagId) {
-            if (!array_key_exists($tagId, $this->tagMetaCache)) {
-                $tag = $this->tagFactory->create()->load($tagId);
-                if ($tag->getId() && (int) $tag->getIsActive()) {
-                    $urlKey = (string) $tag->getUrlKey();
-                    $this->tagMetaCache[$tagId] = [
-                        'name' => (string) $tag->getName(),
-                        'url_key' => $urlKey,
-                        'url' => $urlKey !== ''
-                            ? $this->getUrl('', ['_direct' => 'blog/tag/' . $urlKey])
-                            : $this->getUrl('blog/index/index', ['tag_id' => $tagId]),
-                    ];
-                } else {
-                    $this->tagMetaCache[$tagId] = null;
-                }
+            $tag = $this->tagFactory->create()->load($tagId);
+            if (!$tag->getId() || !(int) $tag->getIsActive()) {
+                continue;
             }
-            if ($this->tagMetaCache[$tagId] !== null) {
-                $tags[] = $this->tagMetaCache[$tagId];
-            }
+            $urlKey = (string) $tag->getUrlKey();
+            $tags[] = [
+                'name' => (string) $tag->getName(),
+                'url_key' => $urlKey,
+                'url' => $urlKey !== ''
+                    ? $this->getUrl('', ['_direct' => 'blog/tag/' . $urlKey])
+                    : $this->getUrl('blog/index/index', ['tag_id' => $tagId]),
+            ];
         }
+        $this->tags = $tags;
         return $tags;
     }
 
     public function getCategoryName(): string
     {
-        $post = $this->getPost();
-        if (!$post || !(int) $post->getCategoryId()) {
-            return '';
-        }
-        $category = $this->categoryFactory->create()->load((int) $post->getCategoryId());
-        if (!$category->getId() || !(int) $category->getIsActive()) {
-            return '';
-        }
-        return (string) $category->getName();
+        return $this->getCategoryInfo()['name'];
     }
 
     public function getCategoryUrl(): string
     {
+        return $this->getCategoryInfo()['url'];
+    }
+
+    private function getCategoryInfo(): array
+    {
+        if ($this->categoryInfo !== null) {
+            return $this->categoryInfo;
+        }
+        $this->categoryInfo = ['name' => '', 'url' => ''];
         $post = $this->getPost();
-        if (!$post || !(int) $post->getCategoryId()) {
-            return '';
+        if ($post && (int) $post->getCategoryId()) {
+            $category = $this->categoryFactory->create()->load((int) $post->getCategoryId());
+            if ($category->getId() && (int) $category->getIsActive()) {
+                $key = (string) $category->getUrlKey();
+                $this->categoryInfo = [
+                    'name' => (string) $category->getName(),
+                    'url' => $key !== ''
+                        ? $this->getUrl('', ['_direct' => 'blog/category/' . $key])
+                        : $this->getUrl('blog/index/index', ['category_id' => (int) $category->getId()]),
+                ];
+            }
         }
-        $category = $this->categoryFactory->create()->load((int) $post->getCategoryId());
-        if (!$category->getId() || !(int) $category->getIsActive()) {
-            return '';
-        }
-        $urlKey = (string) $category->getUrlKey();
-        if ($urlKey !== '') {
-            return $this->getUrl('', ['_direct' => 'blog/category/' . $urlKey]);
-        }
-        return $this->getUrl('blog/index/index', ['category_id' => (int) $category->getId()]);
+        return $this->categoryInfo;
     }
 
     /**
@@ -446,27 +446,27 @@ class View extends Template implements IdentityInterface
             return $this->neighbors;
         }
 
-        $collection = $this->postCollectionFactory->create();
-        $this->postFilter->applyActiveOnly($collection);
-        $this->postFilter->applyPublishedOnly($collection);
-        $this->postFilter->applyStoreId($collection, (int) $this->storeManager->getStore()->getId());
-        $this->postFilter->applyDefaultSort($collection);
-
-        $ids = [];
-        foreach ($collection as $item) {
-            $ids[] = (int) $item->getId();
-        }
-        $currentId = (int) $post->getId();
-        $index = array_search($currentId, $ids, true);
-        if ($index === false) {
+        if (!$this->postVisibility->isActiveAndPublished($post)) {
             return $this->neighbors;
         }
-        // Default sort is newest first: index-1 is newer (next), index+1 is older (prev)
-        if (isset($ids[$index - 1])) {
-            $this->neighbors['next'] = $this->postFactory->create()->load($ids[$index - 1]);
-        }
-        if (isset($ids[$index + 1])) {
-            $this->neighbors['prev'] = $this->postFactory->create()->load($ids[$index + 1]);
+        $storeId = (int) $this->storeManager->getStore()->getId();
+        $published = $post->getPublishedAt() ?: $post->getCreationTime();
+        $date = 'IFNULL(main_table.published_at, main_table.creation_time)';
+        // A post ID breaks ties for imports and posts scheduled at the same time.
+        foreach (['prev' => ['<', 'DESC'], 'next' => ['>', 'ASC']] as $key => [$operator, $order]) {
+            $collection = $this->postCollectionFactory->create();
+            $this->postFilter->applyActiveOnly($collection);
+            $this->postFilter->applyPublishedOnly($collection);
+            $this->postFilter->applyStoreId($collection, $storeId);
+            $collection->getSelect()
+                ->where("($date, main_table.post_id) $operator (?, " . (int) $post->getId() . ')', $published)
+                ->order(new \Magento\Framework\DB\Sql\Expression("$date $order"))
+                ->order("main_table.post_id $order");
+            $collection->setPageSize(1);
+            $item = $collection->getFirstItem();
+            if ($item->getId()) {
+                $this->neighbors[$key] = $item;
+            }
         }
         return $this->neighbors;
     }
@@ -555,7 +555,7 @@ class View extends Template implements IdentityInterface
         if (!$post) {
             return '';
         }
-        return trim((string) $post->getMetaDescription());
+        return $post->getSeoDescription();
     }
 
     public function getAllowedContentTags(): array
@@ -848,18 +848,7 @@ class View extends Template implements IdentityInterface
         if (!$post) {
             return '';
         }
-        $description = trim((string) $post->getMetaDescription());
-        if ($description === '') {
-            $description = trim((string) $post->getExcerpt());
-        }
-        if ($description === '') {
-            $description = trim(preg_replace('/\s+/', ' ', strip_tags((string) $post->getContent())) ?? '');
-            if (function_exists('mb_substr')) {
-                $description = mb_substr($description, 0, 300);
-            } else {
-                $description = substr($description, 0, 300);
-            }
-        }
+        $description = $this->getMetaDescription();
         $data = [
             '@context' => 'https://schema.org',
             '@type' => 'Article',
@@ -869,10 +858,8 @@ class View extends Template implements IdentityInterface
                 '@type' => 'WebPage',
                 '@id' => $this->getCanonicalUrl(),
             ],
-            'datePublished' => $post->getPublishedAt()
-                ? (string) $post->getPublishedAt()
-                : (string) $post->getCreationTime(),
-            'dateModified' => (string) $post->getUpdateTime(),
+            'datePublished' => $this->formatOpenGraphDate((string) ($post->getPublishedAt() ?: $post->getCreationTime())),
+            'dateModified' => $this->formatOpenGraphDate((string) $post->getUpdateTime()),
         ];
         $author = $this->getAuthorName();
         if ($author !== '') {
@@ -942,7 +929,7 @@ class View extends Template implements IdentityInterface
             '@context' => 'https://schema.org',
             '@graph' => [$data, $breadcrumb],
         ];
-        return (string) json_encode($graph, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+        return (string) json_encode($graph, JSON_HEX_TAG | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
     }
 
     /**
@@ -958,17 +945,6 @@ class View extends Template implements IdentityInterface
         }
         $title = $this->getPageTitle();
         $description = $this->getMetaDescription();
-        if ($description === '') {
-            $description = trim((string) $post->getExcerpt());
-        }
-        if ($description === '') {
-            $description = trim(preg_replace('/\s+/', ' ', strip_tags((string) $post->getContent())) ?? '');
-            if (function_exists('mb_substr')) {
-                $description = mb_substr($description, 0, 200);
-            } else {
-                $description = substr($description, 0, 200);
-            }
-        }
         $url = $this->getCanonicalUrl();
         $image = $this->getFeaturedImageUrl();
         $tags = [
@@ -1038,7 +1014,7 @@ class View extends Template implements IdentityInterface
         if ($value === '') {
             return '';
         }
-        $ts = strtotime($value);
+        $ts = strtotime($value . ' UTC');
         if ($ts === false) {
             return '';
         }

@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 use PHPUnit\Framework\TestCase;
+use ThirdParty\BlogArticle\Model\UrlKeyGenerator;
 
 class AuthorSeoUrlFilesTest extends TestCase
 {
@@ -50,8 +51,9 @@ class AuthorSeoUrlFilesTest extends TestCase
         $router = file_get_contents($root . '/Controller/Router.php');
         $this->assertStringContainsString('blog/category/', $router);
         $this->assertStringContainsString('blog/tag/', $router);
-        $this->assertStringContainsString("'category'", $router);
-        $this->assertStringContainsString("'tag'", $router);
+        $this->assertStringContainsString('UrlKeyGenerator::RESERVED', $router);
+        $this->assertContains('category', UrlKeyGenerator::RESERVED);
+        $this->assertContains('tag', UrlKeyGenerator::RESERVED);
 
         $article = file_get_contents($root . '/Block/Article.php');
         $this->assertStringContainsString('blog/category/', $article);

@@ -1,7 +1,7 @@
 <?php
 /** @var \ThirdParty\BlogArticle\Block\Adminhtml\Post\Edit $block */
 $post = $block->getPost();
-$isActive = $post->getId() ? (int) $post->getIsActive() : 1;
+$isActive = (int) ($post->getIsActive() ?? 1);
 ?>
 <div class="blogarticle-post-edit">
     <div class="page-actions" style="margin-bottom: 1rem;">
@@ -41,7 +41,8 @@ $isActive = $post->getId() ? (int) $post->getIsActive() : 1;
     <form action="<?= $block->escapeUrl($block->getSaveUrl()) ?>"
           method="post"
           enctype="multipart/form-data"
-          id="blogarticle-post-form">
+          id="blogarticle-post-form"
+          data-mage-init='{"ThirdParty_BlogArticle/js/post-editor":{}}'>
         <input type="hidden" name="form_key" value="<?= $block->escapeHtmlAttr($block->getFormKey()) ?>"/>
         <?php if ($post->getId()): ?>
             <input type="hidden" name="post_id" value="<?= $block->escapeHtmlAttr((string) $post->getId()) ?>"/>
@@ -95,7 +96,7 @@ $isActive = $post->getId() ? (int) $post->getIsActive() : 1;
                            style="width:100%; max-width:640px;"
                            value="<?= $block->escapeHtmlAttr((string) $post->getUrlKey()) ?>"/>
                     <p class="admin__field-note">
-                        <?= $block->escapeHtml(__('Leave empty to generate from the title. Used in /blog/post/view/url_key/...')) ?>
+                        <?= $block->escapeHtml(__('Leave empty to generate from the title. Used in /blog/{url_key}.')) ?>
                     </p>
                 </div>
             </div>
@@ -218,19 +219,24 @@ $isActive = $post->getId() ? (int) $post->getIsActive() : 1;
 
             <div class="admin__field" style="margin-bottom: 1rem;">
                 <label class="admin__field-label" for="published_at">
-                    <span><?= $block->escapeHtml(__('Published At')) ?></span>
+                    <span><?= $block->escapeHtml(__('Published At (UTC)')) ?></span>
                 </label>
                 <div class="admin__field-control">
                     <input class="admin__control-text"
-                           type="text"
+                           type="datetime-local"
+                           step="1"
                            id="published_at"
                            name="published_at"
-                           placeholder="YYYY-MM-DD HH:MM:SS"
+                           aria-describedby="blog-schedule-hint"
                            style="width:100%; max-width:320px;"
-                           value="<?= $block->escapeHtmlAttr((string) $post->getPublishedAt()) ?>"/>
-                    <p class="admin__field-note">
-                        <?= $block->escapeHtml(__('Used for list sorting and scheduled visibility. Future dates stay hidden on the storefront until that time (UTC recommended). Leave empty to publish immediately when Enabled.')) ?>
+                           value="<?= $block->escapeHtmlAttr(str_replace(' ', 'T', (string) $post->getPublishedAt())) ?>"/>
+                    <p class="admin__field-note" id="blog-schedule-hint">
+                        <?= $block->escapeHtml(__('Use UTC. Leave blank to publish immediately when enabled.')) ?>
                     </p>
+                    <strong id="blog-visibility" role="status"
+                            data-draft="<?= $block->escapeHtmlAttr(__('Disabled — hidden from the storefront')) ?>"
+                            data-live="<?= $block->escapeHtmlAttr(__('Enabled — visible after saving')) ?>"
+                            data-scheduled="<?= $block->escapeHtmlAttr(__('Scheduled for %1 UTC')) ?>"></strong>
                 </div>
             </div>
 
@@ -376,7 +382,7 @@ $isActive = $post->getId() ? (int) $post->getIsActive() : 1;
                     <textarea class="textarea admin__control-textarea"
                               id="content"
                               name="content"
-                              required="required"
+                              aria-required="true"
                               rows="16"
                               style="width:100%; max-width:960px; min-height:320px;"><?= $block->escapeHtml((string) $post->getContent()) ?></textarea>
                     <p class="admin__field-note">
@@ -408,6 +414,11 @@ $isActive = $post->getId() ? (int) $post->getIsActive() : 1;
                 <button type="submit" class="action-default scalable primary" title="<?= $block->escapeHtmlAttr(__('Save Post')) ?>">
                     <span><?= $block->escapeHtml(__('Save Post')) ?></span>
                 </button>
+                <?php if (!$post->getId() || !$isActive): ?>
+                    <button type="submit" class="action-default scalable" name="save_as_draft" value="1">
+                        <span><?= $block->escapeHtml(__('Save as Draft')) ?></span>
+                    </button>
+                <?php endif; ?>
                 <button type="submit"
                         class="action-default scalable"
                         name="back"

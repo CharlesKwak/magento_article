@@ -5,32 +5,10 @@ $related = $block->getRelatedPosts();
 ?>
 <div class="blog-post-view<?= $block->isReadingMode() ? ' blog-post-view--reading' : '' ?>">
     <?php if ($post && $block->isReadingProgressEnabled()): ?>
-        <div class="blog-reading-progress" aria-hidden="true">
+        <div class="blog-reading-progress" aria-hidden="true"
+             data-mage-init='{"ThirdParty_BlogArticle/js/reading-progress":{}}'>
             <div class="blog-reading-progress__bar" id="blog-reading-progress-bar"></div>
         </div>
-        <script>
-        (function () {
-            var bar = document.getElementById('blog-reading-progress-bar');
-            if (!bar) { return; }
-            var article = document.querySelector('.blog-post-view .blog-post .content')
-                || document.querySelector('.blog-post-view .blog-post');
-            function update() {
-                if (!article) {
-                    bar.style.width = '0%';
-                    return;
-                }
-                var rect = article.getBoundingClientRect();
-                var start = window.pageYOffset + rect.top;
-                var height = Math.max(1, rect.height - window.innerHeight);
-                var scrolled = window.pageYOffset - start;
-                var pct = Math.min(100, Math.max(0, (scrolled / height) * 100));
-                bar.style.width = pct.toFixed(1) + '%';
-            }
-            window.addEventListener('scroll', update, { passive: true });
-            window.addEventListener('resize', update);
-            update();
-        })();
-        </script>
     <?php endif; ?>
     <?php if ($post && $block->isPreviewMode()): ?>
         <div class="message notice blog-preview-banner" style="margin-bottom:1rem;">
@@ -70,6 +48,8 @@ $related = $block->getRelatedPosts();
         $nextPost = $block->getNextPost();
         $categoryName = $block->getCategoryName();
         $categoryUrl = $block->getCategoryUrl();
+        $date = $post->getPublishedAt() ?: $post->getCreationTime();
+        $image = $block->getFeaturedImageUrl();
         ?>
         <article class="blog-post">
             <h1><?= $block->escapeHtml($post->getTitle()) ?></h1>
@@ -85,19 +65,16 @@ $related = $block->getRelatedPosts();
                             <?= $block->escapeHtml(__('By %1', $block->getAuthorName())) ?>
                         <?php endif; ?>
                     </span>
-                    &middot;
                 <?php endif; ?>
                 <?php if ($categoryName !== '' && $categoryUrl !== ''): ?>
                     <a class="blog-category" href="<?= $block->escapeUrl($categoryUrl) ?>">
                         <?= $block->escapeHtml($categoryName) ?>
                     </a>
-                    &middot;
                 <?php endif; ?>
-                <?php if ($post->getCreationTime()): ?>
-                    <time datetime="<?= $block->escapeHtmlAttr((string) $post->getCreationTime()) ?>">
-                        <?= $block->escapeHtml((string) $post->getCreationTime()) ?>
+                <?php if ($date): ?>
+                    <time datetime="<?= $block->escapeHtmlAttr(substr((string) $date, 0, 10)) ?>">
+                        <?= $block->escapeHtml($block->formatDate($date, \IntlDateFormatter::MEDIUM)) ?>
                     </time>
-                    &middot;
                 <?php endif; ?>
                 <span class="blog-reading-time">
                     <?= $block->escapeHtml(__('%1 min read', $block->getReadingMinutes())) ?>
@@ -112,17 +89,14 @@ $related = $block->getRelatedPosts();
                     <?php endforeach; ?>
                 </p>
             <?php endif; ?>
-            <?php if ($block->getFeaturedImageUrl()): ?>
+            <?php if ($image !== ''): ?>
                 <?php $dims = $block->getFeaturedImageDimensions(); ?>
                 <p class="blog-featured-image">
-                    <img src="<?= $block->escapeUrl($block->getFeaturedImageUrl()) ?>"
+                    <img src="<?= $block->escapeUrl($image) ?>"
                          alt="<?= $block->escapeHtmlAttr((string) $post->getTitle()) ?>"
-                         style="max-width:100%;height:auto;"
+                         fetchpriority="high" decoding="async"
                          <?php if (!empty($dims['width'])): ?>width="<?= (int) $dims['width'] ?>"<?php endif; ?>
                          <?php if (!empty($dims['height'])): ?>height="<?= (int) $dims['height'] ?>"<?php endif; ?>
-                         <?php if ($block->isLazyLoadImagesEnabled()): ?>
-                         loading="lazy" decoding="async"
-                         <?php endif; ?>
                     />
                 </p>
             <?php endif; ?>

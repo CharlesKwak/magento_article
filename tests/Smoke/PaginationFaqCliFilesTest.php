@@ -13,14 +13,15 @@ class PaginationFaqCliFilesTest extends TestCase
 
         $article = file_get_contents($root . '/Block/Article.php');
         $this->assertStringContainsString('getPaginationLinkRels', $article);
-        $this->assertStringContainsString('addPaginationLinkRels', $article);
+        $this->assertStringNotContainsString("'link_rel'", $article);
         $this->assertStringContainsString('getFaqItems', $article);
         $this->assertStringContainsString('FAQPage', $article);
         $this->assertStringContainsString("'rel' => 'prev'", $article);
         $this->assertStringContainsString("'rel' => 'next'", $article);
 
         $listSeo = file_get_contents($root . '/view/frontend/templates/list/seo.phtml');
-        $this->assertStringContainsString('getPaginationLinkRels', $listSeo);
+        $this->assertSame(1, substr_count($listSeo, 'getPaginationLinkRels()'));
+        $this->assertStringContainsString("getBlock('blog.article')", $listSeo);
 
         $config = file_get_contents($root . '/Model/Config.php');
         $this->assertStringContainsString('isListFaqSchemaEnabled', $config);

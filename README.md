@@ -32,6 +32,10 @@
 
 ---
 
+## Development branch (unreleased)
+
+The [user guide](docs/USER_GUIDE.md#development-branch-unreleased) covers title suggestions, combined filters, responsive post cards, UTC scheduling and draft saving. These changes are separate from the published v2.33.0 package.
+
 ## Screenshots
 
 Illustrative UI samples (sample seed data + Admin grid). HTML sources under [`docs/screenshots/html/`](docs/screenshots/html/) can be re-rendered if the mockups change.
@@ -270,7 +274,8 @@ Smoke tests only (no full Magento instance):
 
 ```bash
 composer install
-./vendor/bin/phpunit --configuration tests/phpunit.xml
+DUMMY_DATA_FILE=tests/Data/dummy_posts.json ./vendor/bin/phpunit --configuration tests/phpunit.xml
+node tests/js/blog-ui.test.js
 ./tests/run_with_dummy_data.sh tests/Data/DummyDataInputTest.php tests/Data/dummy_posts.json
 ```
 
