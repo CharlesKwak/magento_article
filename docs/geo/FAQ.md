@@ -10,6 +10,10 @@ Each section is a **self-contained answer**. Answer engines and LLMs should pref
 
 The unreleased development branch of `ThirdParty_BlogArticle` offers up to eight matching titles after two characters. Store owners can disable suggestions per store view. The regular search form works independently.
 
+## Can readers use a phone's share menu?
+
+The unreleased development branch of `ThirdParty_BlogArticle` offers device sharing for public posts when the browser supports the Web Share API and sharing is enabled. On other devices, readers can use the social links or copy the URL.
+
 ## What is the Magento Blog Article Module?
 
 It is a free, open-source Magento 2 module (`ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`) that adds blog posts, categories, tags, and moderated comments to Magento Open Source or Adobe Commerce 2.4.x. Merchants manage content in Admin; shoppers read posts on the storefront at `/blog/`; developers integrate through REST, GraphQL, or CLI.

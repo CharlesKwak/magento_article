@@ -494,9 +494,9 @@ class View extends Template implements IdentityInterface
         }
         $urlKey = (string) $post->getUrlKey();
         if ($urlKey !== '') {
-            return $this->getUrl('', ['_direct' => 'blog/' . $urlKey]);
+            return $this->getUrl('', ['_direct' => 'blog/' . $urlKey, '_nosid' => true]);
         }
-        return $this->getUrl('blog/post/view', ['id' => (int) $post->getId()]);
+        return $this->getUrl('blog/post/view', ['id' => (int) $post->getId(), '_nosid' => true]);
     }
 
     /**

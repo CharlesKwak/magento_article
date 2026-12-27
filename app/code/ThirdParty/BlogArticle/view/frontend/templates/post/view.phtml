@@ -43,7 +43,7 @@ $related = $block->getRelatedPosts();
     <?php else: ?>
         <?php
         $tags = $block->getTags();
-        $share = $block->getShareLinks();
+        $share = $block->isPreviewMode() ? [] : $block->getShareLinks();
         $prevPost = $block->getPreviousPost();
         $nextPost = $block->getNextPost();
         $categoryName = $block->getCategoryName();
@@ -121,45 +121,36 @@ $related = $block->getRelatedPosts();
         </article>
 
         <?php if ($share): ?>
-        <section class="blog-share" style="margin-top:1.25rem;">
-            <strong><?= $block->escapeHtml(__('Share')) ?>:</strong>
-            <a href="<?= $block->escapeUrl($share['twitter']) ?>" target="_blank" rel="noopener noreferrer">
-                <?= $block->escapeHtml(__('X')) ?>
-            </a>
-            ·
-            <a href="<?= $block->escapeUrl($share['facebook']) ?>" target="_blank" rel="noopener noreferrer">
-                <?= $block->escapeHtml(__('Facebook')) ?>
-            </a>
-            ·
-            <a href="<?= $block->escapeUrl($share['linkedin']) ?>" target="_blank" rel="noopener noreferrer">
-                <?= $block->escapeHtml(__('LinkedIn')) ?>
-            </a>
-            ·
-            <a href="<?= $block->escapeHtmlAttr($share['email']) ?>">
-                <?= $block->escapeHtml(__('Email')) ?>
-            </a>
-            ·
-            <button type="button" class="action" id="blog-copy-link"
-                    data-url="<?= $block->escapeHtmlAttr($block->getCanonicalUrl()) ?>"
-                    style="border:0;background:none;color:inherit;cursor:pointer;padding:0;text-decoration:underline;">
-                <?= $block->escapeHtml(__('Copy link')) ?>
-            </button>
-            <script>
-            (function () {
-                var btn = document.getElementById('blog-copy-link');
-                if (!btn || !navigator.clipboard) { return; }
-                btn.addEventListener('click', function () {
-                    var url = btn.getAttribute('data-url') || '';
-                    navigator.clipboard.writeText(url).then(function () {
-                        btn.textContent = <?= /* @noEscape */ json_encode((string) __('Copied!')) ?>;
-                        setTimeout(function () {
-                            btn.textContent = <?= /* @noEscape */ json_encode((string) __('Copy link')) ?>;
-                        }, 1500);
-                    });
-                });
-            })();
-            </script>
-        </section>
+            <section class="blog-share" aria-label="<?= $block->escapeHtmlAttr(__('Share')) ?>"
+                     data-mage-init='{"ThirdParty_BlogArticle/js/post-share":{}}'
+                     data-title="<?= $block->escapeHtmlAttr((string) $post->getTitle()) ?>"
+                     data-copied="<?= $block->escapeHtmlAttr(__('Copied!')) ?>"
+                     data-manual="<?= $block->escapeHtmlAttr(__('Copy the selected link.')) ?>"
+                     data-unavailable="<?= $block->escapeHtmlAttr(__('Sharing is unavailable. Copy the selected link instead.')) ?>">
+                <strong><?= $block->escapeHtml(__('Share')) ?></strong>
+                <button type="button" class="action blog-share-native" hidden>
+                    <?= $block->escapeHtml(__('Share via device')) ?>
+                </button>
+                <button type="button" class="action" id="blog-copy-link" hidden>
+                    <?= $block->escapeHtml(__('Copy link')) ?>
+                </button>
+                <a href="<?= $block->escapeUrl($share['twitter']) ?>" target="_blank" rel="noopener noreferrer">
+                    <?= $block->escapeHtml(__('X')) ?>
+                </a>
+                <a href="<?= $block->escapeUrl($share['facebook']) ?>" target="_blank" rel="noopener noreferrer">
+                    <?= $block->escapeHtml(__('Facebook')) ?>
+                </a>
+                <a href="<?= $block->escapeUrl($share['linkedin']) ?>" target="_blank" rel="noopener noreferrer">
+                    <?= $block->escapeHtml(__('LinkedIn')) ?>
+                </a>
+                <a href="<?= $block->escapeHtmlAttr($share['email']) ?>">
+                    <?= $block->escapeHtml(__('Email')) ?>
+                </a>
+                <span class="blog-share-status" role="status" aria-live="polite"></span>
+                <input type="text" class="blog-share-url" readonly hidden
+                       aria-label="<?= $block->escapeHtmlAttr(__('Post link')) ?>"
+                       value="<?= $block->escapeHtmlAttr($block->getCanonicalUrl()) ?>"/>
+            </section>
         <?php endif; ?>
 
         <?php if ($prevPost || $nextPost): ?>

@@ -34,7 +34,7 @@
 
 ## Development branch (unreleased)
 
-The [user guide](docs/USER_GUIDE.md#development-branch-unreleased) covers title suggestions, combined filters, responsive post cards, UTC scheduling and draft saving. These changes are separate from the published v2.33.0 package.
+The [user guide](docs/USER_GUIDE.md#development-branch-unreleased) covers title suggestions, combined filters, highlighted search terms, native device sharing, responsive post cards, UTC scheduling and draft saving. These changes are separate from the published v2.33.0 package.
 
 ## Screenshots
 
@@ -276,6 +276,8 @@ Smoke tests only (no full Magento instance):
 composer install
 DUMMY_DATA_FILE=tests/Data/dummy_posts.json ./vendor/bin/phpunit --configuration tests/phpunit.xml
 node tests/js/blog-ui.test.js
+node tests/js/post-share.test.js
+node tests/js/search-highlight.test.js
 ./tests/run_with_dummy_data.sh tests/Data/DummyDataInputTest.php tests/Data/dummy_posts.json
 ```
 

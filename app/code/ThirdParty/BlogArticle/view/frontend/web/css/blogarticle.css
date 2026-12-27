@@ -130,6 +130,12 @@
     margin-inline-start: auto;
 }
 
+/* Use native text ranges without inserting markup into article titles or excerpts. */
+.blog-post-grid ::highlight(blogarticle-match) {
+    background-color: #ffdf86;
+    color: #282412;
+}
+
 .blog-post-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
@@ -252,6 +258,50 @@
     display: block;
     max-width: 100%;
     overflow-x: auto;
+}
+
+.blog-post-view .blog-share {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin-top: 24px;
+}
+
+.blog-share [hidden] {
+    display: none !important;
+}
+
+.blog-share .action {
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--blog-line);
+    border-radius: 6px;
+    color: var(--blog-accent);
+    background: var(--blog-surface);
+}
+
+.blog-share .blog-share-native {
+    border-color: var(--blog-accent);
+    background: var(--blog-accent);
+    color: white;
+}
+
+.blog-share .action:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.blog-share .blog-share-status:not(:empty),
+.blog-share input.blog-share-url {
+    flex: 1 0 100%;
+    min-width: 0;
+    color: var(--blog-muted);
+}
+
+.blog-share input.blog-share-url {
+    min-height: 44px;
+    font-size: 16px;
 }
 
 .blog-post-view .blog-post-nav {

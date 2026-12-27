@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- The [CSS Custom Highlight API](https://developer.mozilla.org/en-US/docs/Web/API/CSS_Custom_Highlight_API) marks matching text in result titles, authors and excerpts on supported browsers. No markup is inserted into post content.
+- Eligible devices offer native sharing of the post title and canonical URL. Social links remain available, and a selectable URL provides a fallback if clipboard access fails. Signed previews hide the share section.
+- A draft save conflict preserves the editor's input and restores the current publication state. UTC date validation now respects the supported MySQL timestamp range.
+- Fixed ambiguous numeric category and tag keys, removed stale taxonomy keys from generated links and clamped out-of-range pagination.
+
 - Storefront search can suggest up to eight titles after two characters. The list and sidebar use the same store-scoped setting and endpoint.
 - Search, category, tag, author, archive and sort selections survive navigation. Changing filters resets the page number. Post cards and bounded pagination adapt to narrow screens.
 - The list emits one set of pagination links, includes the page number in canonical and alternate URLs and marks search results `NOINDEX,FOLLOW`. Article descriptions fall back to the excerpt or body.

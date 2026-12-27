@@ -117,7 +117,11 @@ $firstImage = true;
             <?php endif; ?>
         </div>
     <?php else: ?>
-        <div class="blog-post-grid">
+        <div class="blog-post-grid"
+             <?php if ($searchQuery !== ''): ?>
+                 data-blog-query="<?= $block->escapeHtmlAttr($searchQuery) ?>"
+                 data-mage-init='{"ThirdParty_BlogArticle/js/search-highlight":{}}'
+             <?php endif; ?>>
             <?php foreach ($posts as $post): ?>
                 <?php
                 $image = $block->getFeaturedImageUrl($post);

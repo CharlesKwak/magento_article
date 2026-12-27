@@ -20,12 +20,24 @@ On the list, choose a category and a tag in either order. **All** clears only th
 
 To turn off suggestions for a store view, go to **Stores → Configuration → Third Party → Blog Article → Storefront List → Enable Blog Search Suggestions**. Choose **No**, save and refresh the configuration cache. The ordinary search form remains available without JavaScript.
 
+### What happens when a browser supports search highlighting?
+
+The [CSS Custom Highlight API](https://developer.mozilla.org/en-US/docs/Web/API/CSS_Custom_Highlight_API) highlights exact, case-insensitive matches in visible titles, authors and excerpts. This includes literal punctuation such as the plus signs in “C++”. A match in the article body alone can still return a result without a visible highlight. Search results work in browsers without this API.
+
+### How do I share an article from my device?
+
+With **Display → Show Share Links on Post** enabled, open a public post and choose **Share via device**. Supported browsers on secure origins open the [native sharing menu](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/share) with the title and canonical post URL. Choose the destination or cancel. Cancelling leaves the clipboard untouched.
+
+The existing social and email links remain available on devices without native sharing. **Copy link** selects the URL for manual copying if clipboard access fails. The entire share section is hidden during signed previews.
+
 ### How do I prepare or schedule a post?
 
 1. In **Content → Blog Posts**, enter a title and content. Choose **Save as Draft** to keep a new or disabled post hidden and continue editing. Use **Preview draft** after saving.
 2. For scheduled publication, choose **Enabled** and enter the date and time in **Published At (UTC)**. For example, 09:00 in Seoul is 00:00 UTC on the same day.
 3. Check the visibility message and choose **Save Post** or **Save and Continue Edit**. An enabled post with no future publication date is public after saving. A disabled post remains hidden even after its scheduled date.
 4. To unpublish a live post, explicitly choose **Disabled** and save. Editing the live post does not create a separate draft revision.
+
+If another editor enables a draft before you save it, your text stays in the form for review. The editor restores the saved publication settings. The UTC field accepts the [MySQL TIMESTAMP range](https://dev.mysql.com/doc/refman/8.0/en/datetime.html) from 1970-01-01 00:00:01 through 2038-01-19 03:14:07.
 
 The storefront gives the first list image and the post cover high priority. The lazy loading option applies to subsequent list images and eligible images in the article body. If the meta description is empty, the module uses up to 200 characters from the excerpt or article body.
 

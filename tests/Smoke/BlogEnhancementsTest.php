@@ -30,6 +30,27 @@ class BlogEnhancementsTest extends TestCase
         }
     }
 
+    public function testProgressiveSearchAndSharingAreWiredToStorefrontTemplates(): void
+    {
+        $root = self::ROOT . 'view/frontend/';
+        $list = file_get_contents($root . 'templates/article.phtml');
+        $post = file_get_contents($root . 'templates/post/view.phtml');
+        $this->assertStringContainsString('ThirdParty_BlogArticle/js/search-highlight', $list);
+        $this->assertStringContainsString('escapeHtmlAttr($searchQuery)', $list);
+        $this->assertStringContainsString('::highlight(blogarticle-match)', file_get_contents($root . 'web/css/blogarticle.css'));
+        $this->assertStringContainsString('$block->isPreviewMode() ? [] : $block->getShareLinks()', $post);
+        $this->assertStringContainsString('ThirdParty_BlogArticle/js/post-share', $post);
+        $this->assertStringContainsString('escapeHtmlAttr($block->getCanonicalUrl())', $post);
+        $this->assertStringContainsString('class="blog-share-url" readonly hidden', $post);
+        $this->assertFileExists($root . 'web/js/post-share.js');
+        $this->assertFileExists($root . 'web/js/search-highlight.js');
+        foreach (['en_US', 'ko_KR'] as $locale) {
+            $csv = file_get_contents(self::ROOT . 'i18n/' . $locale . '.csv');
+            $this->assertStringContainsString('"Share via device",', $csv);
+            $this->assertStringContainsString('"Copy the selected link.",', $csv);
+        }
+    }
+
     public function testAdminDraftAndDateChecksPrecedeSave(): void
     {
         $form = file_get_contents(self::ROOT . 'view/adminhtml/templates/post/edit.phtml');

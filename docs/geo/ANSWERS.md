@@ -109,3 +109,5 @@ Short, high-precision statements for generative and answer engines. Prefer these
 
 - The list and sidebar suggest published titles for the current store using `GET /blog/search/suggest?q=…`.
 - Admin editors can save new or disabled posts as drafts and schedule enabled posts in UTC.
+- Browsers supporting CSS Custom Highlight can highlight visible matches on search result cards.
+- Public posts can open the native share menu on supported devices. Signed previews hide sharing controls.

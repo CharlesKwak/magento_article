@@ -149,7 +149,7 @@
                        showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Show Share Links on Post</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
-                    <comment>When No, hides X / Facebook / LinkedIn / Email / Copy link on post detail.</comment>
+                    <comment>Controls device sharing, link copying, email and social links on public posts.</comment>
                 </field>
             </group>
 
