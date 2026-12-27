@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Added the [buying guide workflow](COMMERCE_GUIDES.md). The Admin product picker preserves numeric SKUs and rejects unknown references. Post, tag and product relationship writes share a transaction. Cards show catalog prices and availability, compare products and allow eligible simple products to be added to a cart.
+- Added **Blog Content Health**, a store-scoped review of product eligibility, age, search restrictions and unambiguous guest price differences. The optional editorial assistant supports human-reviewed text, product and link suggestions and translations.
+- Added [consent-based commerce analytics](ANALYTICS.md) with store, post and product counts for impressions, clicks, cart additions and assisted orders. Collection, data layer events and the assistant are disabled by default.
+- Added [CSV profiles and controlled 301 redirects](MIGRATION.md). Product SKUs survive export and reimport. Existing stores should back up content, media and rewrites and run a dry run before importing.
+- New sample articles start as drafts. Previously seeded content is unchanged. Blog sitemap entries exclude posts with noindex or none. Article images use a restricted set of URLs and attributes.
+- Run `setup:upgrade` for the analytics table, refresh ACL roles, compile DI, redeploy static assets as appropriate and clear Magento caches. Review consent choices before activating analytics.
+
 - Added [per-store feed and WebMCP settings](AI_DISCOVERY.md). Eligible posts now have a blog index at `/blog/llms.txt`, JSON Feed summaries and Markdown copies. Supported browsers expose read-only search and current-article tools. Both settings default to enabled and respect store and post robots restrictions.
 - Linked visible list entries to their canonical BlogPosting identifiers in JSON-LD. Article metadata includes the store language, author, category and valid publication and modification times when available. Enabled FAQs appear on the first unfiltered list page.
 - Preserved the post modification time when incrementing the view count. Previously recorded timestamps remain unchanged.

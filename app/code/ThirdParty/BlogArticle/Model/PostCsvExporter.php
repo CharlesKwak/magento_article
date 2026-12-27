@@ -32,6 +32,7 @@ class PostCsvExporter
         'featured_image',
         'creation_time',
         'update_time',
+        'product_skus',
     ];
 
     private Csv $csv;
@@ -45,7 +46,8 @@ class PostCsvExporter
         Filesystem $filesystem,
         CollectionFactory $collectionFactory,
         PostTagLink $postTagLink,
-        PostFilter $postFilter
+        PostFilter $postFilter,
+        private PostProductLink $postProductLink
     ) {
         $this->csv = $csv;
         $this->filesystem = $filesystem;
@@ -98,6 +100,10 @@ class PostCsvExporter
                 (string) $post->getFeaturedImage(),
                 (string) $post->getCreationTime(),
                 (string) $post->getUpdateTime(),
+                implode(',', array_map(
+                    [PostProductLink::class, 'skuToken'],
+                    $this->postProductLink->getProductSkusForPost((int) $post->getId(), true)
+                )),
             ];
         }
 

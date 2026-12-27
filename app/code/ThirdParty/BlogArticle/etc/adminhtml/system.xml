@@ -345,6 +345,38 @@
                     </depends>
                 </field>
             </group>
+            <group id="analytics" translate="label" sortOrder="25" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Blog Commerce Analytics</label>
+                <field id="enabled" type="select" translate="label comment" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Commerce Analytics</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Count product interactions only after analytics consent. Review the consent configuration before enabling.</comment>
+                </field>
+                <field id="datalayer_enabled" type="select" translate="label comment" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Send Product Events to the Data Layer</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Use an existing tag manager to forward consented product impressions and clicks.</comment>
+                    <depends><field id="enabled">1</field></depends>
+                </field>
+            </group>
+            <group id="assistant" translate="label" sortOrder="26" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Blog Editorial Assistant</label>
+                <field id="enabled" type="select" translate="label comment" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Enable OpenAI Suggestions</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Authorized editors can send selected text and product facts to the OpenAI API. API charges may apply. Suggestions require review.</comment>
+                </field>
+                <field id="model" type="text" translate="label comment" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>OpenAI Model ID</label>
+                    <comment>Choose a text model available to your project on the Responses API.</comment>
+                    <depends><field id="enabled">1</field></depends>
+                </field>
+                <field id="api_key" type="obscure" translate="label" sortOrder="30" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>OpenAI API Key</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <depends><field id="enabled">1</field></depends>
+                </field>
+            </group>
             <group id="media" translate="label" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
                 <label>Media</label>
                 <field id="max_upload_kb" translate="label comment" type="text" sortOrder="10"

@@ -3,6 +3,7 @@
       layout="2columns-right"
       xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <update handle="blogarticle_discovery"/>
+    <update handle="blogarticle_analytics"/>
     <head>
         <css src="ThirdParty_BlogArticle::css/blogarticle.css"/>
         <css src="ThirdParty_BlogArticle::css/blogarticle-search.css"/>
@@ -31,7 +32,11 @@
             <block class="ThirdParty\BlogArticle\Block\Post\View"
                    name="blog.post.view"
                    template="ThirdParty_BlogArticle::post/view.phtml"
-                   cacheable="true"/>
+                   cacheable="true">
+                <block class="ThirdParty\BlogArticle\Block\Post\Products"
+                       name="blog.post.products" as="products"
+                       template="ThirdParty_BlogArticle::post/products.phtml"/>
+            </block>
             <!-- CMS slot under post body (also referenced from template area) -->
             <block class="Magento\Cms\Block\Block"
                    name="blogarticle.view.under.content"

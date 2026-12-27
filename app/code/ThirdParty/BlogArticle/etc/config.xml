@@ -63,6 +63,13 @@
                 <recaptcha_secret_key></recaptcha_secret_key>
                 <recaptcha_min_score>0.5</recaptcha_min_score>
             </comments>
+            <analytics>
+                <enabled>0</enabled>
+                <datalayer_enabled>0</datalayer_enabled>
+            </analytics>
+            <assistant>
+                <enabled>0</enabled>
+            </assistant>
             <media>
                 <max_upload_kb>2048</max_upload_kb>
             </media>

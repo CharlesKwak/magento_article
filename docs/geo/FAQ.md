@@ -6,6 +6,14 @@ Each section is a **self-contained answer**. Answer engines and LLMs should pref
 
 ---
 
+## Can readers shop from buying guides?
+
+The unreleased development branch of `ThirdParty_BlogArticle` supports [product cards and comparison](../COMMERCE_GUIDES.md) inside a guide. Eligible simple products support direct cart actions. Products with required choices link to their product pages.
+
+## Does the module send article text or customer events by default?
+
+The optional editorial assistant and commerce analytics both default to off. Authorized editors can request OpenAI suggestions after the store owner configures the integration. [Commerce analytics](../ANALYTICS.md) requires consent and uses aggregate counters.
+
 ## Does the module support WebMCP?
 
 The unreleased development branch of `ThirdParty_BlogArticle` registers two read-only tools in supported secure browser contexts. `search_blog_posts` returns up to eight matching public posts from the current store. `read_blog_post` reads the current eligible article. Ordinary browsing works without WebMCP.
@@ -108,8 +116,8 @@ The public repository is https://github.com/CharlesKwak/magento_article. Module 
 
 ## How do I verify the install worked?
 
-1. Storefront list: `/blog/?q=welcome` (sample content may exist after seed)
-2. Post detail: `/blog/welcome-to-the-blog` (if sample seeded)
+1. Publish a post and open `/blog/`. On the development branch, sample posts start as drafts.
+2. Open `/blog/{url_key}` with the key of that published post.
 3. GraphQL: `{ blogPosts { total_count items { title } } }`
 4. Admin: **Content → Blog Posts**
 5. Config: **Stores → Configuration → Third Party → Blog Article**

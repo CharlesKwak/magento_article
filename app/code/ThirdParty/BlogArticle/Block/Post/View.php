@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace ThirdParty\BlogArticle\Block\Post;
 
-use Magento\Catalog\Api\ProductRepositoryInterface;
+use Magento\Catalog\Model\Product;
 use Magento\Framework\DataObject\IdentityInterface;
 use Magento\Framework\View\Element\Template;
 use Magento\Framework\View\Element\Template\Context;
@@ -12,6 +12,7 @@ use Magento\Framework\Stdlib\DateTime\DateTime;
 use Magento\Store\Model\StoreManagerInterface;
 use ThirdParty\BlogArticle\Api\CommentRepositoryInterface;
 use ThirdParty\BlogArticle\Api\PostRepositoryInterface;
+use ThirdParty\BlogArticle\Model\Catalog\StorefrontProducts;
 use ThirdParty\BlogArticle\Model\CategoryFactory;
 use ThirdParty\BlogArticle\Model\CommentSpamGuard;
 use ThirdParty\BlogArticle\Model\Config;
@@ -33,7 +34,9 @@ class View extends Template implements IdentityInterface
     private PostRepositoryInterface $postRepository;
     private PostTagLink $postTagLink;
     private PostProductLink $postProductLink;
-    private ProductRepositoryInterface $productRepository;
+    private StorefrontProducts $storefrontProducts;
+    private ?array $linkedProductIds = null;
+    private bool $productsInline = false;
     private TagFactory $tagFactory;
     private CategoryFactory $categoryFactory;
     private FeaturedImageUploader $imageUploader;
@@ -64,7 +67,7 @@ class View extends Template implements IdentityInterface
         PostRepositoryInterface $postRepository,
         PostTagLink $postTagLink,
         PostProductLink $postProductLink,
-        ProductRepositoryInterface $productRepository,
+        StorefrontProducts $storefrontProducts,
         TagFactory $tagFactory,
         CategoryFactory $categoryFactory,
         FeaturedImageUploader $imageUploader,
@@ -83,7 +86,7 @@ class View extends Template implements IdentityInterface
         $this->postRepository = $postRepository;
         $this->postTagLink = $postTagLink;
         $this->postProductLink = $postProductLink;
-        $this->productRepository = $productRepository;
+        $this->storefrontProducts = $storefrontProducts;
         $this->tagFactory = $tagFactory;
         $this->categoryFactory = $categoryFactory;
         $this->imageUploader = $imageUploader;
@@ -568,7 +571,7 @@ class View extends Template implements IdentityInterface
     {
         return [
             'p', 'br', 'em', 'strong', 'b', 'i', 'ul', 'ol', 'li', 'a',
-            'h2', 'h3', 'h4', 'blockquote', 'code', 'pre', 'img', 'figure', 'figcaption',
+            'h2', 'h3', 'h4', 'blockquote', 'code', 'pre', 'figure', 'figcaption',
         ];
     }
 
@@ -616,30 +619,138 @@ class View extends Template implements IdentityInterface
             return '';
         }
 
-        $html = $this->escapeHtml((string) $post->getContent(), $this->getAllowedContentTags());
+        $html = $this->renderArticleBody((string) $post->getContent());
         $this->tocItems = [];
 
         if ($html !== '') {
             $html = $this->injectHeadingIdsAndBuildToc($html);
         }
 
-        if ($this->isLazyLoadImagesEnabled() && $html !== '') {
-            $html = (string) preg_replace_callback(
-                '/<img\b([^>]*?)>/i',
-                static function (array $matches): string {
-                    $attrs = $matches[1];
-                    if (preg_match('/\bloading\s*=/i', $attrs)) {
-                        return '<img' . $attrs . '>';
-                    }
-                    $extra = ' loading="lazy" decoding="async"';
-                    return '<img' . $extra . $attrs . '>';
-                },
-                $html
-            );
-        }
-
+        // Only a dedicated, sanitized paragraph can place the block. Other text stays literal.
+        $html = preg_replace_callback(
+            '~<p>\s*\[blog-products\]\s*</p>~i',
+            function (): string {
+                if ($this->productsInline) {
+                    return '';
+                }
+                $this->productsInline = true;
+                return $this->getChildHtml('products');
+            },
+            $html
+        ) ?? $html;
         $this->preparedContentHtml = $html;
         return $html;
+    }
+
+    /** Magento's HTML escaper prohibits images. Parse once and emit only approved nodes and attributes. */
+    private function renderArticleBody(string $source): string
+    {
+        if ($source === '') {
+            return '';
+        }
+        $dom = new \DOMDocument('1.0', 'UTF-8');
+        $loaded = $dom->loadHTML(
+            '<html><head><meta charset="utf-8"></head><body>' . $source . '</body></html>',
+            LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING
+        );
+        $body = $loaded ? $dom->getElementsByTagName('body')->item(0) : null;
+        return $body ? $this->renderArticleChildren($body, $this->getAllowedContentTags()) : '';
+    }
+
+    private function renderArticleChildren(\DOMNode $parent, array $tags): string
+    {
+        $html = '';
+        foreach ($parent->childNodes as $node) {
+            if ($node instanceof \DOMText) {
+                $html .= $this->escapeHtml((string) $node->nodeValue, []);
+                continue;
+            }
+            if (!$node instanceof \DOMElement) {
+                continue;
+            }
+            $tag = strtolower($node->tagName);
+            if (in_array($tag, [
+                'script', 'style', 'iframe', 'object', 'embed', 'video', 'audio', 'svg', 'math',
+                'noscript', 'template', 'textarea', 'form', 'title', 'head',
+            ], true) || $node->hasAttribute('hidden')) {
+                continue;
+            }
+            if ($tag === 'img') {
+                $html .= $this->renderArticleImage($node);
+                continue;
+            }
+            $inner = $this->renderArticleChildren($node, $tags);
+            if (!in_array($tag, $tags, true)) {
+                $html .= $inner;
+                continue;
+            }
+            if ($tag === 'br') {
+                $html .= '<br>';
+                continue;
+            }
+            $attributes = '';
+            if ($tag === 'a') {
+                $href = trim($node->getAttribute('href'));
+                if ($href === '' || preg_match('/[\x00-\x20\x7f\\\\]/', $href)
+                    || str_starts_with($href, '//')
+                    || html_entity_decode($href, ENT_QUOTES | ENT_HTML5, 'UTF-8') !== $href
+                    || (str_contains($href, ':') && !preg_match('~^(?:https?://|mailto:|tel:)~i', $href))
+                ) {
+                    $html .= $inner;
+                    continue;
+                }
+                $attributes = ' href="' . $this->escapeUrl($href) . '"';
+                if ($node->hasAttribute('title')) {
+                    $attributes .= ' title="' . $this->escapeHtmlAttr($node->getAttribute('title')) . '"';
+                }
+            } elseif (in_array($tag, ['h2', 'h3', 'h4'], true) && $node->hasAttribute('id')) {
+                $attributes = ' id="' . $this->escapeHtmlAttr($this->sanitizeHeadingId($node->getAttribute('id'))) . '"';
+            }
+            $html .= '<' . $tag . $attributes . '>' . $inner . '</' . $tag . '>';
+        }
+        return $html;
+    }
+
+    private function renderArticleImage(\DOMElement $image): string
+    {
+        $source = trim($image->getAttribute('src'));
+        if (preg_match('~^\{\{media\s+url=(["\'])([^"\']+)\1\s*\}\}$~iD', $source, $media)) {
+            $source = $media[2];
+        }
+        if ($source === '' || preg_match('/[\x00-\x1f\x7f\\\\]/', $source) || str_starts_with($source, '//')) {
+            return '';
+        }
+        if (preg_match('~^https?://~i', $source)) {
+            if (!filter_var($source, FILTER_VALIDATE_URL) || parse_url($source, PHP_URL_USER) !== null) {
+                return '';
+            }
+            $path = ltrim((string) parse_url($source, PHP_URL_PATH), '/');
+        } else {
+            $path = preg_replace('~^/?media/~', '', $source);
+            if (!preg_match('~^(?:blogarticle|wysiwyg|catalog/product)/~', $path)) {
+                return '';
+            }
+        }
+        // Reject traversal, encoded separators and active document formats before resolving media paths.
+        if (preg_match('/%(?:2f|5c)/i', $path)
+            || !preg_match('~^(?:[\pL\pN_-][\pL\pN_. -]*/)*[\pL\pN_-][\pL\pN_. -]*\.(?:jpe?g|png|gif|webp|avif)$~iuD', rawurldecode($path))
+        ) {
+            return '';
+        }
+        $url = $this->imageUploader->resolveUrl($source);
+        $html = '<img src="' . $this->escapeUrl($url) . '" alt="' . $this->escapeHtmlAttr($image->getAttribute('alt')) . '"';
+        foreach (['width', 'height'] as $dimension) {
+            $value = $image->getAttribute($dimension);
+            if (preg_match('/^[1-9]\d{0,4}$/D', $value)) {
+                $html .= ' ' . $dimension . '="' . (int) $value . '"';
+            }
+        }
+        if ($image->getAttribute('loading') === 'eager') {
+            $html .= ' loading="eager"';
+        } elseif ($this->isLazyLoadImagesEnabled()) {
+            $html .= ' loading="lazy" decoding="async"';
+        }
+        return $html . '>';
     }
 
     /**
@@ -808,39 +919,49 @@ class View extends Template implements IdentityInterface
         return $this->getUrl('', ['_direct' => 'blog/author/' . rawurlencode($slug), '_nosid' => true]);
     }
 
-    /**
-     * Linked catalog products for this post (name + URL).
-     *
-     * @return array<int, array{name:string,url:string,sku:string}>
-     */
+    public function getProductCardsHtml(): string
+    {
+        return $this->productsInline ? '' : $this->getChildHtml('products');
+    }
+
+    /** @return list<int> */
+    private function getLinkedProductIds(): array
+    {
+        if ($this->linkedProductIds === null) {
+            $id = (int) $this->getPost()?->getId();
+            $this->linkedProductIds = $id > 0 ? $this->postProductLink->getProductIdsForPost($id) : [];
+        }
+        return $this->linkedProductIds;
+    }
+
+    /** @return list<array{id:int,name:string,url:string,sku:string,product:Product}> */
     public function getRelatedProducts(): array
     {
         if ($this->relatedProducts !== null) {
             return $this->relatedProducts;
         }
         $this->relatedProducts = [];
-        $post = $this->getPost();
-        if (!$post || !$post->getId()) {
-            return $this->relatedProducts;
-        }
-        foreach ($this->postProductLink->getProductIdsForPost((int) $post->getId()) as $productId) {
-            try {
-                $product = $this->productRepository->getById(
-                    $productId,
-                    false,
-                    (int) $this->storeManager->getStore()->getId()
-                );
-                if (!(int) $product->getStatus()) {
-                    continue;
-                }
-                $this->relatedProducts[] = [
-                    'name' => (string) $product->getName(),
-                    'url' => (string) $product->getProductUrl(),
-                    'sku' => (string) $product->getSku(),
-                ];
-            } catch (\Throwable $e) {
-                continue;
+        try {
+            $ids = $this->getLinkedProductIds();
+            if (!$ids) {
+                return [];
             }
+            $products = $this->storefrontProducts->load($ids, (int) $this->storeManager->getStore()->getId());
+            foreach ($ids as $id) {
+                $product = $products[$id] ?? null;
+                if ($product) {
+                    $this->relatedProducts[] = [
+                        'id' => $id,
+                        'name' => (string) $product->getName(),
+                        'url' => (string) $product->getProductUrl(),
+                        'sku' => (string) $product->getSku(),
+                        'product' => $product,
+                    ];
+                }
+            }
+        } catch (\Exception $error) {
+            $this->_logger->warning('Could not load products for blog article.', ['exception' => $error]);
+            $this->relatedProducts = [];
         }
         return $this->relatedProducts;
     }
@@ -1108,6 +1229,10 @@ class View extends Template implements IdentityInterface
         $tags = $post->getIdentities();
         // Related posts affect this block output.
         try {
+            // Include disabled and unavailable items so re-enabling a product also refreshes the page.
+            foreach ($this->getLinkedProductIds() as $id) {
+                $tags[] = Product::CACHE_TAG . '_' . $id;
+            }
             foreach ($this->getRelatedPosts() as $related) {
                 if (method_exists($related, 'getIdentities')) {
                     $tags = array_merge($tags, $related->getIdentities());

@@ -67,6 +67,6 @@ class BlogEnhancementsTest extends TestCase
             $save
         );
         $this->assertStringContainsString('PublicationDate::normalize', $save);
-        $this->assertLessThan(strpos($save, '$post->save()'), strpos($save, 'PublicationDate::normalize'));
+        $this->assertLessThan(strpos($save, '$this->postWriter->save('), strpos($save, 'PublicationDate::normalize'));
     }
 }

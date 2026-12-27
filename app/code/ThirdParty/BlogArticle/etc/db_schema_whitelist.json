@@ -92,6 +92,21 @@
             "PRIMARY": true
         }
     },
+    "thirdparty_blogarticle_analytics": {
+        "column": {
+            "store_id": true,
+            "event_day": true,
+            "post_id": true,
+            "product_id": true,
+            "impressions": true,
+            "clicks": true,
+            "carts": true,
+            "orders": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
     "thirdparty_blogarticle_post_product": {
         "column": {
             "post_id": true,

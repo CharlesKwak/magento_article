@@ -4,7 +4,9 @@ declare(strict_types=1);
 namespace ThirdParty\BlogArticle\Model\Data;
 
 use Magento\Framework\DataObject;
+use Magento\Framework\Exception\LocalizedException;
 use ThirdParty\BlogArticle\Api\Data\PostInterface;
+use ThirdParty\BlogArticle\Model\Catalog\ProductReference;
 
 class Post extends DataObject implements PostInterface
 {
@@ -176,14 +178,19 @@ class Post extends DataObject implements PostInterface
             return null;
         }
         if (!is_array($ids)) {
-            return [];
+            throw new LocalizedException(__('Enter a positive product ID.'));
         }
-        return array_values(array_map('intval', $ids));
+        return $this->normalizeProductIds($ids);
     }
 
     public function setProductIds(array $productIds)
     {
-        return $this->setData(self::PRODUCT_IDS, array_values(array_map('intval', $productIds)));
+        return $this->setData(self::PRODUCT_IDS, $this->normalizeProductIds($productIds));
+    }
+
+    private function normalizeProductIds(array $values): array
+    {
+        return array_map([ProductReference::class, 'id'], array_values($values));
     }
 
     public function getCreationTime()

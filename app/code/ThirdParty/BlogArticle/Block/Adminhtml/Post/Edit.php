@@ -145,13 +145,32 @@ class Edit extends Template
     {
         $post = $this->getPost();
         $persisted = $post->getData('product_skus');
-        if (is_string($persisted) && $persisted !== '') {
+        if (is_string($persisted)) {
             return $persisted;
         }
-        if ($post->getId()) {
-            return implode(', ', $this->postProductLink->getProductSkusForPost((int) $post->getId()));
+        $id = (int) $post->getId();
+        if (!$id) {
+            return '';
         }
-        return '';
+        try {
+            return implode(', ', array_map(
+                [PostProductLink::class, 'skuToken'],
+                $this->postProductLink->getProductSkusForPost($id, true)
+            ));
+        } catch (\Exception $error) {
+            // Keep every reference editable when a linked SKU has been deleted.
+            return implode(', ', array_map(
+                static fn (int $productId): string => 'id:' . $productId,
+                $this->postProductLink->getProductIdsForPost($id)
+            ));
+        }
+    }
+
+    public function getProductSearchUrl(): string
+    {
+        return $this->_authorization->isAllowed('Magento_Catalog::products')
+            ? $this->getUrl('blogarticle/post/productsearch')
+            : '';
     }
 
     public function getFormKey()

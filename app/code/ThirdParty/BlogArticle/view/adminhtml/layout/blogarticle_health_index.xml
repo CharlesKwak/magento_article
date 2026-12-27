@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="ThirdParty_BlogArticle::css/editorial.css"/>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <block class="ThirdParty\BlogArticle\Block\Adminhtml\Health" name="blogarticle.health"
+                   template="ThirdParty_BlogArticle::health.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

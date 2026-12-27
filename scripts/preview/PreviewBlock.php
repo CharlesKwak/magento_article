@@ -147,6 +147,6 @@ final class PreviewBlock
         return $html;
     }
 
-    public function getRelatedProducts() { return []; }
+    public function getProductCardsHtml(): string { return ''; }
     public function isCommentsEnabled() { return false; }
 }

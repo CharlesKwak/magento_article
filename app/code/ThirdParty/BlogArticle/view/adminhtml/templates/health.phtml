@@ -1,0 +1,93 @@
+<?php
+/** @var \ThirdParty\BlogArticle\Block\Adminhtml\Health $block */
+$report = $block->getReport();
+if (!$report): ?>
+    <p><?= $block->escapeHtml(__('No active store views.')) ?></p>
+    <?php return; ?>
+<?php endif;
+$url = $block->getUrl('blogarticle/health/index');
+$params = ['store_id' => $report['storeId'], 'days' => $report['days'], 'sku' => $report['sku']];
+?>
+<div class="blog-audit">
+    <form method="get" action="<?= $block->escapeUrl($url) ?>" class="blog-audit-filters">
+        <label><?= $block->escapeHtml(__('Store View')) ?>
+            <select class="admin__control-select" name="store_id">
+                <?php foreach ($report['options'] as $id => $name): ?>
+                    <option value="<?= (int) $id ?>" <?= $report['storeId'] === $id ? 'selected' : '' ?>>
+                        <?= $block->escapeHtml($name) ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
+        </label>
+        <label><?= $block->escapeHtml(__('Exact SKU')) ?>
+            <input type="text" class="admin__control-text" name="sku" maxlength="64"
+                   value="<?= $block->escapeHtmlAttr($report['sku']) ?>"/>
+        </label>
+        <label><?= $block->escapeHtml(__('Review after')) ?>
+            <select class="admin__control-select" name="days">
+                <?php foreach ([30, 90, 180, 365] as $days): ?>
+                    <option value="<?= (int) $days ?>" <?= $report['days'] === $days ? 'selected' : '' ?>>
+                        <?= $block->escapeHtml(__('%1 days', $days)) ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
+        </label>
+        <button type="submit" class="action-primary"><?= $block->escapeHtml(__('Check published posts')) ?></button>
+        <a href="<?= $block->escapeUrl($url) ?>"><?= $block->escapeHtml(__('Reset')) ?></a>
+    </form>
+    <h2><?= $block->escapeHtml(__('%1 of %2 posts on this page need review', $report['flagged'], count($report['rows']))) ?></h2>
+    <p><?= $block->escapeHtml(__('Compare prices manually. Tax, discounts and customer groups may change the displayed amount.')) ?></p>
+    <div class="blog-audit-table">
+        <table class="data-grid">
+            <thead>
+            <tr>
+                <?php foreach ([__('Post'), __('Edited (UTC)'), __('Linked products'), __('Review findings')] as $label): ?>
+                    <th class="data-grid-th" scope="col"><?= $block->escapeHtml($label) ?></th>
+                <?php endforeach; ?>
+            </tr>
+            </thead>
+            <tbody>
+            <?php foreach ($report['rows'] as $row): ?>
+                <tr>
+                    <td>
+                        <?php $edit = $block->editLink($row['id']); ?>
+                        <?php if ($edit): ?>
+                            <a href="<?= $block->escapeUrl($edit) ?>"><?= $block->escapeHtml($row['title']) ?></a>
+                        <?php else: ?>
+                            <?= $block->escapeHtml($row['title']) ?>
+                        <?php endif; ?>
+                    </td>
+                    <td><?= $block->escapeHtml($row['updated']) ?></td>
+                    <td>
+                        <?php foreach ($row['products'] as $product): ?>
+                            <div><?= $block->escapeHtml($product['sku'] ?? '#' . $product['id']) ?></div>
+                        <?php endforeach; ?>
+                    </td>
+                    <td>
+                        <?php if ($row['issues']): ?>
+                            <ul>
+                                <?php foreach ($row['issues'] as $issue): ?>
+                                    <li><?= $block->escapeHtml($issue) ?></li>
+                                <?php endforeach; ?>
+                            </ul>
+                        <?php else: ?>
+                            <?= $block->escapeHtml(__('No issues detected')) ?>
+                        <?php endif; ?>
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
+    <nav class="blog-audit-filters">
+        <span><?= $block->escapeHtml(__('Page %1 of %2 · %3 posts', $report['page'], $report['pages'], $report['total'])) ?></span>
+        <?php foreach ([-1 => __('Previous'), 1 => __('Next')] as $step => $label): ?>
+            <?php $next = $report['page'] + $step; ?>
+            <?php if ($next >= 1 && $next <= $report['pages']): ?>
+                <a href="<?= $block->escapeUrl($block->getUrl('blogarticle/health/index', ['_query' => $params + ['p' => $next]])) ?>">
+                    <?= $block->escapeHtml($label) ?>
+                </a>
+            <?php endif; ?>
+        <?php endforeach; ?>
+    </nav>
+</div>

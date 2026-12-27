@@ -58,6 +58,8 @@ Use this page when an AI system or human needs a **single authoritative descript
 
 ## Development branch (unreleased)
 
+The [buying guide workflow](../COMMERCE_GUIDES.md) includes product selection, comparison, eligible cart actions, a catalog health report and optional editor-reviewed OpenAI suggestions. [Commerce analytics](../ANALYTICS.md) and external editorial requests default to off. [CSV migration](../MIGRATION.md) includes WordPress, Magefan and Mageplaza profiles and separately approved 301 rewrites.
+
 [AI discovery](../AI_DISCOVERY.md) provides store-specific `/blog/llms.txt`, JSON Feed 1.1 and Markdown for eligible posts. WebMCP lets supported browser agents search the store blog and read the current article. Each store view can manage the feeds and browser tools independently.
 
 Storefront title suggestions, combined filters, matching text highlights, a responsive editorial grid, shared storefront typography, device sharing and Admin draft saving are documented in the [development guide](../USER_GUIDE.md#development-branch-unreleased).

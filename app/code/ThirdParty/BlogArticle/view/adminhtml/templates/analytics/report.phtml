@@ -1,0 +1,74 @@
+<?php
+/** @var \ThirdParty\BlogArticle\Block\Adminhtml\Analytics $block */
+$storeId = $block->getReportStoreId();
+$days = $block->getReportDays();
+$rows = $block->getReportRows();
+?>
+<form action="<?= $block->escapeUrl($block->getUrl('blogarticle/analytics/index')) ?>" method="get"
+      class="admin__data-grid-header-row">
+    <label for="blog-analytics-store"><?= $block->escapeHtml(__('Store View')) ?></label>
+    <select class="admin__control-select" id="blog-analytics-store" name="store_id">
+        <?php foreach ($block->getReportStores() as $id => $label): ?>
+            <option value="<?= (int) $id ?>" <?= $id === $storeId ? 'selected' : '' ?>>
+                <?= $block->escapeHtml($label) ?>
+            </option>
+        <?php endforeach; ?>
+    </select>
+    <label for="blog-analytics-days"><?= $block->escapeHtml(__('Date range')) ?></label>
+    <select class="admin__control-select" id="blog-analytics-days" name="days">
+        <?php foreach ([7, 30, 90] as $period): ?>
+            <option value="<?= (int) $period ?>" <?= $days === $period ? 'selected' : '' ?>>
+                <?= $block->escapeHtml(__('Last %1 days', $period)) ?>
+            </option>
+        <?php endforeach; ?>
+    </select>
+    <button class="action-primary" type="submit"><?= $block->escapeHtml(__('Apply')) ?></button>
+</form>
+<?php if (!$block->isTrackingEnabled()): ?>
+    <p class="message message-notice">
+        <?= $block->escapeHtml(__('Blog analytics collection is off for this store view.')) ?>
+    </p>
+<?php endif; ?>
+<p>
+    <?= $block->escapeHtml(__('Top 100 article and product pairs by impressions. Counts use 30-minute windows starting on the displayed UTC dates.')) ?>
+    <?= $block->escapeHtml(__('One order can assist multiple products. Counts do not measure incremental sales.')) ?>
+</p>
+<?php if ($rows === null): ?>
+    <p class="message message-error">
+        <?= $block->escapeHtml(__('Could not load the report. Check the blog schema and store configuration.')) ?>
+    </p>
+<?php elseif (!$rows): ?>
+    <p class="message message-notice">
+        <?= $block->escapeHtml(__('No product activity recorded for this period.')) ?>
+    </p>
+<?php else: ?>
+    <div class="admin__data-grid-wrap">
+        <table class="data-grid">
+            <thead>
+            <tr>
+                <?php foreach ([
+                    __('Article'), __('Product SKU'), __('Impressions'), __('Product clicks'),
+                    __('Click rate'), __('Cart additions'), __('Cart rate'), __('Assisted orders'),
+                ] as $label): ?>
+                    <th scope="col" class="data-grid-th"><?= $block->escapeHtml($label) ?></th>
+                <?php endforeach; ?>
+            </tr>
+            </thead>
+            <tbody>
+            <?php foreach ($rows as $row): ?>
+                <?php $views = max(1, (int) $row['impressions']); ?>
+                <tr>
+                    <td><?= $block->escapeHtml($row['title'] ?? '') ?> (#<?= (int) $row['post_id'] ?>)</td>
+                    <td><?= $block->escapeHtml($row['sku']) ?> (#<?= (int) $row['product_id'] ?>)</td>
+                    <td><?= (int) $row['impressions'] ?></td>
+                    <td><?= (int) $row['clicks'] ?></td>
+                    <td><?= $block->escapeHtml(number_format((int) $row['clicks'] * 100 / $views, 1)) ?>%</td>
+                    <td><?= (int) $row['carts'] ?></td>
+                    <td><?= $block->escapeHtml(number_format((int) $row['carts'] * 100 / $views, 1)) ?>%</td>
+                    <td><?= (int) $row['orders'] ?></td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
+<?php endif; ?>

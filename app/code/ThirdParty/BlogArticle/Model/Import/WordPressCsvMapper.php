@@ -21,7 +21,7 @@ class WordPressCsvMapper
         'url_key' => 'url_key',
         'post_name' => 'url_key',
         'slug' => 'url_key',
-        'permalink' => 'url_key',
+        'permalink' => 'source_url',
         'author' => 'author',
         'post_author' => 'author',
         'author_name' => 'author',
@@ -102,6 +102,7 @@ class WordPressCsvMapper
 
         // Prefer post_name-style slugs already in url_key; strip site URL if a full permalink was mapped.
         if (!empty($row['url_key']) && preg_match('#https?://#i', $row['url_key'])) {
+            $row['source_url'] ??= $row['url_key'];
             $path = parse_url($row['url_key'], PHP_URL_PATH);
             if (is_string($path) && $path !== '') {
                 $slug = trim(basename(rtrim($path, '/')), '/');
@@ -120,8 +121,7 @@ class WordPressCsvMapper
             }
         }
 
-        // category_names / tag_names are hints only (IDs still preferred); leave for future use.
-        unset($row['category_names'], $row['tag_names'], $row['yoast_noindex'], $row['yoast_nofollow']);
+        unset($row['yoast_noindex'], $row['yoast_nofollow']);
 
         return $row;
     }
@@ -132,10 +132,17 @@ class WordPressCsvMapper
         if ($value === '' || $value === '0000-00-00 00:00:00') {
             return '';
         }
-        $ts = strtotime($value);
-        if ($ts === false) {
-            return $value;
+        // Date-only values are UTC. Keep invalid dates intact for strict import validation.
+        if (preg_match('/^\d{4}-\d{2}-\d{2}$/D', $value)) {
+            return $value . ' 00:00:00';
         }
-        return gmdate('Y-m-d H:i:s', $ts);
+        if (preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$/D', $value)) {
+            $date = \DateTimeImmutable::createFromFormat(DATE_ATOM, $value);
+            $errors = \DateTimeImmutable::getLastErrors();
+            if ($date && (!$errors || (!$errors['warning_count'] && !$errors['error_count']))) {
+                return $date->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d H:i:s');
+            }
+        }
+        return $value;
     }
 }

@@ -2,11 +2,16 @@
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <update handle="editor"/>
+    <head>
+        <css src="ThirdParty_BlogArticle::css/editorial.css"/>
+    </head>
     <body>
         <referenceContainer name="content">
             <block class="ThirdParty\BlogArticle\Block\Adminhtml\Post\Edit"
                    name="blogarticle.post.edit"
                    template="ThirdParty_BlogArticle::post/edit.phtml"/>
+            <block class="ThirdParty\BlogArticle\Block\Adminhtml\Assistant" name="blogarticle.assistant"
+                   after="blogarticle.post.edit" template="ThirdParty_BlogArticle::assistant.phtml"/>
         </referenceContainer>
     </body>
 </page>

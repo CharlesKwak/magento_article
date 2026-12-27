@@ -120,4 +120,21 @@
             <column name="product_id"/>
         </index>
     </table>
+
+    <table name="thirdparty_blogarticle_analytics" resource="default" engine="innodb" comment="Daily blog commerce analytics">
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store ID"/>
+        <column xsi:type="date" name="event_day" nullable="false" comment="UTC window start date"/>
+        <column xsi:type="int" name="post_id" unsigned="true" nullable="false" comment="Post ID"/>
+        <column xsi:type="int" name="product_id" unsigned="true" nullable="false" comment="Product ID"/>
+        <column xsi:type="int" name="impressions" unsigned="true" nullable="false" default="0" comment="Product impressions"/>
+        <column xsi:type="int" name="clicks" unsigned="true" nullable="false" default="0" comment="Product link clicks"/>
+        <column xsi:type="int" name="carts" unsigned="true" nullable="false" default="0" comment="Cart additions"/>
+        <column xsi:type="int" name="orders" unsigned="true" nullable="false" default="0" comment="Assisted orders"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="store_id"/>
+            <column name="event_day"/>
+            <column name="post_id"/>
+            <column name="product_id"/>
+        </constraint>
+    </table>
 </schema>

@@ -56,7 +56,7 @@ class PostMapper
             $post->setTagIds(array_map('intval', $input['tag_ids']));
         }
         if (array_key_exists('product_ids', $input) && is_array($input['product_ids'])) {
-            $post->setProductIds(array_map('intval', $input['product_ids']));
+            $post->setProductIds($input['product_ids']);
         }
     }
 

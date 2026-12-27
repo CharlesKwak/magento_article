@@ -5,264 +5,194 @@ namespace ThirdParty\BlogArticle\Model;
 
 use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\File\Csv;
+use ThirdParty\BlogArticle\Api\Data\PostInterface;
 use ThirdParty\BlogArticle\Api\Data\PostInterfaceFactory;
 use ThirdParty\BlogArticle\Api\PostRepositoryInterface;
+use ThirdParty\BlogArticle\Model\Import\MediaMap;
+use ThirdParty\BlogArticle\Model\Import\PostCsvProfile;
+use ThirdParty\BlogArticle\Model\Import\PostReferences;
+use ThirdParty\BlogArticle\Model\Import\RedirectManifest;
 use ThirdParty\BlogArticle\Model\Import\WordPressCsvMapper;
-use ThirdParty\BlogArticle\Model\PostProductLink;
 
-/**
- * Imports blog posts from a CSV file.
- *
- * Expected header columns (case-insensitive):
- * title*, content*, url_key, author, status, excerpt, category_id, tag_ids,
- * store_id, published_at, meta_title, meta_description, meta_robots, featured_image, product_skus
- *
- * status: enabled|disabled|1|0 (default enabled)
- * tag_ids: comma-separated integers
- * product_skus: comma-separated catalog SKUs or product IDs
- *
- * format=wordpress maps common WP export headers (post_title, post_content, …).
- */
 class PostCsvImporter
 {
     public const REQUIRED = ['title', 'content'];
     public const FORMAT_NATIVE = 'native';
     public const FORMAT_WORDPRESS = 'wordpress';
-
-    private Csv $csv;
-    private PostRepositoryInterface $postRepository;
-    private PostInterfaceFactory $postFactory;
-    private PostFactory $postModelFactory;
-    private WordPressCsvMapper $wordPressCsvMapper;
-    private PostProductLink $postProductLink;
+    public const FORMAT_MAGEFAN = 'magefan';
+    public const FORMAT_MAGEPLAZA = 'mageplaza';
 
     public function __construct(
-        Csv $csv,
-        PostRepositoryInterface $postRepository,
-        PostInterfaceFactory $postFactory,
-        PostFactory $postModelFactory,
-        WordPressCsvMapper $wordPressCsvMapper,
-        PostProductLink $postProductLink
+        private Csv $csv,
+        private PostRepositoryInterface $postRepository,
+        private PostInterfaceFactory $postFactory,
+        private PostFactory $postModelFactory,
+        private WordPressCsvMapper $wordPressCsvMapper,
+        private PostProductLink $postProductLink,
+        private PostReferences $references,
+        private UrlKeyGenerator $keys
     ) {
-        $this->csv = $csv;
-        $this->postRepository = $postRepository;
-        $this->postFactory = $postFactory;
-        $this->postModelFactory = $postModelFactory;
-        $this->wordPressCsvMapper = $wordPressCsvMapper;
-        $this->postProductLink = $postProductLink;
     }
 
     /**
-     * @param string $filePath Absolute path to CSV
-     * @param bool $dryRun Validate only; do not save
-     * @param bool $update Existing posts matched by url_key are updated
-     * @param string $format native|wordpress
-     * @return array{created:int,updated:int,skipped:int,errors:string[]}
-     * @throws LocalizedException
+     * Validate all rows before the first save. Each post and its links share one repository write.
+     * @return array{created:int,updated:int,skipped:int,errors:string[],redirects:array}
      */
     public function import(
         string $filePath,
         bool $dryRun = false,
         bool $update = false,
-        string $format = self::FORMAT_NATIVE
+        string $format = self::FORMAT_NATIVE,
+        array $mediaMap = []
     ): array {
-        if (!is_readable($filePath)) {
+        if (!is_file($filePath) || !is_readable($filePath)) {
             throw new LocalizedException(__('CSV file is not readable: %1', $filePath));
         }
-
         $format = strtolower(trim($format));
-        if (!in_array($format, [self::FORMAT_NATIVE, self::FORMAT_WORDPRESS], true)) {
-            throw new LocalizedException(__('Unknown import format "%1". Use native or wordpress.', $format));
+        $formats = [self::FORMAT_NATIVE, self::FORMAT_WORDPRESS, self::FORMAT_MAGEFAN, self::FORMAT_MAGEPLAZA];
+        if (!in_array($format, $formats, true)) {
+            throw new LocalizedException(__('Unknown import format "%1".', $format));
         }
 
         $this->csv->setDelimiter(',');
         $this->csv->setEnclosure('"');
         $rows = $this->csv->getData($filePath);
-        if (!$rows || count($rows) < 2) {
+        if (count($rows) < 2) {
             throw new LocalizedException(__('CSV must include a header row and at least one data row.'));
         }
+        $profile = new PostCsvProfile($rows[0], $format, $this->wordPressCsvMapper);
+        $media = new MediaMap($mediaMap);
+        $result = ['created' => 0, 'updated' => 0, 'skipped' => 0, 'errors' => [], 'redirects' => []];
+        $plans = [];
+        $sources = [];
+        $targets = [];
 
-        $header = array_map(static function ($h) {
-            return strtolower(trim((string) $h));
-        }, $rows[0]);
-        if ($format === self::FORMAT_WORDPRESS) {
-            $header = $this->wordPressCsvMapper->mapHeaders($header);
-        }
-
-        foreach (self::REQUIRED as $required) {
-            if (!in_array($required, $header, true)) {
-                throw new LocalizedException(
-                    __(
-                        'CSV is missing required column: %1 (format=%2).',
-                        $required,
-                        $format
-                    )
-                );
-            }
-        }
-
-        $result = [
-            'created' => 0,
-            'updated' => 0,
-            'skipped' => 0,
-            'errors' => [],
-        ];
-
-        $line = 1;
         for ($i = 1, $n = count($rows); $i < $n; $i++) {
-            $line = $i + 1;
-            $raw = $rows[$i];
-            if ($this->isEmptyRow($raw)) {
+            if (!array_filter($rows[$i], static fn ($value) => trim((string) $value) !== '')) {
                 continue;
             }
-
-            $data = [];
-            foreach ($header as $colIndex => $colName) {
-                if ($colName === '') {
-                    continue;
-                }
-                // Later columns with the same mapped name win (e.g. post_date_gmt after post_date).
-                $data[$colName] = isset($raw[$colIndex]) ? trim((string) $raw[$colIndex]) : '';
-            }
-            if ($format === self::FORMAT_WORDPRESS) {
-                $data = $this->wordPressCsvMapper->normalizeRow($data);
-            }
-
+            $line = $i + 1;
             try {
-                $this->importRow($data, $dryRun, $update, $result);
+                $data = $media->apply($profile->row($rows[$i]));
+                $post = $this->prepare($data, $update, $format);
+                $key = $post->getUrlKey();
+                if (isset($targets[$key])) {
+                    throw new \InvalidArgumentException('Duplicate destination URL key "' . $key . '".');
+                }
+                $source = $data['source_url'] ?? '';
+                if ($source !== '') {
+                    $index = strtolower(rtrim($source, '/'));
+                    if (isset($sources[$index])) {
+                        throw new \InvalidArgumentException('Duplicate legacy path "' . $source . '".');
+                    }
+                    RedirectManifest::record($source, $key, (int) $post->getStoreId());
+                    $sources[$index] = true;
+                }
+                $targets[$key] = true;
+                $plans[$line] = [$post, $source];
             } catch (\Exception $e) {
                 $result['errors'][] = sprintf('Line %d: %s', $line, $e->getMessage());
-                $result['skipped']++;
             }
         }
+        if ($result['errors']) {
+            $result['skipped'] = count($plans) + count($result['errors']);
+            return $result;
+        }
 
+        foreach ($plans as $line => [$post, $source]) {
+            try {
+                $action = $post->getPostId() ? 'updated' : 'created';
+                $saved = $dryRun ? $post : $this->postRepository->save($post);
+                ++$result[$action];
+                if ($source !== '') {
+                    $record = RedirectManifest::record($source, $saved->getUrlKey(), (int) $saved->getStoreId());
+                    if ($record) {
+                        $result['redirects'][] = $record;
+                    }
+                }
+            } catch (\Exception $e) {
+                $result['errors'][] = sprintf('Line %d: %s', $line, $e->getMessage());
+                $result['skipped'] = count($plans) - $result['created'] - $result['updated'];
+                break;
+            }
+        }
         return $result;
     }
 
-    /**
-     * @param array $data
-     * @param bool $dryRun
-     * @param bool $update
-     * @param array $result
-     * @return void
-     * @throws LocalizedException
-     */
-    private function importRow(array $data, bool $dryRun, bool $update, array &$result): void
+    private function prepare(array $data, bool $update, string $format): PostInterface
     {
-        $title = $data['title'] ?? '';
-        $content = $data['content'] ?? '';
-        if ($title === '' || $content === '') {
+        if ($data['title'] === '' || $data['content'] === '') {
             throw new LocalizedException(__('title and content are required.'));
         }
-
-        $urlKey = $data['url_key'] ?? '';
-        $existingId = null;
-        if ($urlKey !== '') {
-            $existing = $this->postModelFactory->create()->load($urlKey, 'url_key');
-            if ($existing->getId()) {
-                if (!$update) {
-                    throw new LocalizedException(
-                        __('URL key "%1" already exists (use --update to overwrite).', $urlKey)
-                    );
-                }
-                $existingId = (int) $existing->getId();
+        foreach (['title' => 255, 'author' => 255, 'excerpt' => 1024, 'meta_title' => 255,
+            'meta_description' => 512, 'meta_robots' => 32, 'featured_image' => 512] as $field => $limit) {
+            if (mb_strlen($data[$field] ?? '', 'UTF-8') > $limit) {
+                throw new \InvalidArgumentException($field . ' is longer than ' . $limit . ' characters.');
             }
         }
-
-        $status = strtolower($data['status'] ?? 'enabled');
-        if ($status === '') {
-            $status = 'enabled';
+        $source = ($data['url_key'] ?? '') !== '' ? $data['url_key'] : $data['title'];
+        $key = $this->keys->slugify($source);
+        if ($key === '' || strlen($key) > 255 || in_array($key, UrlKeyGenerator::RESERVED, true)) {
+            throw new \InvalidArgumentException('Choose a unique ASCII url_key outside reserved blog routes.');
         }
-        if (!in_array($status, ['enabled', 'disabled', '1', '0'], true)) {
-            throw new LocalizedException(__('Invalid status "%1".', $status));
+        $existing = $this->postModelFactory->create()->load($key, 'url_key');
+        if ($existing->getId() && (!$update || ($data['url_key'] ?? '') === '')) {
+            throw new LocalizedException(__('URL key "%1" already exists (supply url_key and --update to overwrite).', $key));
         }
-        $isActive = in_array($status, ['enabled', '1'], true) ? 1 : 0;
+        $post = $existing->getId()
+            ? $this->postRepository->getById((int) $existing->getId(), false)
+            : $this->postFactory->create();
 
-        if ($dryRun) {
-            if ($existingId) {
-                $result['updated']++;
-            } else {
-                $result['created']++;
+        $data = $this->references->resolve($data);
+        $post->setTitle($data['title']);
+        $post->setContent($data['content']);
+        $post->setUrlKey($key);
+        $status = strtolower($data['status'] ?? '');
+        if ($status !== '') {
+            $post->setIsActive(match ($status) {
+                'enabled', '1' => 1,
+                'disabled', '0' => 0,
+                default => throw new \InvalidArgumentException('Invalid post status.'),
+            });
+        } elseif (!$existing->getId()) {
+            $post->setIsActive($format === self::FORMAT_NATIVE ? 1 : 0);
+        }
+        if (isset($data['store_id']) && $data['store_id'] !== '') {
+            if ($existing->getId() && (int) $post->getStoreId() !== (int) $data['store_id']) {
+                throw new \InvalidArgumentException('The existing post belongs to a different store scope.');
             }
-            return;
-        }
-
-        $post = $this->postFactory->create();
-        if ($existingId) {
-            $post->setPostId($existingId);
-            // Load existing via repository without active-only so we can update disabled posts
-            $loaded = $this->postRepository->getById($existingId, false);
-            $post = $loaded;
-        }
-
-        $post->setTitle($title);
-        $post->setContent($content);
-        $post->setIsActive($isActive);
-        if ($urlKey !== '') {
-            $post->setUrlKey($urlKey);
-        } elseif (!$existingId) {
-            $post->setUrlKey('');
-        }
-
-        if (array_key_exists('author', $data)) {
-            $post->setAuthor($data['author'] !== '' ? $data['author'] : null);
-        }
-        if (array_key_exists('excerpt', $data)) {
-            $post->setExcerpt($data['excerpt'] !== '' ? $data['excerpt'] : null);
-        }
-        if (!empty($data['category_id'])) {
-            $post->setCategoryId((int) $data['category_id']);
-        } elseif (array_key_exists('category_id', $data) && $data['category_id'] === '') {
-            $post->setCategoryId(null);
-        }
-        if (array_key_exists('store_id', $data) && $data['store_id'] !== '') {
             $post->setStoreId((int) $data['store_id']);
         }
-        if (!empty($data['tag_ids'])) {
-            $tagIds = array_values(array_filter(array_map('intval', explode(',', $data['tag_ids']))));
-            $post->setTagIds($tagIds);
-        } elseif (array_key_exists('tag_ids', $data) && $data['tag_ids'] === '') {
-            $post->setTagIds([]);
+        if (array_key_exists('category_id', $data)) {
+            $post->setCategoryId($data['category_id']);
         }
-        if (array_key_exists('published_at', $data)) {
-            $post->setPublishedAt($data['published_at'] !== '' ? $data['published_at'] : null);
+        if (isset($data['tag_ids'])) {
+            $post->setTagIds($data['tag_ids']);
         }
-        if (array_key_exists('meta_title', $data)) {
-            $post->setMetaTitle($data['meta_title'] !== '' ? $data['meta_title'] : null);
+        if (isset($data['product_skus'])) {
+            $post->setProductIds($this->postProductLink->resolveProductIds($data['product_skus']));
         }
-        if (array_key_exists('meta_description', $data)) {
-            $post->setMetaDescription($data['meta_description'] !== '' ? $data['meta_description'] : null);
+        if (isset($data['author'])) {
+            $post->setAuthor($data['author']);
         }
-        if (array_key_exists('meta_robots', $data)) {
-            $post->setMetaRobots($data['meta_robots'] !== '' ? strtoupper($data['meta_robots']) : null);
+        if (isset($data['excerpt'])) {
+            $post->setExcerpt($data['excerpt']);
         }
-        if (array_key_exists('featured_image', $data)) {
-            $post->setFeaturedImage($data['featured_image'] !== '' ? $data['featured_image'] : null);
+        if (isset($data['published_at'])) {
+            $post->setPublishedAt(PublicationDate::normalize($data['published_at']) ?? '');
         }
-
-        $this->postRepository->save($post);
-
-        if (array_key_exists('product_skus', $data) && !$dryRun) {
-            $savedId = (int) ($post->getPostId() ?: $post->getId());
-            if ($savedId > 0) {
-                $this->postProductLink->setProductsFromInput($savedId, (string) $data['product_skus']);
-            }
+        if (isset($data['meta_title'])) {
+            $post->setMetaTitle($data['meta_title']);
         }
-
-        if ($existingId) {
-            $result['updated']++;
-        } else {
-            $result['created']++;
+        if (isset($data['meta_description'])) {
+            $post->setMetaDescription($data['meta_description']);
         }
-    }
-
-    private function isEmptyRow(array $raw): bool
-    {
-        foreach ($raw as $cell) {
-            if (trim((string) $cell) !== '') {
-                return false;
-            }
+        if (isset($data['meta_robots'])) {
+            $post->setMetaRobots(strtoupper($data['meta_robots']));
         }
-        return true;
+        if (isset($data['featured_image'])) {
+            $post->setFeaturedImage($data['featured_image']);
+        }
+        return $post;
     }
 }

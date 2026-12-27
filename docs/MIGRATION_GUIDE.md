@@ -4,6 +4,8 @@ This guide explains how to move blog content **into** `ThirdParty_BlogArticle` u
 
 Module version: **2.33.0**
 
+For unreleased development builds, follow the [current CSV and redirect runbook](MIGRATION.md). It covers explicit SKU and ID references, media mappings, WordPress, Magefan, Mageplaza and store-scoped redirect rollback.
+
 ---
 
 ## 1. Recommended path: CSV

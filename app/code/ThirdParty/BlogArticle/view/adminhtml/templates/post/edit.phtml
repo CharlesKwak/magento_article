@@ -190,6 +190,22 @@ $isActive = (int) ($post->getIsActive() ?? 1);
                     <span><?= $block->escapeHtml(__('Related Product SKUs')) ?></span>
                 </label>
                 <div class="admin__field-control">
+                    <?php $productSearchUrl = $block->getProductSearchUrl(); ?>
+                    <?php if ($productSearchUrl !== ''): ?>
+                        <div hidden data-mage-init='{"ThirdParty_BlogArticle/js/product-picker":{}}'
+                             data-search-url="<?= $block->escapeUrl($productSearchUrl) ?>">
+                            <label class="admin__field-label" for="blog-product-search">
+                                <?= $block->escapeHtml(__('Find products by name or SKU')) ?>
+                            </label>
+                            <input type="search" id="blog-product-search" class="admin__control-text"
+                                   maxlength="100" autocomplete="off"/>
+                            <button type="button" class="action-secondary" data-role="product-search">
+                                <?= $block->escapeHtml(__('Search products')) ?>
+                            </button>
+                            <p role="status" aria-live="polite" data-role="product-status"></p>
+                            <ul data-role="product-results"></ul>
+                        </div>
+                    <?php endif; ?>
                     <input class="admin__control-text"
                            type="text"
                            id="product_skus"
@@ -197,7 +213,10 @@ $isActive = (int) ($post->getIsActive() ?? 1);
                            style="width:100%; max-width:640px;"
                            value="<?= $block->escapeHtmlAttr($block->getProductSkusInput()) ?>"/>
                     <p class="admin__field-note">
-                        <?= $block->escapeHtml(__('Comma-separated catalog product SKUs or IDs. Shown on the post detail page and (reciprocally) on those product pages.')) ?>
+                        <?= $block->escapeHtml(__('Separate products with commas. Use sku:00123 for an exact SKU or id:123 for a product ID.')) ?>
+                    </p>
+                    <p class="admin__field-note">
+                        <?= $block->escapeHtml(__('Put [blog-products] in its own paragraph to place the cards inside the article. Otherwise they appear below it.')) ?>
                     </p>
                 </div>
             </div>

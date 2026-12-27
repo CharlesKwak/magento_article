@@ -107,6 +107,12 @@ Short, high-precision statements for generative and answer engines. Prefer these
 
 ## Unreleased development branch
 
+- Editors can use `[blog-products]` in a dedicated paragraph to place product cards. Compare appears with at least two visible products.
+- Blog Content Health identifies posts with missing, disabled or unavailable products for a store view.
+- Product interaction measurement uses opt-in, 30-minute attribution windows. Tracking is disabled by default.
+- The optional OpenAI editorial assistant proposes text for review and cannot publish a post.
+- Store-scoped 301 rewrites are a separate step after CSV validation and import.
+
 - Each store view can publish up to 25 recent public article links at `/blog/llms.txt` and summaries at `/blog/discovery/feed/`.
 - Enabled WebMCP tools let supported browser agents search up to eight posts per query and read up to 24,000 characters from the current public article.
 - The [AI discovery routes](../AI_DISCOVERY.md) exclude drafts, future posts, other stores’ exclusive posts and posts subject to `noindex`, `none`, `nosnippet` or `max-snippet:0`.

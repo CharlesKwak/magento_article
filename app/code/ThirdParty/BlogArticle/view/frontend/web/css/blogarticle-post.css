@@ -180,6 +180,115 @@
     margin: 0 0 var(--blog-space-3);
 }
 
+.blog-post-view .content .blog-related-products {
+    margin-block: var(--blog-space-8);
+}
+
+.blog-post-view .blog-related-products .blog-related-products-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 208px), 1fr));
+    gap: var(--blog-space-4);
+    padding: 0;
+    margin: 0;
+}
+
+.blog-post-view .blog-related-products-list .blog-product-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--blog-space-3);
+    min-width: 0;
+    padding: var(--blog-space-4);
+    margin: 0;
+    border: 1px solid var(--blog-line);
+    box-shadow: inset 0 0 0 3px var(--blog-surface);
+    font-size: var(--blog-type-sm);
+    line-height: 24px;
+}
+
+.blog-product-heading {
+    display: grid;
+    gap: var(--blog-space-3);
+    font-family: var(--blog-serif);
+    font-size: var(--blog-type-md);
+}
+
+.blog-product-card .blog-product-heading img {
+    width: 100%;
+    max-height: 288px;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+    background-color: var(--blog-surface);
+}
+
+.blog-product-price {
+    margin-top: auto;
+}
+
+.blog-product-card .price,
+.blog-product-compare .price {
+    font-size: var(--blog-type-sm);
+    color: var(--blog-ink);
+}
+
+.blog-product-card button.action {
+    width: 100%;
+}
+
+.blog-product-options,
+.blog-product-unavailable {
+    display: flex;
+    min-height: 48px;
+    align-items: center;
+    color: var(--blog-muted);
+}
+
+.blog-product-compare {
+    margin-top: var(--blog-space-4);
+    font-size: var(--blog-type-sm);
+    line-height: 24px;
+}
+
+.blog-product-compare summary {
+    cursor: pointer;
+    color: var(--blog-accent);
+    font-weight: 600;
+    padding-block: var(--blog-space-3);
+}
+
+.blog-product-compare summary:is(:hover, :focus-visible) {
+    text-decoration: underline;
+}
+
+.blog-product-compare [role="region"] {
+    overflow-x: auto;
+}
+
+.blog-product-compare [role="region"]:focus-visible {
+    outline: 3px solid var(--blog-accent);
+    outline-offset: 3px;
+}
+
+.blog-post-view .blog-product-compare table {
+    display: table;
+    width: 100%;
+    min-width: 552px;
+    margin: 0;
+    color: var(--blog-text);
+    border-collapse: collapse;
+}
+
+.blog-product-compare :is(th, td) {
+    text-align: start;
+    padding: var(--blog-space-3);
+    border-bottom: 1px solid var(--blog-line);
+}
+
+.blog-product-compare thead {
+    background-color: var(--blog-surface);
+    color: var(--blog-ink);
+}
+
 .blog-post-view .message.notice,
 .blog-post-view .message.error {
     margin-bottom: var(--blog-space-4);

@@ -40,7 +40,8 @@ class PostRepository implements PostRepositoryInterface
         TagFactory $tagFactory,
         StoreManagerInterface $storeManager,
         Config $config,
-        PostVisibility $postVisibility
+        PostVisibility $postVisibility,
+        private PostWriter $postWriter
     ) {
         $this->postFactory = $postFactory;
         $this->collectionFactory = $collectionFactory;
@@ -202,19 +203,9 @@ class PostRepository implements PostRepositoryInterface
         }
 
         $productIds = $post->getProductIds();
-        if ($productIds === null) {
-            $productIds = $model->getId()
-                ? $this->postProductLink->getProductIdsForPost((int) $model->getId())
-                : [];
-        }
-        $normalizedProductIds = [];
-        foreach ((array) $productIds as $productId) {
-            $productId = (int) $productId;
-            if ($productId > 0) {
-                $normalizedProductIds[] = $productId;
-            }
-        }
-        $normalizedProductIds = array_values(array_unique($normalizedProductIds));
+        $normalizedProductIds = $productIds === null
+            ? null
+            : $this->postProductLink->validateProductIds((array) $productIds);
 
         $isActive = $post->getIsActive();
         if ($isActive === null) {
@@ -254,13 +245,7 @@ class PostRepository implements PostRepositoryInterface
         $model->setCategoryId($categoryId);
 
         try {
-            $model->save();
-            $this->postTagLink->setTagsForPost((int) $model->getId(), $normalizedTagIds);
-            // Validates via the catalog and silently skips unknown ids, matching admin behavior.
-            $this->postProductLink->setProductsFromInput(
-                (int) $model->getId(),
-                implode(',', $normalizedProductIds)
-            );
+            $this->postWriter->save($model, $normalizedTagIds, $normalizedProductIds);
         } catch (LocalizedException $e) {
             throw $e;
         } catch (\Exception $e) {

@@ -11,7 +11,7 @@ use Magento\Framework\Exception\LocalizedException;
 use ThirdParty\BlogArticle\Model\FeaturedImageUploader;
 use ThirdParty\BlogArticle\Model\PostFactory;
 use ThirdParty\BlogArticle\Model\PostProductLink;
-use ThirdParty\BlogArticle\Model\PostTagLink;
+use ThirdParty\BlogArticle\Model\PostWriter;
 use ThirdParty\BlogArticle\Model\PublicationDate;
 use ThirdParty\BlogArticle\Model\UrlKeyGenerator;
 
@@ -22,7 +22,6 @@ class Save extends Action implements HttpPostActionInterface
     private PostFactory $postFactory;
     private DataPersistorInterface $dataPersistor;
     private UrlKeyGenerator $urlKeyGenerator;
-    private PostTagLink $postTagLink;
     private PostProductLink $postProductLink;
     private FeaturedImageUploader $imageUploader;
 
@@ -31,7 +30,7 @@ class Save extends Action implements HttpPostActionInterface
         PostFactory $postFactory,
         DataPersistorInterface $dataPersistor,
         UrlKeyGenerator $urlKeyGenerator,
-        PostTagLink $postTagLink,
+        private PostWriter $postWriter,
         PostProductLink $postProductLink,
         FeaturedImageUploader $imageUploader
     ) {
@@ -39,7 +38,6 @@ class Save extends Action implements HttpPostActionInterface
         $this->postFactory = $postFactory;
         $this->dataPersistor = $dataPersistor;
         $this->urlKeyGenerator = $urlKeyGenerator;
-        $this->postTagLink = $postTagLink;
         $this->postProductLink = $postProductLink;
         $this->imageUploader = $imageUploader;
     }
@@ -114,6 +112,13 @@ class Save extends Action implements HttpPostActionInterface
         }
 
         try {
+            $productIds = null;
+            if (array_key_exists('product_skus', $data)) {
+                if (!is_string($data['product_skus'])) {
+                    throw new LocalizedException(__('Enter valid product references or leave the field blank.'));
+                }
+                $productIds = $this->postProductLink->resolveProductIds($data['product_skus']);
+            }
             $uploaded = $this->imageUploader->upload('featured_image_file');
             if ($uploaded) {
                 $featuredImage = $uploaded;
@@ -145,10 +150,7 @@ class Save extends Action implements HttpPostActionInterface
         $post->setStoreId($storeId && $storeId > 0 ? $storeId : null);
 
         try {
-            $post->save();
-            $this->postTagLink->setTagsForPost((int) $post->getId(), $tagIds);
-            $productSkus = isset($data['product_skus']) ? (string) $data['product_skus'] : '';
-            $this->postProductLink->setProductsFromInput((int) $post->getId(), $productSkus);
+            $this->postWriter->save($post, $tagIds, $productIds);
             $this->messageManager->addSuccessMessage(
                 $saveDraft ? __('Draft saved. It is hidden from the storefront.') : __('The blog post has been saved.')
             );

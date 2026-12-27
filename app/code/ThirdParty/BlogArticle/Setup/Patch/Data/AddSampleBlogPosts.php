@@ -9,7 +9,7 @@ use Magento\Framework\Setup\Patch\DataPatchInterface;
 use ThirdParty\BlogArticle\Setup\Patch\Schema\AddUrlKeyAndStatusColumns;
 
 /**
- * Seeds sample blog posts when the table is empty (first install / upgrade).
+ * Seeds unpublished sample blog posts when the table is empty (first install / upgrade).
  */
 class AddSampleBlogPosts implements DataPatchInterface
 {
@@ -58,8 +58,8 @@ class AddSampleBlogPosts implements DataPatchInterface
                 $rows[1]['url_key'] = 'second-sample-post';
             }
             if ($hasIsActive) {
-                $rows[0]['is_active'] = 1;
-                $rows[1]['is_active'] = 1;
+                $rows[0]['is_active'] = 0;
+                $rows[1]['is_active'] = 0;
             }
             if ($connection->tableColumnExists($table, 'meta_description')) {
                 $rows[0]['meta_description'] = 'Welcome post introducing the blog and how sample articles are seeded.';

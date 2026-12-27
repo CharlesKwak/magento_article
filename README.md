@@ -1,8 +1,24 @@
+<img src="docs/brand/article.svg" alt="" width="72" height="72">
+
 # Magento Blog Article Module
 
-Publish and manage a store blog in Magento Open Source or Adobe Commerce 2.4.x. The GPL-2.0-only package `thirdparty/module-blog-article` provides `ThirdParty_BlogArticle` v2.33.0 and requires PHP 8.1 or newer and `magento/framework` ^103.0.
+Publish buying guides in Magento Open Source or Adobe Commerce 2.4.x. On the development branch, readers can compare linked products and add eligible items to their carts. Editors can find guides affected by a catalog change and measure product interactions after consent.
+
+The GPL-2.0-only package `thirdparty/module-blog-article` provides `ThirdParty_BlogArticle` v2.33.0 and requires PHP 8.1 or newer and `magento/framework` ^103.0.
 
 [Installation](docs/INSTALLATION_GUIDE.md) · [User guide](docs/USER_GUIDE.md) · [AI discovery](docs/AI_DISCOVERY.md) · [Release notes](docs/RELEASE_NOTES.md) · [Local preview](docs/screenshots/README.md) · [License](LICENSE)
+
+## From article to purchase
+
+| Workflow on the development branch | Start here |
+|---|---|
+| Select catalog products and embed shopping cards in a guide | [Publish a buying guide](docs/COMMERCE_GUIDES.md) |
+| Find articles linking to unavailable products and review outdated prices | [Blog Content Health](docs/COMMERCE_GUIDES.md#how-do-i-find-articles-affected-by-a-catalog-change) |
+| Track product views, clicks, cart additions and assisted orders | [Commerce analytics](docs/ANALYTICS.md) |
+| Draft, check or translate content with an optional editor assistant | [AI suggestions](docs/COMMERCE_GUIDES.md#how-can-an-editor-request-ai-suggestions) |
+| Import WordPress, Magefan or Mageplaza CSV data and review redirects | [Migration guide](docs/MIGRATION.md) |
+
+These changes are **unreleased**. Analytics collection and OpenAI calls default to off. Try the [disposable Magento integration suite](tests/magento/README.md) before rolling out changes to an existing store.
 
 ## Storefront preview
 
@@ -94,26 +110,27 @@ Details: [docs/DEPENDENCIES_AND_SBOM.md](docs/DEPENDENCIES_AND_SBOM.md).
 
 ## Install (recommend)
 
-### A) Composer (when the package is available on Packagist / VCS)
+### A) Composer from GitHub
+
+Choose this method for a development Magento installation. Commit the generated host lockfile so a second installation uses the same revision. Use a tested release tag for production.
 
 ```bash
 cd "$MAGENTO_ROOT"
-composer require thirdparty/module-blog-article
+composer config repositories.blogarticle vcs https://github.com/CharlesKwak/magento_article
+composer require thirdparty/module-blog-article:dev-develop
 php bin/magento module:enable ThirdParty_BlogArticle
 php bin/magento setup:upgrade
 php bin/magento cache:flush
 ```
-
-> Packagist publish: submit https://github.com/CharlesKwak/magento_article (or a split module root) at [packagist.org](https://packagist.org). Until then use path/VCS repository or option B.
 
 ### B) Copy into `app/code` (works today)
 
 ```bash
 # 1) Copy module into Magento root
 mkdir -p "$MAGENTO_ROOT/app/code/ThirdParty"
-cp -R app/code/ThirdParty/BlogArticle "$MAGENTO_ROOT/app/code/ThirdParty/BlogArticle"
+cp -R app/code/ThirdParty/BlogArticle "$MAGENTO_ROOT/app/code/ThirdParty/"
 
-# 2) Enable & upgrade (creates table + sample posts if empty)
+# 2) Enable and upgrade. Empty development installs receive two draft posts.
 cd "$MAGENTO_ROOT"
 php bin/magento module:enable ThirdParty_BlogArticle
 php bin/magento setup:upgrade
@@ -122,9 +139,9 @@ php bin/magento cache:flush
 
 **Verify**
 
-- Storefront: `https://<store>/blog/?q=welcome`
-- Detail: `https://<store>/blog/welcome-to-the-blog`
-- REST: `/rest/V1/blogarticle/posts?search=welcome`
+- Publish one guide in **Content → Blog Posts**. New development installs keep the examples unpublished.
+- Open `https://<store>/blog/` and follow the title of the guide.
+- Check the public posts at `/rest/V1/blogarticle/posts`.
 - GraphQL: `{ blogPosts { total_count items { title } } }`
 - Admin: **Content → Blog Posts** + **Stores → Configuration → Third Party → Blog Article**
 

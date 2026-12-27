@@ -12,6 +12,10 @@ For runtime dependencies and SBOM-style inventory, see [DEPENDENCIES_AND_SBOM.md
 
 ## Development branch (unreleased)
 
+### How do I keep buying guides current?
+
+Use the [product picker and buying guide workflow](COMMERCE_GUIDES.md) to place product cards and compare linked products. Open **Content → Blog Content Health** to find missing, disabled or unavailable items by store and SKU. The same guide covers optional AI editing and human review. See [commerce analytics](ANALYTICS.md) for consent and attribution, and [migration](MIGRATION.md) for CSV profiles and controlled redirects.
+
 ### How can AI search services and browser agents read my blog?
 
 Open **Stores → Configuration → Third Party → Blog Article → AI Discovery** in the target store view. Both options default to **Yes**.
@@ -305,7 +309,7 @@ On install/upgrade, if the table is empty, two posts are inserted:
 1. *Welcome to the blog*
 2. *Second sample post*
 
-The patch runs only once (tracked in Magento `patch_list`) and only when count is 0 at apply time.
+The patch runs once, tracked in Magento `patch_list`, when the post table is empty. Development builds seed drafts. Previously published examples retain their existing status.
 
 ### Optional SQL (advanced)
 

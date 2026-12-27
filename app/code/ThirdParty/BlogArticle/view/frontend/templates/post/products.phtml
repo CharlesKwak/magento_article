@@ -1,0 +1,86 @@
+<?php
+/** @var \ThirdParty\BlogArticle\Block\Post\Products $block */
+/** @var \ThirdParty\BlogArticle\Block\Post\View $article */
+$article = $block->getParentBlock();
+$items = $article->getRelatedProducts();
+if (!$items) {
+    return;
+}
+$postId = (int) $article->getPost()->getId();
+$preview = $article->isPreviewMode();
+?>
+<section class="blog-related-products"
+         <?php if (!$preview): ?>data-blog-post-id="<?= (int) $postId ?>"<?php endif; ?>>
+    <h2><?= $block->escapeHtml(__('Related products')) ?></h2>
+    <ul class="blog-related-products-list">
+        <?php foreach ($items as $item): ?>
+            <?php
+            $product = $item['product'];
+            $image = $block->getImage($product, 'category_page_grid');
+            $saleable = $product->isSaleable();
+            ?>
+            <li class="blog-product-card"
+                <?php if (!$preview): ?>
+                    data-blog-product-id="<?= (int) $item['id'] ?>"
+                    data-blog-sku="<?= $block->escapeHtmlAttr($item['sku']) ?>"
+                <?php endif; ?>>
+                <a class="blog-product-heading" href="<?= $block->escapeUrl($item['url']) ?>"
+                   <?php if (!$preview): ?>data-blog-product-link<?php endif; ?>>
+                    <img src="<?= $block->escapeUrl($image->getImageUrl()) ?>" alt="" loading="lazy" decoding="async"
+                         width="<?= (int) $image->getWidth() ?>" height="<?= (int) $image->getHeight() ?>"/>
+                    <span><?= $block->escapeHtml($item['name']) ?></span>
+                </a>
+                <div class="blog-product-price"><?= /* @noEscape */ $block->getCardPrice($product) ?></div>
+                <?php if ($block->canAddDirectly($product)): ?>
+                    <form data-role="tocart-form" data-blog-add-cart
+                          data-product-sku="<?= $block->escapeHtmlAttr($item['sku']) ?>"
+                          action="<?= $block->escapeUrl($block->getAddToCartUrl($product, ['_escape' => false])) ?>"
+                          method="post" data-mage-init='{"catalogAddToCart":{}}'>
+                        <input type="hidden" name="product" value="<?= (int) $item['id'] ?>"/>
+                        <input type="hidden" name="blog_post_id" value="<?= (int) $postId ?>" disabled/>
+                        <?= /* @noEscape */ $block->getBlockHtml('formkey') ?>
+                        <button type="submit" class="action tocart primary">
+                            <span><?= $block->escapeHtml(__('Add to Cart')) ?></span>
+                        </button>
+                    </form>
+                <?php elseif (!$saleable): ?>
+                    <span class="blog-product-unavailable"><?= $block->escapeHtml(__('Out of stock')) ?></span>
+                <?php else: ?>
+                    <a class="blog-product-options" href="<?= $block->escapeUrl($item['url']) ?>"
+                       <?php if (!$preview): ?>data-blog-product-link<?php endif; ?>>
+                        <?= $block->escapeHtml($product->getHasOptions() || $product->getRequiredOptions()
+                            ? __('Choose options') : __('View product')) ?>
+                    </a>
+                <?php endif; ?>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+    <?php if (count($items) > 1): ?>
+        <details class="blog-product-compare">
+            <summary><?= $block->escapeHtml(__('Compare products')) ?></summary>
+            <div role="region" tabindex="0" aria-label="<?= $block->escapeHtmlAttr(__('Compare products')) ?>">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col"><?= $block->escapeHtml(__('Product')) ?></th>
+                            <th scope="col"><?= $block->escapeHtml(__('SKU')) ?></th>
+                            <th scope="col"><?= $block->escapeHtml(__('Price')) ?></th>
+                            <th scope="col"><?= $block->escapeHtml(__('Availability')) ?></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($items as $item): ?>
+                            <tr>
+                                <th scope="row"><?= $block->escapeHtml($item['name']) ?></th>
+                                <td><?= $block->escapeHtml($item['sku']) ?></td>
+                                <td><?= /* @noEscape */ $block->getCardPrice($item['product'], true) ?></td>
+                                <td><?= $block->escapeHtml($item['product']->isSaleable()
+                                    ? __('In stock') : __('Out of stock')) ?></td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+        </details>
+    <?php endif; ?>
+</section>

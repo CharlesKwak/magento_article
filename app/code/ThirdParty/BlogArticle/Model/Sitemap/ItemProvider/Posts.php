@@ -5,6 +5,7 @@ namespace ThirdParty\BlogArticle\Model\Sitemap\ItemProvider;
 
 use Magento\Sitemap\Model\ItemProvider\ItemProviderInterface;
 use Magento\Sitemap\Model\SitemapItemInterfaceFactory;
+use ThirdParty\BlogArticle\Model\Discovery\RobotsPolicy;
 use ThirdParty\BlogArticle\Model\PostFilter;
 use ThirdParty\BlogArticle\Model\ResourceModel\Post\CollectionFactory;
 
@@ -41,7 +42,7 @@ class Posts implements ItemProviderInterface
         $items = [];
         foreach ($collection as $post) {
             $urlKey = (string) $post->getUrlKey();
-            if ($urlKey === '') {
+            if ($urlKey === '' || !RobotsPolicy::allowsIndexing($post->getData('meta_robots'))) {
                 continue;
             }
             $updated = $post->getUpdateTime() ?: $post->getPublishedAt() ?: $post->getCreationTime();

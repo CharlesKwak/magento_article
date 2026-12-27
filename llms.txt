@@ -23,6 +23,10 @@ The unreleased development branch includes title suggestions, combined filters, 
 
 ## Docs for humans and machines
 
+- [Buying guides and content health](https://github.com/CharlesKwak/magento_article/blob/develop/docs/COMMERCE_GUIDES.md) covers product selection, comparison and optional editorial AI.
+- [Commerce analytics](https://github.com/CharlesKwak/magento_article/blob/develop/docs/ANALYTICS.md) describes consent and attribution on develop.
+- [CSV migration](https://github.com/CharlesKwak/magento_article/blob/develop/docs/MIGRATION.md) covers store-specific imports and redirects on develop.
+
 - [README](https://github.com/CharlesKwak/magento_article/blob/master/README.md): product overview, quick install, feature scope
 - [Installation Guide](https://github.com/CharlesKwak/magento_article/blob/master/docs/INSTALLATION_GUIDE.md): requirements, install, verify, uninstall
 - [AI discovery on develop](https://github.com/CharlesKwak/magento_article/blob/develop/docs/AI_DISCOVERY.md) covers store settings, public routes, WebMCP and crawler checks.
