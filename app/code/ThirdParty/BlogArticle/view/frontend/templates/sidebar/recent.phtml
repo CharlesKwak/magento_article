@@ -2,15 +2,13 @@
 /** @var \ThirdParty\BlogArticle\Block\Sidebar\Recent $block */
 $posts = $block->getPosts();
 ?>
-<div class="block block-blogarticle-recent">
-    <div class="block-title">
-        <strong><?= $block->escapeHtml($block->getBlockTitle()) ?></strong>
-    </div>
+<section class="blogarticle-ui block block-blogarticle-recent blog-rail">
+    <h2 class="block-title blog-rail-title"><?= $block->escapeHtml($block->getBlockTitle()) ?></h2>
     <div class="block-content">
         <?php if (!$posts || !$posts->getSize()): ?>
             <p><?= $block->escapeHtml(__('No recent posts.')) ?></p>
         <?php else: ?>
-            <ul class="blogarticle-recent-list">
+            <ul class="blogarticle-recent-list blog-rail-list">
                 <?php foreach ($posts as $post): ?>
                     <li>
                         <a href="<?= $block->escapeUrl($block->getPostUrl($post)) ?>">
@@ -21,4 +19,4 @@ $posts = $block->getPosts();
             </ul>
         <?php endif; ?>
     </div>
-</div>
+</section>

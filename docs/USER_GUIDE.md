@@ -12,6 +12,16 @@ For runtime dependencies and SBOM-style inventory, see [DEPENDENCIES_AND_SBOM.md
 
 ## Development branch (unreleased)
 
+### How does the storefront organize blog posts?
+
+The list shows a page heading, search and sort controls, filters, a result count and post cards. Choose a linked title, thumbnail or **Read more** to open a post. A card's category, tags and author are labels. The current filter and page number are also labels. Links in article details let readers continue to an author, category or tag when a destination exists.
+
+At a list width of 624px or more, browsers with container queries show two columns. CSS subgrid aligns metadata, titles, excerpts, tags and footers across each row. Other browsers keep the single-column or flexible card layout. The reading view, comments and sidebar use the same type sizes and spacing.
+
+The module defines six type sizes (14, 16, 18, 24, 32 and 40px) and eight spacing steps (4, 8, 12, 16, 24, 32, 48 and 64px) in `view/frontend/web/css/blogarticle-base.css`. Cards use a static double edge. Buttons have an inset stroke, a lower edge and a pressed state. Links and controls show keyboard focus. Reply buttons appear after the reply handler loads.
+
+The palette test checks the module's text, field borders, selected suggestions and highlighted matches against a minimum contrast ratio of 4.5 to 1. When customizing the theme, check the rendered storefront again, including any rich text, images and third-party widgets.
+
 ### How do I find a post?
 
 Enter two or more characters in the list or sidebar search box. The dropdown shows up to eight matching titles from published posts in the current store. Use the arrow keys and Enter to open a suggestion, or press Escape to dismiss it. Pressing Enter without selecting a title submits a full search. The full search also checks the content, URL key, excerpt, author and meta title.

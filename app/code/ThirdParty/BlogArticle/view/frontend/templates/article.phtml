@@ -10,7 +10,17 @@ $tagId = $block->getTagIdFilter();
 $description = $block->getFilterDescription();
 $firstImage = true;
 ?>
-<div class="blog-post-list">
+<div class="blogarticle-ui blog-post-list">
+    <header class="blog-list-header">
+        <h1><?= $block->escapeHtml($block->getListPageTitle()) ?></h1>
+        <a class="blog-rss" href="<?= $block->escapeUrl($block->getRssUrl()) ?>" rel="alternate" type="application/rss+xml">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <circle cx="3" cy="13" r="2" fill="currentColor"/>
+                <path d="M1 8a7 7 0 0 1 7 7M1 2a13 13 0 0 1 13 13" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <?= $block->escapeHtml(__('RSS feed')) ?>
+        </a>
+    </header>
     <?php if ($description !== ''): ?>
         <div class="blog-filter-description">
             <?= $block->escapeHtml($description, ['p', 'br', 'em', 'strong', 'b', 'i', 'ul', 'ol', 'li', 'a']) ?>
@@ -61,52 +71,58 @@ $firstImage = true;
             <span><?= $block->escapeHtml(__('Search')) ?></span>
         </button>
     </form>
+    <?php
+    $filterGroups = [
+        ['blog-categories', __('Categories:'), $block->getActiveCategories(), $categoryId, false],
+        ['blog-tags', __('Tags:'), $block->getActiveTags(), $tagId, true],
+    ];
+    ?>
     <div class="blog-filters">
-        <?php $categories = $block->getActiveCategories(); ?>
-        <?php if (count($categories)): ?>
-            <nav class="blog-categories" aria-label="<?= $block->escapeHtmlAttr(__('Categories:')) ?>">
-                <strong><?= $block->escapeHtml(__('Categories:')) ?></strong>
-                <a href="<?= $block->escapeUrl($block->getCategoryFilterUrl('')) ?>"
-                    <?= !$categoryId ? 'aria-current="true"' : '' ?>><?= $block->escapeHtml(__('All')) ?></a>
-                <?php foreach ($categories as $category): ?>
-                    <a href="<?= $block->escapeUrl($block->getCategoryFilterUrl((string) $category->getUrlKey())) ?>"
-                        <?= $categoryId === (int) $category->getId() ? 'aria-current="true"' : '' ?>>
-                        <?= $block->escapeHtml($category->getName()) ?>
-                    </a>
-                <?php endforeach; ?>
+        <?php foreach ($filterGroups as [$class, $label, $options, $selectedId, $isTag]): ?>
+            <?php
+            if (!count($options)) {
+                continue;
+            }
+            ?>
+            <nav class="<?= $block->escapeHtmlAttr($class) ?>" aria-label="<?= $block->escapeHtmlAttr($label) ?>">
+                <strong><?= $block->escapeHtml($label) ?></strong>
+                <div class="blog-filter-options">
+                    <?php if (!$selectedId): ?>
+                        <span aria-current="true"><?= $block->escapeHtml(__('All')) ?></span>
+                    <?php else: ?>
+                        <a href="<?= $block->escapeUrl($isTag ? $block->getTagFilterUrl('') : $block->getCategoryFilterUrl('')) ?>">
+                            <?= $block->escapeHtml(__('All')) ?>
+                        </a>
+                    <?php endif; ?>
+                    <?php foreach ($options as $option): ?>
+                        <?php
+                        $name = ($isTag ? '#' : '') . $option->getName();
+                        $key = (string) $option->getUrlKey();
+                        ?>
+                        <?php if ($selectedId === (int) $option->getId()): ?>
+                            <span aria-current="true"><?= $block->escapeHtml($name) ?></span>
+                        <?php else: ?>
+                            <a href="<?= $block->escapeUrl($isTag ? $block->getTagFilterUrl($key) : $block->getCategoryFilterUrl($key)) ?>">
+                                <?= $block->escapeHtml($name) ?>
+                            </a>
+                        <?php endif; ?>
+                    <?php endforeach; ?>
+                </div>
             </nav>
-        <?php endif; ?>
-        <?php $tags = $block->getActiveTags(); ?>
-        <?php if (count($tags)): ?>
-            <nav class="blog-tags" aria-label="<?= $block->escapeHtmlAttr(__('Tags:')) ?>">
-                <strong><?= $block->escapeHtml(__('Tags:')) ?></strong>
-                <a href="<?= $block->escapeUrl($block->getTagFilterUrl('')) ?>"
-                    <?= !$tagId ? 'aria-current="true"' : '' ?>><?= $block->escapeHtml(__('All')) ?></a>
-                <?php foreach ($tags as $tag): ?>
-                    <a href="<?= $block->escapeUrl($block->getTagFilterUrl((string) $tag->getUrlKey())) ?>"
-                        <?= $tagId === (int) $tag->getId() ? 'aria-current="true"' : '' ?>>
-                        #<?= $block->escapeHtml($tag->getName()) ?>
-                    </a>
-                <?php endforeach; ?>
-            </nav>
-        <?php endif; ?>
+        <?php endforeach; ?>
     </div>
     <div class="blog-results">
-        <?php if ($filters): ?>
-            <a href="<?= $block->escapeUrl($block->getSearchFormAction()) ?>"><?= $block->escapeHtml(__('Clear all filters')) ?></a>
-        <?php endif; ?>
-        <a class="blog-rss" href="<?= $block->escapeUrl($block->getRssUrl()) ?>" rel="alternate" type="application/rss+xml">
-            <?= $block->escapeHtml(__('RSS feed')) ?>
-        </a>
-    </div>
-
-    <?php if ($searchQuery !== ''): ?>
         <p class="blog-search-summary">
-            <?= $block->escapeHtml(
-                __('Results for “%1” (%2)', $searchQuery, $block->getTotalCount())
-            ) ?>
+            <?= $block->escapeHtml($searchQuery !== ''
+                ? __('Results for “%1” (%2)', $searchQuery, $block->getTotalCount())
+                : __('Posts (%1)', $block->getTotalCount())) ?>
         </p>
-    <?php endif; ?>
+        <?php if ($filters): ?>
+            <a href="<?= $block->escapeUrl($block->getSearchFormAction()) ?>">
+                <?= $block->escapeHtml(__('Clear all filters')) ?>
+            </a>
+        <?php endif; ?>
+    </div>
 
     <?php if (!$posts->getSize()): ?>
         <div class="blog-empty">
@@ -130,29 +146,9 @@ $firstImage = true;
                 $categoryName = $block->getCategoryName($post);
                 ?>
                 <article class="blog-post blog-post-summary">
-                    <?php if ($image !== ''): ?>
-                        <?php $dims = $block->getFeaturedImageDimensions($post); ?>
-                        <a class="blog-featured-image" href="<?= $block->escapeUrl($url) ?>" tabindex="-1" aria-hidden="true">
-                            <img src="<?= $block->escapeUrl($image) ?>" alt="" decoding="async"
-                                 <?php if (!empty($dims['width'])): ?>width="<?= (int) $dims['width'] ?>"<?php endif; ?>
-                                 <?php if (!empty($dims['height'])): ?>height="<?= (int) $dims['height'] ?>"<?php endif; ?>
-                                 <?php if ($firstImage): ?>fetchpriority="high"
-                                 <?php elseif ($block->isLazyLoadImagesEnabled()): ?>loading="lazy"
-                                 <?php endif; ?>/>
-                        </a>
-                        <?php $firstImage = false; ?>
-                    <?php endif; ?>
-                    <h2>
-                        <a href="<?= $block->escapeUrl($url) ?>">
-                            <?= $block->escapeHtml($post->getTitle()) ?>
-                        </a>
-                    </h2>
                     <p class="blog-meta">
                         <?php if ($categoryName !== ''): ?>
                             <span class="blog-category"><?= $block->escapeHtml($categoryName) ?></span>
-                        <?php endif; ?>
-                        <?php if ($post->getAuthor()): ?>
-                            <span class="blog-author"><?= $block->escapeHtml((string) $post->getAuthor()) ?></span>
                         <?php endif; ?>
                         <?php if ($date): ?>
                             <time datetime="<?= $block->escapeHtmlAttr(substr((string) $date, 0, 10)) ?>">
@@ -160,6 +156,26 @@ $firstImage = true;
                             </time>
                         <?php endif; ?>
                     </p>
+                    <h2>
+                        <a href="<?= $block->escapeUrl($url) ?>">
+                            <?= $block->escapeHtml($post->getTitle()) ?>
+                        </a>
+                    </h2>
+                    <div class="excerpt">
+                        <?php if ($image !== ''): ?>
+                            <?php $dims = $block->getFeaturedImageDimensions($post); ?>
+                            <a class="blog-featured-image" href="<?= $block->escapeUrl($url) ?>" tabindex="-1" aria-hidden="true">
+                                <img src="<?= $block->escapeUrl($image) ?>" alt="" decoding="async"
+                                     <?php if (!empty($dims['width'])): ?>width="<?= (int) $dims['width'] ?>"<?php endif; ?>
+                                     <?php if (!empty($dims['height'])): ?>height="<?= (int) $dims['height'] ?>"<?php endif; ?>
+                                     <?php if ($firstImage): ?>fetchpriority="high"
+                                     <?php elseif ($block->isLazyLoadImagesEnabled()): ?>loading="lazy"
+                                     <?php endif; ?>/>
+                            </a>
+                            <?php $firstImage = false; ?>
+                        <?php endif; ?>
+                        <p><?= $block->escapeHtml($block->getExcerpt($post)) ?></p>
+                    </div>
                     <?php $tagNames = $block->getTagNames($post); ?>
                     <?php if ($tagNames): ?>
                         <p class="blog-post-tags">
@@ -168,16 +184,16 @@ $firstImage = true;
                             <?php endforeach; ?>
                         </p>
                     <?php endif; ?>
-                    <div class="excerpt">
-                        <p><?= $block->escapeHtml($block->getExcerpt($post)) ?></p>
-                    </div>
-                    <p class="blog-read-more">
-                        <a href="<?= $block->escapeUrl($url) ?>">
+                    <footer class="blog-card-footer">
+                        <?php if ($post->getAuthor()): ?>
+                            <span class="blog-author"><?= $block->escapeHtml((string) $post->getAuthor()) ?></span>
+                        <?php endif; ?>
+                        <a class="blog-read-more" href="<?= $block->escapeUrl($url) ?>">
                             <?= $block->escapeHtml(__('Read more')) ?>
                             <span class="blog-visually-hidden"><?= $block->escapeHtml($post->getTitle()) ?></span>
                             <span aria-hidden="true">→</span>
                         </a>
-                    </p>
+                    </footer>
                 </article>
             <?php endforeach; ?>
         </div>

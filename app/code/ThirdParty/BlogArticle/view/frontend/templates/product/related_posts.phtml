@@ -2,12 +2,10 @@
 /** @var \ThirdParty\BlogArticle\Block\Product\RelatedPosts $block */
 $posts = $block->getPosts();
 ?>
-<div class="block block-blogarticle-product-related">
-    <div class="block-title">
-        <strong><?= $block->escapeHtml($block->getBlockTitle()) ?></strong>
-    </div>
+<section class="blogarticle-ui block block-blogarticle-product-related blog-rail">
+    <h2 class="block-title blog-rail-title"><?= $block->escapeHtml($block->getBlockTitle()) ?></h2>
     <div class="block-content">
-        <ul class="blogarticle-product-related-list">
+        <ul class="blogarticle-product-related-list blog-rail-list">
             <?php foreach ($posts as $post): ?>
                 <li>
                     <a href="<?= $block->escapeUrl($block->getPostUrl($post)) ?>">
@@ -17,4 +15,4 @@ $posts = $block->getPosts();
             <?php endforeach; ?>
         </ul>
     </div>
-</div>
+</section>

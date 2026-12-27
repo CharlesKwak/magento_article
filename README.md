@@ -34,7 +34,7 @@
 
 ## Development branch (unreleased)
 
-The [user guide](docs/USER_GUIDE.md#development-branch-unreleased) covers title suggestions, combined filters, highlighted search terms, native device sharing, responsive post cards, UTC scheduling and draft saving. These changes are separate from the published v2.33.0 package.
+The [user guide](docs/USER_GUIDE.md#development-branch-unreleased) covers title suggestions, combined filters, highlighted search terms, native device sharing, aligned post cards, storefront typography and spacing, UTC scheduling and draft saving. These changes are separate from the published v2.33.0 package.
 
 ## Screenshots
 

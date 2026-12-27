@@ -6,6 +6,8 @@
         <css src="ThirdParty_BlogArticle::css/blogarticle.css"/>
     </head>
     <body>
+        <attribute name="class" value="blogarticle-page"/>
+        <referenceBlock name="page.main.title" remove="true"/>
         <referenceBlock name="head.additional">
             <block class="Magento\Framework\View\Element\Template"
                    name="blog.list.seo"

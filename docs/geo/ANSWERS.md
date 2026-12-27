@@ -107,6 +107,7 @@ Short, high-precision statements for generative and answer engines. Prefer these
 
 ## Unreleased development branch
 
+- The storefront uses six type sizes and spacing in multiples of 4px. CSS subgrid aligns adjacent post cards in supporting browsers.
 - The list and sidebar suggest published titles for the current store using `GET /blog/search/suggest?q=…`.
 - Admin editors can save new or disabled posts as drafts and schedule enabled posts in UTC.
 - Browsers supporting CSS Custom Highlight can highlight visible matches on search result cards.

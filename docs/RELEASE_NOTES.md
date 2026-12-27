@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Aligned post cards, filters, sidebar lists and article sections with a six-size type scale and 4px spacing steps. Added layered card and button borders, distinct keyboard focus and contrast tests for the default palette. Current filters and page numbers are labels. Reply buttons appear only when their handler is ready.
+
 - The [CSS Custom Highlight API](https://developer.mozilla.org/en-US/docs/Web/API/CSS_Custom_Highlight_API) marks matching text in result titles, authors and excerpts on supported browsers. No markup is inserted into post content.
 - Eligible devices offer native sharing of the post title and canonical URL. Social links remain available, and a selectable URL provides a fallback if clipboard access fails. Signed previews hide the share section.
 - A draft save conflict preserves the editor's input and restores the current publication state. UTC date validation now respects the supported MySQL timestamp range.

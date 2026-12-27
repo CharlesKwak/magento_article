@@ -2,22 +2,20 @@
 /** @var \ThirdParty\BlogArticle\Block\Sidebar\MostViewed $block */
 $posts = $block->getPosts();
 ?>
-<div class="block block-blogarticle-mostviewed">
-    <div class="block-title">
-        <strong><?= $block->escapeHtml($block->getBlockTitle()) ?></strong>
-    </div>
+<section class="blogarticle-ui block block-blogarticle-mostviewed blog-rail">
+    <h2 class="block-title blog-rail-title"><?= $block->escapeHtml($block->getBlockTitle()) ?></h2>
     <div class="block-content">
         <?php if (!$posts || !$posts->getSize()): ?>
             <p><?= $block->escapeHtml(__('No posts yet.')) ?></p>
         <?php else: ?>
-            <ul class="blogarticle-mostviewed-list">
+            <ul class="blogarticle-mostviewed-list blog-rail-list">
                 <?php foreach ($posts as $post): ?>
                     <li>
                         <a href="<?= $block->escapeUrl($block->getPostUrl($post)) ?>">
                             <?= $block->escapeHtml((string) $post->getTitle()) ?>
                         </a>
                         <?php if ((int) $post->getViewCount() > 0): ?>
-                            <span class="blogarticle-view-count">
+                            <span class="blogarticle-view-count blog-rail-count">
                                 (<?= $block->escapeHtml((string) (int) $post->getViewCount()) ?>)
                             </span>
                         <?php endif; ?>
@@ -26,4 +24,4 @@ $posts = $block->getPosts();
             </ul>
         <?php endif; ?>
     </div>
-</div>
+</section>

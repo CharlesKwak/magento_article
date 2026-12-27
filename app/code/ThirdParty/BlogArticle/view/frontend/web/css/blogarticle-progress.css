@@ -1,18 +1,14 @@
-/* Reading progress bar (post detail) */
 .blog-reading-progress {
     position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
+    inset: 0 0 auto;
+    height: var(--blog-space-1);
     z-index: 9999;
     pointer-events: none;
-    background: transparent;
+    background-color: var(--blog-surface);
 }
 
 .blog-reading-progress__bar {
     height: 100%;
     width: 0;
-    background: #1979c3;
-    transition: width 0.05s linear;
+    background-color: var(--blog-accent);
 }

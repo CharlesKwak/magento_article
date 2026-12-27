@@ -3,7 +3,7 @@
 $post = $block->getPost();
 $related = $block->getRelatedPosts();
 ?>
-<div class="blog-post-view<?= $block->isReadingMode() ? ' blog-post-view--reading' : '' ?>">
+<div class="blogarticle-ui blog-post-view<?= $block->isReadingMode() ? ' blog-post-view--reading' : '' ?>">
     <?php if ($post && $block->isReadingProgressEnabled()): ?>
         <div class="blog-reading-progress" aria-hidden="true"
              data-mage-init='{"ThirdParty_BlogArticle/js/reading-progress":{}}'>
@@ -11,7 +11,7 @@ $related = $block->getRelatedPosts();
         </div>
     <?php endif; ?>
     <?php if ($post && $block->isPreviewMode()): ?>
-        <div class="message notice blog-preview-banner" style="margin-bottom:1rem;">
+        <div class="message notice blog-preview-banner">
             <span>
                 <?= $block->escapeHtml(
                     __('Preview mode: this post is not publicly published. Search engines will not index this URL.')
@@ -24,12 +24,10 @@ $related = $block->getRelatedPosts();
             ← <?= $block->escapeHtml(__('Back to blog')) ?>
         </a>
         <?php if ($block->isReadingMode()): ?>
-            &nbsp;|&nbsp;
             <a href="<?= $block->escapeUrl($block->getStandardModeUrl()) ?>">
                 <?= $block->escapeHtml(__('Exit reading mode')) ?>
             </a>
         <?php elseif ($block->isReadingModeLinkEnabled() && $block->getReadingModeUrl() !== ''): ?>
-            &nbsp;|&nbsp;
             <a href="<?= $block->escapeUrl($block->getReadingModeUrl()) ?>" rel="nofollow">
                 <?= $block->escapeHtml(__('Reading mode')) ?>
             </a>
@@ -154,7 +152,7 @@ $related = $block->getRelatedPosts();
         <?php endif; ?>
 
         <?php if ($prevPost || $nextPost): ?>
-            <nav class="blog-post-nav" style="margin-top:1.5rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+            <nav class="blog-post-nav">
                 <div class="blog-post-nav-prev">
                     <?php if ($prevPost): ?>
                         <a href="<?= $block->escapeUrl($block->getPostUrl($prevPost)) ?>">
@@ -162,7 +160,7 @@ $related = $block->getRelatedPosts();
                         </a>
                     <?php endif; ?>
                 </div>
-                <div class="blog-post-nav-next" style="text-align:right;">
+                <div class="blog-post-nav-next">
                     <?php if ($nextPost): ?>
                         <a href="<?= $block->escapeUrl($block->getPostUrl($nextPost)) ?>">
                             <?= $block->escapeHtml($nextPost->getTitle()) ?> →
@@ -176,7 +174,7 @@ $related = $block->getRelatedPosts();
         $relatedProducts = $block->getRelatedProducts();
         if ($relatedProducts):
             ?>
-            <section class="blog-related-products" style="margin-top:2rem;">
+            <section class="blog-related-products">
                 <h2><?= $block->escapeHtml(__('Related products')) ?></h2>
                 <ul class="blog-related-products-list">
                     <?php foreach ($relatedProducts as $product): ?>
@@ -191,7 +189,7 @@ $related = $block->getRelatedPosts();
         <?php endif; ?>
 
         <?php if ($related): ?>
-            <section class="blog-related" style="margin-top:2rem;">
+            <section class="blog-related">
                 <h2><?= $block->escapeHtml(__('Related posts')) ?></h2>
                 <ul class="blog-related-list">
                     <?php foreach ($related as $item): ?>
@@ -210,47 +208,43 @@ $related = $block->getRelatedPosts();
             $rootComments = $block->getRootComments();
             $recaptchaEnabled = $block->isRecaptchaEnabled();
             ?>
-            <section class="blog-comments" id="comments" style="margin-top:2rem;">
+            <section class="blog-comments" id="comments"
+                     data-mage-init='{"ThirdParty_BlogArticle/js/comment-reply":{}}'>
                 <h2><?= $block->escapeHtml(__('Comments')) ?></h2>
                 <?php if ($rootComments): ?>
-                    <ul class="blog-comment-list" style="list-style:none;padding:0;">
+                    <ul class="blog-comment-list">
                         <?php foreach ($rootComments as $comment): ?>
                             <?php
                             $commentId = (int) $comment->getCommentId();
                             $replies = $block->getReplyComments($commentId);
                             ?>
-                            <li class="blog-comment" id="comment-<?= $commentId ?>"
-                                style="margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid #eee;">
+                            <li class="blog-comment" id="comment-<?= $commentId ?>">
                                 <strong><?= $block->escapeHtml($comment->getAuthorName()) ?></strong>
                                 <?php if ($comment->getCreationTime()): ?>
                                     <span class="blog-comment-date">
                                         · <?= $block->escapeHtml((string) $comment->getCreationTime()) ?>
                                     </span>
                                 <?php endif; ?>
-                                <div class="blog-comment-body" style="margin-top:0.35rem;">
+                                <div class="blog-comment-body">
                                     <?= $block->escapeHtml($comment->getContent()) ?>
                                 </div>
-                                <p class="blog-comment-actions" style="margin:0.5rem 0 0;">
-                                    <a href="#blog-comment-form"
-                                       class="blog-comment-reply"
-                                       data-parent-id="<?= $commentId ?>"
-                                       data-author="<?= $block->escapeHtmlAttr((string) $comment->getAuthorName()) ?>">
-                                        <?= $block->escapeHtml(__('Reply')) ?>
-                                    </a>
-                                </p>
+                                <button type="button" class="action blog-comment-reply" hidden
+                                        aria-controls="blog-comment-form" data-parent-id="<?= $commentId ?>"
+                                        data-author="<?= $block->escapeHtmlAttr((string) $comment->getAuthorName()) ?>">
+                                    <?= $block->escapeHtml(__('Reply')) ?>
+                                </button>
                                 <?php if ($replies): ?>
-                                    <ul class="blog-comment-replies" style="list-style:none;padding:0.75rem 0 0 1.25rem;margin:0;">
+                                    <ul class="blog-comment-replies">
                                         <?php foreach ($replies as $reply): ?>
                                             <li class="blog-comment blog-comment--reply"
-                                                id="comment-<?= (int) $reply->getCommentId() ?>"
-                                                style="margin-bottom:0.75rem;padding:0.5rem 0.75rem;background:#f9f9f9;border-radius:4px;">
+                                                id="comment-<?= (int) $reply->getCommentId() ?>">
                                                 <strong><?= $block->escapeHtml($reply->getAuthorName()) ?></strong>
                                                 <?php if ($reply->getCreationTime()): ?>
                                                     <span class="blog-comment-date">
                                                         · <?= $block->escapeHtml((string) $reply->getCreationTime()) ?>
                                                     </span>
                                                 <?php endif; ?>
-                                                <div class="blog-comment-body" style="margin-top:0.35rem;">
+                                                <div class="blog-comment-body">
                                                     <?= $block->escapeHtml($reply->getContent()) ?>
                                                 </div>
                                             </li>
@@ -269,23 +263,24 @@ $related = $block->getRelatedPosts();
                 <?php endif; ?>
 
                 <form class="blog-comment-form" id="blog-comment-form" method="post"
-                      action="<?= $block->escapeUrl($block->getCommentFormAction()) ?>"
-                      style="margin-top:1.25rem;max-width:480px;">
+                      action="<?= $block->escapeUrl($block->getCommentFormAction()) ?>">
                     <input type="hidden" name="form_key" value="<?= $block->escapeHtmlAttr($block->getFormKeyValue()) ?>"/>
                     <input type="hidden" name="post_id" value="<?= (int) $post->getId() ?>"/>
                     <input type="hidden" name="url_key" value="<?= $block->escapeHtmlAttr((string) $post->getUrlKey()) ?>"/>
                     <input type="hidden" name="parent_id" id="blog_comment_parent_id" value=""/>
-                    <p id="blog-comment-reply-hint" style="display:none;margin-bottom:0.75rem;font-size:0.9em;color:#666;">
+                    <p id="blog-comment-reply-hint" role="status" hidden>
                         <?= $block->escapeHtml(__('Replying to')) ?>
                         <strong id="blog-comment-reply-author"></strong>
-                        · <a href="#blog-comment-form" id="blog-comment-reply-cancel"><?= $block->escapeHtml(__('Cancel reply')) ?></a>
+                        <button type="button" class="action" id="blog-comment-reply-cancel">
+                            <?= $block->escapeHtml(__('Cancel reply')) ?>
+                        </button>
                     </p>
                     <?php if ($block->isSpamProtectionEnabled()): ?>
                         <input type="hidden"
                                name="<?= $block->escapeHtmlAttr($block->getCommentTimestampField()) ?>"
                                value="<?= (int) $block->getCommentFormTimestamp() ?>"/>
                         <?php /* Honeypot: leave empty — hidden from users */ ?>
-                        <div style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
+                        <div class="blog-visually-hidden" aria-hidden="true">
                             <label for="website_url"><?= $block->escapeHtml(__('Website')) ?></label>
                             <input type="text"
                                    id="website_url"
@@ -295,57 +290,26 @@ $related = $block->getRelatedPosts();
                                    autocomplete="off"/>
                         </div>
                     <?php endif; ?>
-                    <div style="margin-bottom:0.75rem;">
-                        <label for="author_name"><?= $block->escapeHtml(__('Name')) ?> *</label><br/>
-                        <input type="text" id="author_name" name="author_name" required="required" maxlength="255" style="width:100%;"/>
+                    <div class="blog-comment-field">
+                        <label for="author_name"><?= $block->escapeHtml(__('Name')) ?> *</label>
+                        <input type="text" id="author_name" name="author_name" required="required" maxlength="255"/>
                     </div>
-                    <div style="margin-bottom:0.75rem;">
-                        <label for="author_email"><?= $block->escapeHtml(__('Email')) ?></label><br/>
-                        <input type="email" id="author_email" name="author_email" maxlength="255" style="width:100%;"/>
+                    <div class="blog-comment-field">
+                        <label for="author_email"><?= $block->escapeHtml(__('Email')) ?></label>
+                        <input type="email" id="author_email" name="author_email" maxlength="255"/>
                     </div>
-                    <div style="margin-bottom:0.75rem;">
-                        <label for="comment_content"><?= $block->escapeHtml(__('Comment')) ?> *</label><br/>
-                        <textarea id="comment_content" name="content" required="required" rows="4" maxlength="5000" style="width:100%;"></textarea>
+                    <div class="blog-comment-field blog-comment-text">
+                        <label for="comment_content"><?= $block->escapeHtml(__('Comment')) ?> *</label>
+                        <textarea id="comment_content" name="content" required="required" rows="4" maxlength="5000"></textarea>
                     </div>
                     <?php if ($recaptchaEnabled): ?>
                         <div class="g-recaptcha"
-                             data-sitekey="<?= $block->escapeHtmlAttr($block->getRecaptchaSiteKey()) ?>"
-                             style="margin-bottom:0.75rem;"></div>
+                             data-sitekey="<?= $block->escapeHtmlAttr($block->getRecaptchaSiteKey()) ?>"></div>
                     <?php endif; ?>
                     <button type="submit" class="action primary">
                         <span><?= $block->escapeHtml(__('Submit comment')) ?></span>
                     </button>
                 </form>
-                <script>
-                (function () {
-                    var parentInput = document.getElementById('blog_comment_parent_id');
-                    var hint = document.getElementById('blog-comment-reply-hint');
-                    var authorEl = document.getElementById('blog-comment-reply-author');
-                    var cancel = document.getElementById('blog-comment-reply-cancel');
-                    function clearReply() {
-                        if (parentInput) { parentInput.value = ''; }
-                        if (hint) { hint.style.display = 'none'; }
-                        if (authorEl) { authorEl.textContent = ''; }
-                    }
-                    document.querySelectorAll('.blog-comment-reply').forEach(function (link) {
-                        link.addEventListener('click', function () {
-                            var pid = link.getAttribute('data-parent-id') || '';
-                            var name = link.getAttribute('data-author') || '';
-                            if (parentInput) { parentInput.value = pid; }
-                            if (authorEl) { authorEl.textContent = name; }
-                            if (hint) { hint.style.display = 'block'; }
-                            var content = document.getElementById('comment_content');
-                            if (content) { content.focus(); }
-                        });
-                    });
-                    if (cancel) {
-                        cancel.addEventListener('click', function (e) {
-                            e.preventDefault();
-                            clearReply();
-                        });
-                    }
-                })();
-                </script>
             </section>
         <?php endif; ?>
     <?php endif; ?>

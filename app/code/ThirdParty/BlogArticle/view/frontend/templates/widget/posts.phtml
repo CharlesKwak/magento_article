@@ -2,15 +2,13 @@
 /** @var \ThirdParty\BlogArticle\Block\Widget\Posts $block */
 $posts = $block->getPosts();
 ?>
-<div class="block block-blogarticle-widget-posts">
-    <div class="block-title">
-        <strong><?= $block->escapeHtml($block->getWidgetTitle()) ?></strong>
-    </div>
+<section class="blogarticle-ui block block-blogarticle-widget-posts blog-rail">
+    <h2 class="block-title blog-rail-title"><?= $block->escapeHtml($block->getWidgetTitle()) ?></h2>
     <div class="block-content">
         <?php if (!$posts || !$posts->getSize()): ?>
             <p><?= $block->escapeHtml(__('No posts found.')) ?></p>
         <?php else: ?>
-            <ul class="blogarticle-widget-post-list">
+            <ul class="blogarticle-widget-post-list blog-rail-list">
                 <?php foreach ($posts as $post): ?>
                     <li>
                         <a href="<?= $block->escapeUrl($block->getPostUrl($post)) ?>">
@@ -26,4 +24,4 @@ $posts = $block->getPosts();
             </p>
         <?php endif; ?>
     </div>
-</div>
+</section>

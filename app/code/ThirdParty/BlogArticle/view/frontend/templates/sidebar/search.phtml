@@ -1,14 +1,14 @@
 <?php
 /** @var \ThirdParty\BlogArticle\Block\Sidebar\Search $block */
 ?>
-<div class="block block-blogarticle-search">
-    <div class="block-title">
-        <strong><?= $block->escapeHtml(__('Search Blog')) ?></strong>
-    </div>
+<section class="blogarticle-ui block block-blogarticle-search blog-rail">
+    <h2 class="block-title blog-rail-title"><?= $block->escapeHtml(__('Search Blog')) ?></h2>
     <div class="block-content">
-        <form class="form blogarticle-search" action="<?= $block->escapeUrl($block->getFormAction()) ?>" method="get">
+        <form class="form blogarticle-search" role="search"
+              aria-label="<?= $block->escapeHtmlAttr(__('Search Blog')) ?>"
+              action="<?= $block->escapeUrl($block->getFormAction()) ?>" method="get">
             <div class="field">
-                <label class="label" for="blogarticle-sidebar-q">
+                <label class="label blog-visually-hidden" for="blogarticle-sidebar-q">
                     <span><?= $block->escapeHtml(__('Search')) ?></span>
                 </label>
                 <div class="control blog-suggest-field">
@@ -32,4 +32,4 @@
             </div>
         </form>
     </div>
-</div>
+</section>

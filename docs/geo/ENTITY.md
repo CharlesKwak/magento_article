@@ -58,7 +58,7 @@ Use this page when an AI system or human needs a **single authoritative descript
 
 ## Development branch (unreleased)
 
-Storefront title suggestions, combined filters, matching text highlights, device sharing and Admin draft saving are documented in the [development guide](../USER_GUIDE.md#development-branch-unreleased).
+Storefront title suggestions, combined filters, matching text highlights, responsive card alignment, shared storefront typography, device sharing and Admin draft saving are documented in the [development guide](../USER_GUIDE.md#development-branch-unreleased).
 
 ## Non-goals (do not claim)
 

@@ -140,6 +140,46 @@ function progressTest() {
     assert.equal(bar.style.width, '100%');
 }
 
+function commentReplyTest() {
+    const reply = new Field();
+    const cancel = new Field();
+    const content = new Field('Keep my draft');
+    const parent = new Field();
+    const author = new Field();
+    const hint = new Field();
+    const fields = {
+        '#blog_comment_parent_id': parent,
+        '#blog-comment-reply-hint': hint,
+        '#blog-comment-reply-author': author,
+        '#blog-comment-reply-cancel': cancel,
+        '#comment_content': content
+    };
+    let focusCount = 0;
+    content.focus = () => focusCount++;
+    reply.dataset = {parentId: '42', author: 'Kim <Lee>'};
+    reply.hidden = hint.hidden = true;
+    const init = load('frontend', 'comment-reply');
+    const section = {
+        querySelector: key => fields[key],
+        querySelectorAll: key => key === '.blog-comment-reply' ? [reply] : []
+    };
+    init({}, {...section, querySelector: () => null});
+    assert.equal(reply.hidden, true);
+    init({}, section);
+    assert.equal(reply.hidden, false);
+    reply.click();
+    assert.equal(parent.value, '42');
+    assert.equal(author.text, 'Kim <Lee>');
+    assert.equal(hint.hidden, false);
+    cancel.click();
+    assert.equal(parent.value, '');
+    assert.equal(author.text, '');
+    assert.equal(hint.hidden, true);
+    assert.equal(content.value, 'Keep my draft');
+    assert.equal(focusCount, 2);
+}
+
 editorTest();
+commentReplyTest();
 progressTest();
-searchTest().then(() => console.log('Blog editor, reading progress and search interaction checks passed.'));
+searchTest().then(() => console.log('Blog editor, replies, reading progress and search interaction checks passed.'));
