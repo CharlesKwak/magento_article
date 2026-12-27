@@ -38,7 +38,7 @@ class AdminThumbnailTocFilesTest extends TestCase
         $this->assertStringContainsString('injectHeadingIdsAndBuildToc', $view);
         $this->assertStringContainsString('slugifyHeading', $view);
 
-        $tpl = file_get_contents($root . '/view/frontend/templates/post/view.phtml');
+        $tpl = file_get_contents($root . '/view/frontend/templates/post/body.phtml');
         $this->assertStringContainsString('getTocItems', $tpl);
         $this->assertStringContainsString('blog-toc', $tpl);
         $this->assertStringContainsString('On this page', $tpl);

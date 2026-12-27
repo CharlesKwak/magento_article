@@ -1,0 +1,57 @@
+<?php
+/** @var \ThirdParty\BlogArticle\Block\Post\View $block */
+$post = $block->getPost();
+$recaptchaEnabled = $block->isRecaptchaEnabled();
+?>
+<?php if ($recaptchaEnabled): ?>
+    <script src="https://www.google.com/recaptcha/api.js" async="async" defer="defer"></script>
+<?php endif; ?>
+
+<form class="blog-comment-form" id="blog-comment-form" method="post"
+      action="<?= $block->escapeUrl($block->getCommentFormAction()) ?>">
+    <input type="hidden" name="form_key" value="<?= $block->escapeHtmlAttr($block->getFormKeyValue()) ?>"/>
+    <input type="hidden" name="post_id" value="<?= (int) $post->getId() ?>"/>
+    <input type="hidden" name="url_key" value="<?= $block->escapeHtmlAttr((string) $post->getUrlKey()) ?>"/>
+    <input type="hidden" name="parent_id" id="blog_comment_parent_id" value=""/>
+    <p id="blog-comment-reply-hint" role="status" hidden>
+        <?= $block->escapeHtml(__('Replying to')) ?>
+        <strong id="blog-comment-reply-author"></strong>
+        <button type="button" class="action" id="blog-comment-reply-cancel">
+            <?= $block->escapeHtml(__('Cancel reply')) ?>
+        </button>
+    </p>
+    <?php if ($block->isSpamProtectionEnabled()): ?>
+        <input type="hidden"
+               name="<?= $block->escapeHtmlAttr($block->getCommentTimestampField()) ?>"
+               value="<?= (int) $block->getCommentFormTimestamp() ?>"/>
+        <?php /* Honeypot: leave empty — hidden from users */ ?>
+        <div class="blog-visually-hidden" aria-hidden="true">
+            <label for="website_url"><?= $block->escapeHtml(__('Website')) ?></label>
+            <input type="text"
+                   id="website_url"
+                   name="<?= $block->escapeHtmlAttr($block->getCommentHoneypotField()) ?>"
+                   value=""
+                   tabindex="-1"
+                   autocomplete="off"/>
+        </div>
+    <?php endif; ?>
+    <div class="blog-comment-field">
+        <label for="author_name"><?= $block->escapeHtml(__('Name')) ?> *</label>
+        <input type="text" id="author_name" name="author_name" required="required" maxlength="255"/>
+    </div>
+    <div class="blog-comment-field">
+        <label for="author_email"><?= $block->escapeHtml(__('Email')) ?></label>
+        <input type="email" id="author_email" name="author_email" maxlength="255"/>
+    </div>
+    <div class="blog-comment-field blog-comment-text">
+        <label for="comment_content"><?= $block->escapeHtml(__('Comment')) ?> *</label>
+        <textarea id="comment_content" name="content" required="required" rows="4" maxlength="5000"></textarea>
+    </div>
+    <?php if ($recaptchaEnabled): ?>
+        <div class="g-recaptcha"
+             data-sitekey="<?= $block->escapeHtmlAttr($block->getRecaptchaSiteKey()) ?>"></div>
+    <?php endif; ?>
+    <button type="submit" class="action primary">
+        <span><?= $block->escapeHtml(__('Submit comment')) ?></span>
+    </button>
+</form>

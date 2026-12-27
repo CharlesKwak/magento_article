@@ -47,7 +47,7 @@ final class StorefrontDesignTest extends TestCase
     {
         $css = $this->styles();
         preg_match_all('/--blog-type-[\w-]+:\s*(\d+)px;/', $css, $type);
-        $this->assertSame([14, 16, 18, 24, 32, 40], array_map('intval', $type[1]));
+        $this->assertSame([14, 16, 18, 24, 36, 56], array_map('intval', $type[1]));
         preg_match_all('/--blog-space-(\d+):\s*(\d+)px;/', $css, $space);
         $this->assertNotEmpty($space[1]);
         foreach ($space[1] as $index => $step) {
@@ -57,23 +57,58 @@ final class StorefrontDesignTest extends TestCase
         $this->assertDoesNotMatchRegularExpression('/(?:margin|padding|gap)[\w-]*:[^;{}]*\d(?:px|rem|em)\b/', $css);
     }
 
-    public function testCurrentSelectionsAndCardMetadataAreLabels(): void
+    public function testLayoutHandlesLoadTheStylesForTheirOwnFeatures(): void
+    {
+        foreach ([
+            'default' => ['-base'],
+            'blog_index_index' => ['', '-search', '-list'],
+            'blog_post_view' => ['', '-search', '-post', '-comments', '-toc', '-progress'],
+        ] as $handle => $suffixes) {
+            $layout = simplexml_load_file(self::ROOT . "layout/$handle.xml");
+            $sources = array_map('strval', $layout->xpath('//head/css/@src'));
+            foreach ($suffixes as $suffix) {
+                $name = "css/blogarticle$suffix.css";
+                $this->assertContains('ThirdParty_BlogArticle::' . $name, $sources, $handle);
+                $this->assertFileExists(self::ROOT . "web/$name");
+            }
+        }
+    }
+
+    public function testListRendersAllSections(): void
     {
         $list = file_get_contents(self::ROOT . 'templates/article.phtml');
-        $this->assertStringContainsString('<span aria-current="true">', $list);
-        $this->assertStringContainsString('<strong aria-current="page">', $list);
-        $this->assertStringContainsString('<span class="blog-tag">', $list);
-        $this->assertStringContainsString('<span class="blog-category">', $list);
-        $this->assertStringContainsString('<a class="blog-read-more" href=', $list);
+        foreach (['search', 'filters', 'cards', 'pager'] as $name) {
+            $this->assertStringContainsString("ThirdParty_BlogArticle::list/{$name}.phtml", $list);
+            $this->assertFileExists(self::ROOT . "templates/list/{$name}.phtml");
+        }
+    }
+
+    public function testCurrentSelectionsAndCardMetadataAreLabels(): void
+    {
+        $filters = file_get_contents(self::ROOT . 'templates/list/filters.phtml');
+        $pager = file_get_contents(self::ROOT . 'templates/list/pager.phtml');
+        $cards = file_get_contents(self::ROOT . 'templates/list/cards.phtml');
+        $this->assertStringContainsString('<span aria-current="true">', $filters);
+        $this->assertStringContainsString('<strong aria-current="page">', $pager);
+        $this->assertStringContainsString('<span class="blog-tag">', $cards);
+        $this->assertStringContainsString('<span class="blog-category">', $cards);
+        $this->assertStringContainsString('<a class="blog-read-more" href=', $cards);
         $this->assertStringContainsString('grid-template-rows: subgrid', $this->styles());
         $this->assertDoesNotMatchRegularExpression(
             '/\.(?:blog-post-summary|blog-meta|blog-tag|blog-rail-count|blog-category):hover/',
             $this->styles()
         );
-        foreach (['article', 'post/view', 'sidebar/search', 'sidebar/archive', 'sidebar/recent',
-            'sidebar/recent_comments', 'sidebar/mostviewed', 'product/related_posts', 'widget/posts'] as $template) {
-            $html = file_get_contents(self::ROOT . 'templates/' . $template . '.phtml');
-            $this->assertStringNotContainsString(' style=', $html, $template);
+    }
+
+    public function testStorefrontTemplatesAvoidInlineStyles(): void
+    {
+        $templates = array_merge(
+            glob(self::ROOT . 'templates/*.phtml'),
+            glob(self::ROOT . 'templates/*/*.phtml')
+        );
+        $this->assertNotEmpty($templates);
+        foreach ($templates as $template) {
+            $this->assertStringNotContainsString(' style=', file_get_contents($template), $template);
         }
     }
 }

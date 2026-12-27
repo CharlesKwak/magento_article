@@ -1,0 +1,77 @@
+<?php
+/** @var \ThirdParty\BlogArticle\Block\Post\View $block */
+$post = $block->getPost();
+$tags = $block->getTags();
+$categoryName = $block->getCategoryName();
+$categoryUrl = $block->getCategoryUrl();
+$date = $post->getPublishedAt() ?: $post->getCreationTime();
+$image = $block->getFeaturedImageUrl();
+?>
+<article class="blog-post">
+    <h1><?= $block->escapeHtml($post->getTitle()) ?></h1>
+    <p class="blog-meta">
+        <?php if ($block->getAuthorName() !== ''): ?>
+            <span class="blog-author">
+                <?php if ($block->getAuthorUrl() !== ''): ?>
+                    <?= $block->escapeHtml(__('By')) ?>
+                    <a href="<?= $block->escapeUrl($block->getAuthorUrl()) ?>">
+                        <?= $block->escapeHtml($block->getAuthorName()) ?>
+                    </a>
+                <?php else: ?>
+                    <?= $block->escapeHtml(__('By %1', $block->getAuthorName())) ?>
+                <?php endif; ?>
+            </span>
+        <?php endif; ?>
+        <?php if ($categoryName !== '' && $categoryUrl !== ''): ?>
+            <a class="blog-category" href="<?= $block->escapeUrl($categoryUrl) ?>">
+                <?= $block->escapeHtml($categoryName) ?>
+            </a>
+        <?php endif; ?>
+        <?php if ($date): ?>
+            <time datetime="<?= $block->escapeHtmlAttr(substr((string) $date, 0, 10)) ?>">
+                <?= $block->escapeHtml($block->formatDate($date, \IntlDateFormatter::MEDIUM)) ?>
+            </time>
+        <?php endif; ?>
+        <span class="blog-reading-time">
+            <?= $block->escapeHtml(__('%1 min read', $block->getReadingMinutes())) ?>
+        </span>
+    </p>
+    <?php if ($tags): ?>
+        <p class="blog-post-tags">
+            <?php foreach ($tags as $tag): ?>
+                <a class="blog-tag" href="<?= $block->escapeUrl($tag['url']) ?>">
+                    #<?= $block->escapeHtml($tag['name']) ?>
+                </a>
+            <?php endforeach; ?>
+        </p>
+    <?php endif; ?>
+    <?php if ($image !== ''): ?>
+        <?php $dims = $block->getFeaturedImageDimensions(); ?>
+        <p class="blog-featured-image">
+            <img src="<?= $block->escapeUrl($image) ?>"
+                 alt="<?= $block->escapeHtmlAttr((string) $post->getTitle()) ?>"
+                 fetchpriority="high" decoding="async"
+                 <?php if (!empty($dims['width'])): ?>width="<?= (int) $dims['width'] ?>"<?php endif; ?>
+                 <?php if (!empty($dims['height'])): ?>height="<?= (int) $dims['height'] ?>"<?php endif; ?>
+            />
+        </p>
+    <?php endif; ?>
+    <?php $tocItems = $block->getTocItems(); ?>
+    <?php if ($tocItems): ?>
+        <nav class="blog-toc" aria-label="<?= $block->escapeHtmlAttr(__('Table of contents')) ?>">
+            <p class="blog-toc__title"><?= $block->escapeHtml(__('On this page')) ?></p>
+            <ol class="blog-toc__list">
+                <?php foreach ($tocItems as $toc): ?>
+                    <li class="blog-toc__item blog-toc__item--h<?= (int) $toc['level'] ?>">
+                        <a href="#<?= $block->escapeHtmlAttr($toc['id']) ?>">
+                            <?= $block->escapeHtml($toc['text']) ?>
+                        </a>
+                    </li>
+                <?php endforeach; ?>
+            </ol>
+        </nav>
+    <?php endif; ?>
+    <div class="content">
+        <?= /* @noEscape */ $block->getPreparedContentHtml() ?>
+    </div>
+</article>

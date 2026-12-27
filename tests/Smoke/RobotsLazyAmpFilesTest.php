@@ -39,9 +39,9 @@ class RobotsLazyAmpFilesTest extends TestCase
         $postSeo = file_get_contents($root . '/view/frontend/templates/post/seo.phtml');
         $this->assertStringContainsString('amphtml', $postSeo);
 
-        $listTpl = file_get_contents($root . '/view/frontend/templates/article.phtml');
+        $listTpl = file_get_contents($root . '/view/frontend/templates/list/cards.phtml');
         $this->assertStringContainsString('loading="lazy"', $listTpl);
-        $postTpl = file_get_contents($root . '/view/frontend/templates/post/view.phtml');
+        $postTpl = file_get_contents($root . '/view/frontend/templates/post/body.phtml');
         $this->assertStringContainsString('fetchpriority="high"', $listTpl);
         $this->assertStringContainsString('fetchpriority="high"', $postTpl);
         $this->assertStringNotContainsString('loading="lazy"', $postTpl);

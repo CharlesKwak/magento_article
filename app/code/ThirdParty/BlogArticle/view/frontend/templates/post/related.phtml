@@ -1,0 +1,34 @@
+<?php
+/** @var \ThirdParty\BlogArticle\Block\Post\View $block */
+$related = $block->getRelatedPosts();
+$relatedProducts = $block->getRelatedProducts();
+?>
+<?php if ($relatedProducts): ?>
+    <section class="blog-related-products">
+        <h2><?= $block->escapeHtml(__('Related products')) ?></h2>
+        <ul class="blog-related-products-list">
+            <?php foreach ($relatedProducts as $product): ?>
+                <li>
+                    <a href="<?= $block->escapeUrl($product['url']) ?>">
+                        <?= $block->escapeHtml($product['name']) ?>
+                    </a>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    </section>
+<?php endif; ?>
+
+<?php if ($related): ?>
+    <section class="blog-related">
+        <h2><?= $block->escapeHtml(__('Related posts')) ?></h2>
+        <ul class="blog-related-list">
+            <?php foreach ($related as $item): ?>
+                <li>
+                    <a href="<?= $block->escapeUrl($block->getPostUrl($item)) ?>">
+                        <?= $block->escapeHtml($item->getTitle()) ?>
+                    </a>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    </section>
+<?php endif; ?>

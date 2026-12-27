@@ -1,0 +1,37 @@
+<?php
+/** @var \ThirdParty\BlogArticle\Block\Post\View $block */
+$post = $block->getPost();
+$share = $block->isPreviewMode() ? [] : $block->getShareLinks();
+?>
+<?php if ($share): ?>
+    <section class="blog-share" aria-label="<?= $block->escapeHtmlAttr(__('Share')) ?>"
+             data-mage-init='{"ThirdParty_BlogArticle/js/post-share":{}}'
+             data-title="<?= $block->escapeHtmlAttr((string) $post->getTitle()) ?>"
+             data-copied="<?= $block->escapeHtmlAttr(__('Copied!')) ?>"
+             data-manual="<?= $block->escapeHtmlAttr(__('Copy the selected link.')) ?>"
+             data-unavailable="<?= $block->escapeHtmlAttr(__('Sharing is unavailable. Copy the selected link instead.')) ?>">
+        <strong><?= $block->escapeHtml(__('Share')) ?></strong>
+        <button type="button" class="action blog-share-native" hidden>
+            <?= $block->escapeHtml(__('Share via device')) ?>
+        </button>
+        <button type="button" class="action" id="blog-copy-link" hidden>
+            <?= $block->escapeHtml(__('Copy link')) ?>
+        </button>
+        <a href="<?= $block->escapeUrl($share['twitter']) ?>" target="_blank" rel="noopener noreferrer">
+            <?= $block->escapeHtml(__('X')) ?>
+        </a>
+        <a href="<?= $block->escapeUrl($share['facebook']) ?>" target="_blank" rel="noopener noreferrer">
+            <?= $block->escapeHtml(__('Facebook')) ?>
+        </a>
+        <a href="<?= $block->escapeUrl($share['linkedin']) ?>" target="_blank" rel="noopener noreferrer">
+            <?= $block->escapeHtml(__('LinkedIn')) ?>
+        </a>
+        <a href="<?= $block->escapeHtmlAttr($share['email']) ?>">
+            <?= $block->escapeHtml(__('Email')) ?>
+        </a>
+        <span class="blog-share-status" role="status" aria-live="polite"></span>
+        <input type="text" class="blog-share-url" readonly hidden
+               aria-label="<?= $block->escapeHtmlAttr(__('Post link')) ?>"
+               value="<?= $block->escapeHtmlAttr($block->getCanonicalUrl()) ?>"/>
+    </section>
+<?php endif; ?>

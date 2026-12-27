@@ -32,7 +32,7 @@ class ListSortPreviewCliFilesTest extends TestCase
         $this->assertStringContainsString('getListSort', $article);
         $this->assertStringContainsString('applySort', $article);
 
-        $tpl = file_get_contents($root . '/view/frontend/templates/article.phtml');
+        $tpl = file_get_contents($root . '/view/frontend/templates/list/search.phtml');
         $this->assertStringContainsString('name="sort"', $tpl);
         $this->assertStringContainsString('most_viewed', $tpl);
 

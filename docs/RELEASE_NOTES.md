@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- The journal layout pairs a large cover with the first story, adapts the remaining cards to one, two or three columns and limits article text to a 720px reading column. Supporting blocks appear below the stories.
+- Storefront templates and CSS are split by feature. Run `php scripts/preview/build.php` in the source repository for English and Korean examples using the module templates and sample content.
+
 - Aligned post cards, filters, sidebar lists and article sections with a six-size type scale and 4px spacing steps. Added layered card and button borders, distinct keyboard focus and contrast tests for the default palette. Current filters and page numbers are labels. Reply buttons appear only when their handler is ready.
 
 - The [CSS Custom Highlight API](https://developer.mozilla.org/en-US/docs/Web/API/CSS_Custom_Highlight_API) marks matching text in result titles, authors and excerpts on supported browsers. No markup is inserted into post content.

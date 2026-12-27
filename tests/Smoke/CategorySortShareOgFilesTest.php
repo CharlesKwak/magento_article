@@ -55,7 +55,7 @@ class CategorySortShareOgFilesTest extends TestCase
         $this->assertStringContainsString('getAuthorUrl()', $view);
         $this->assertStringContainsString('formatOpenGraphDate', $view);
 
-        $tpl = file_get_contents($root . '/view/frontend/templates/post/view.phtml');
+        $tpl = file_get_contents($root . '/view/frontend/templates/post/share.phtml');
         $this->assertStringContainsString('if ($share)', $tpl);
 
         $module = file_get_contents($root . '/etc/module.xml');

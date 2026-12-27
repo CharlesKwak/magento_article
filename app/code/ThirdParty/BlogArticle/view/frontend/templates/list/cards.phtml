@@ -1,0 +1,70 @@
+<?php
+/** @var \ThirdParty\BlogArticle\Block\Article $block */
+$posts = $block->getPosts();
+$searchQuery = $block->getSearchQuery();
+$firstImage = true;
+?>
+<div class="blog-post-grid"
+     <?php if ($searchQuery !== ''): ?>
+         data-blog-query="<?= $block->escapeHtmlAttr($searchQuery) ?>"
+         data-mage-init='{"ThirdParty_BlogArticle/js/search-highlight":{}}'
+     <?php endif; ?>>
+    <?php foreach ($posts as $post): ?>
+        <?php
+        $image = $block->getFeaturedImageUrl($post);
+        $url = $block->getPostUrl($post);
+        $date = $post->getPublishedAt() ?: $post->getCreationTime();
+        $categoryName = $block->getCategoryName($post);
+        ?>
+        <article class="blog-post blog-post-summary">
+            <?php if ($image !== ''): ?>
+                <?php $dims = $block->getFeaturedImageDimensions($post); ?>
+                <a class="blog-featured-image" href="<?= $block->escapeUrl($url) ?>" tabindex="-1" aria-hidden="true">
+                    <img src="<?= $block->escapeUrl($image) ?>" alt="" decoding="async"
+                         <?php if (!empty($dims['width'])): ?>width="<?= (int) $dims['width'] ?>"<?php endif; ?>
+                         <?php if (!empty($dims['height'])): ?>height="<?= (int) $dims['height'] ?>"<?php endif; ?>
+                         <?php if ($firstImage): ?>fetchpriority="high"
+                         <?php elseif ($block->isLazyLoadImagesEnabled()): ?>loading="lazy"
+                         <?php endif; ?>/>
+                </a>
+                <?php $firstImage = false; ?>
+            <?php endif; ?>
+            <p class="blog-meta">
+                <?php if ($categoryName !== ''): ?>
+                    <span class="blog-category"><?= $block->escapeHtml($categoryName) ?></span>
+                <?php endif; ?>
+                <?php if ($date): ?>
+                    <time datetime="<?= $block->escapeHtmlAttr(substr((string) $date, 0, 10)) ?>">
+                        <?= $block->escapeHtml($block->formatDate($date, \IntlDateFormatter::MEDIUM)) ?>
+                    </time>
+                <?php endif; ?>
+            </p>
+            <h2>
+                <a href="<?= $block->escapeUrl($url) ?>">
+                    <?= $block->escapeHtml($post->getTitle()) ?>
+                </a>
+            </h2>
+            <div class="excerpt">
+                <p><?= $block->escapeHtml($block->getExcerpt($post)) ?></p>
+            </div>
+            <?php $tagNames = $block->getTagNames($post); ?>
+            <?php if ($tagNames): ?>
+                <p class="blog-post-tags">
+                    <?php foreach ($tagNames as $tagName): ?>
+                        <span class="blog-tag">#<?= $block->escapeHtml($tagName) ?></span>
+                    <?php endforeach; ?>
+                </p>
+            <?php endif; ?>
+            <footer class="blog-card-footer">
+                <?php if ($post->getAuthor()): ?>
+                    <span class="blog-author"><?= $block->escapeHtml((string) $post->getAuthor()) ?></span>
+                <?php endif; ?>
+                <a class="blog-read-more" href="<?= $block->escapeUrl($url) ?>">
+                    <?= $block->escapeHtml(__('Read more')) ?>
+                    <span class="blog-visually-hidden"><?= $block->escapeHtml($post->getTitle()) ?></span>
+                    <span aria-hidden="true">→</span>
+                </a>
+            </footer>
+        </article>
+    <?php endforeach; ?>
+</div>

@@ -1,0 +1,50 @@
+<?php
+/** @var \ThirdParty\BlogArticle\Block\Article $block */
+$searchQuery = $block->getSearchQuery();
+$filters = $block->getListFilters();
+?>
+<form class="blog-search" method="get" role="search"
+      action="<?= $block->escapeUrl($block->getSearchFormAction()) ?>">
+    <div class="blog-suggest-field">
+        <label for="blog-search-q" class="blog-visually-hidden"><?= $block->escapeHtml(__('Search')) ?></label>
+        <input type="search"
+               id="blog-search-q"
+               name="q"
+               <?php if ($block->isAutocompleteEnabled()): ?>
+                   data-mage-init='{"ThirdParty_BlogArticle/js/search-suggest":{}}'
+                   data-suggest-url="<?= $block->escapeUrl($block->getUrl('blog/search/suggest')) ?>"
+                   data-suggest-label="<?= $block->escapeHtmlAttr(__('Search suggestions')) ?>"
+                   data-suggest-empty="<?= $block->escapeHtmlAttr(__('No matching titles')) ?>"
+               <?php endif; ?>
+               value="<?= $block->escapeHtmlAttr($searchQuery) ?>"
+               placeholder="<?= $block->escapeHtmlAttr(__('Search posts…')) ?>"/>
+    </div>
+    <?php foreach (array_diff_key($filters, ['q' => true, 'sort' => true]) as $key => $value): ?>
+        <input type="hidden" name="<?= $block->escapeHtmlAttr($key) ?>"
+               value="<?= $block->escapeHtmlAttr((string) $value) ?>"/>
+    <?php endforeach; ?>
+    <label for="blog-sort" class="blog-visually-hidden">
+        <span><?= $block->escapeHtml(__('Sort')) ?></span>
+    </label>
+    <select id="blog-sort" name="sort" class="select">
+        <?php
+        $sortOptions = [
+            'newest' => __('Newest first'),
+            'oldest' => __('Oldest first'),
+            'title_asc' => __('Title A–Z'),
+            'title_desc' => __('Title Z–A'),
+            'most_viewed' => __('Most viewed'),
+        ];
+        $currentSort = $block->getListSort();
+        foreach ($sortOptions as $value => $label):
+            ?>
+            <option value="<?= $block->escapeHtmlAttr($value) ?>"
+                <?= $currentSort === $value ? ' selected="selected"' : '' ?>>
+                <?= $block->escapeHtml($label) ?>
+            </option>
+        <?php endforeach; ?>
+    </select>
+    <button type="submit" class="action primary">
+        <span><?= $block->escapeHtml(__('Search')) ?></span>
+    </button>
+</form>

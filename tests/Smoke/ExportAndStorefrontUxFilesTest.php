@@ -62,11 +62,17 @@ class ExportAndStorefrontUxFilesTest extends TestCase
         $article = file_get_contents($root . '/Block/Article.php');
         $this->assertStringContainsString('breadcrumbs', $article);
 
-        $phtml = file_get_contents($root . '/view/frontend/templates/post/view.phtml');
-        $this->assertStringContainsString('blog-share', $phtml);
-        $this->assertStringContainsString('blog-post-nav', $phtml);
-        $this->assertStringContainsString('blog-reading-time', $phtml);
-        $this->assertStringContainsString('blog-copy-link', $phtml);
+        $templates = $root . '/view/frontend/templates/post/';
+        $page = file_get_contents($templates . 'view.phtml');
+        foreach (['body', 'share', 'navigation', 'related', 'comments'] as $name) {
+            $this->assertStringContainsString("ThirdParty_BlogArticle::post/{$name}.phtml", $page);
+            $this->assertFileExists($templates . $name . '.phtml');
+        }
+        $share = file_get_contents($templates . 'share.phtml');
+        $this->assertStringContainsString('blog-share', $share);
+        $this->assertStringContainsString('blog-copy-link', $share);
+        $this->assertStringContainsString('blog-post-nav', file_get_contents($templates . 'navigation.phtml'));
+        $this->assertStringContainsString('blog-reading-time', file_get_contents($templates . 'body.phtml'));
 
         $di = file_get_contents($root . '/etc/di.xml');
         $this->assertStringContainsString('PostExportCommand', $di);

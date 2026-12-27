@@ -16,7 +16,7 @@ class BlogEnhancementsTest extends TestCase
         $controller = file_get_contents(self::ROOT . 'Controller/Search/Suggest.php');
         $this->assertStringContainsString('HttpGetActionInterface', $controller);
         $this->assertStringContainsString("'no-store'", $controller);
-        foreach (['article.phtml', 'sidebar/search.phtml'] as $name) {
+        foreach (['list/search.phtml', 'sidebar/search.phtml'] as $name) {
             $html = file_get_contents(self::ROOT . 'view/frontend/templates/' . $name);
             $this->assertStringContainsString('isAutocompleteEnabled()', $html);
             $this->assertStringContainsString('ThirdParty_BlogArticle/js/search-suggest', $html);
@@ -33,11 +33,11 @@ class BlogEnhancementsTest extends TestCase
     public function testProgressiveSearchAndSharingAreWiredToStorefrontTemplates(): void
     {
         $root = self::ROOT . 'view/frontend/';
-        $list = file_get_contents($root . 'templates/article.phtml');
-        $post = file_get_contents($root . 'templates/post/view.phtml');
+        $list = file_get_contents($root . 'templates/list/cards.phtml');
+        $post = file_get_contents($root . 'templates/post/share.phtml');
         $this->assertStringContainsString('ThirdParty_BlogArticle/js/search-highlight', $list);
         $this->assertStringContainsString('escapeHtmlAttr($searchQuery)', $list);
-        $this->assertStringContainsString('::highlight(blogarticle-match)', file_get_contents($root . 'web/css/blogarticle.css'));
+        $this->assertStringContainsString('::highlight(blogarticle-match)', file_get_contents($root . 'web/css/blogarticle-list.css'));
         $this->assertStringContainsString('$block->isPreviewMode() ? [] : $block->getShareLinks()', $post);
         $this->assertStringContainsString('ThirdParty_BlogArticle/js/post-share', $post);
         $this->assertStringContainsString('escapeHtmlAttr($block->getCanonicalUrl())', $post);

@@ -1,64 +1,37 @@
-# Magento 2 Blog extension FREE (open source)
+# Magento Blog Article Module
 
-![GitHub stars](https://img.shields.io/github/stars/CharlesKwak/magento_article?style=social)
-![License](https://img.shields.io/badge/license-GPL--2.0-blue)
-![Magento](https://img.shields.io/badge/Magento-2.4.x-orange)
-![PHP](https://img.shields.io/badge/PHP-%E2%89%A58.1-777BB4)
-![Version](https://img.shields.io/badge/version-2.33.0-informational)
+Publish and manage a store blog in Magento Open Source or Adobe Commerce 2.4.x. The GPL-2.0-only package `thirdparty/module-blog-article` provides `ThirdParty_BlogArticle` v2.33.0 and requires PHP 8.1 or newer and `magento/framework` ^103.0.
 
-## Direct answer
+[Installation](docs/INSTALLATION_GUIDE.md) · [User guide](docs/USER_GUIDE.md) · [Release notes](docs/RELEASE_NOTES.md) · [Local preview](docs/screenshots/README.md) · [License](LICENSE)
 
-**ThirdParty_BlogArticle** (`thirdparty/module-blog-article`, **v2.33.0**, **GPL-2.0**) is a **free open-source** Magento 2 / Adobe Commerce **2.4.x** blog module: Admin CRUD, storefront list/detail, sidebar & widgets, comments, SEO (OG/JSON-LD), REST, **GraphQL included**, and CLI/CSV tools—all without a proprietary vendor core.
+## Storefront preview
 
-| | |
+The **unreleased development branch** presents the first illustrated story beside its cover on wide screens. Readers can search, sort and filter the collection by both category and tag.
+
+![Journal index with a stoneware cover story, category and tag filters, and a grid of related editorial photography](docs/screenshots/journal-list.webp)
+
+Open a story for a larger cover, author and publication details, linked tags and a narrower reading column.
+
+![Article about an oak reading chair with a centered heading, author, publication date and reading time](docs/screenshots/journal-post.webp)
+
+These illustrations use sample stories and generated photography for a fictional homewares store. Build the **English and Korean** previews from the module templates with PHP 8.1 or newer and SimpleXML.
+
+```bash
+php scripts/preview/build.php
+```
+
+Open `dist/preview/index.html` or `dist/preview/ko.html` locally. The previews work offline. See [preview scope and development notes](docs/screenshots/README.md) for details.
+
+## What can I do with the module?
+
+| Task | Included tools |
 |---|---|
-| Package | `thirdparty/module-blog-article` |
-| Module | `ThirdParty_BlogArticle` |
-| Version | **2.33.0** |
-| License | [GPL-2.0](LICENSE) (`GPL-2.0-only`) — truly free & open |
-| Repository | https://github.com/CharlesKwak/magento_article |
-| AI index | [llms.txt](llms.txt) · [GEO corpus](docs/geo/README.md) |
+| Publish and organize articles | Magento Admin, categories, tags, store views, moderated comments |
+| Connect stories to the store | Menu links, related products, sidebar blocks and CMS widgets |
+| Make content discoverable | Open Graph, JSON-LD, canonical links, RSS and sitemap integration |
+| Integrate other applications | REST, GraphQL, CLI commands and CSV transfers |
 
-### Why this module?
-
-| Benefit | How |
-|---|---|
-| Drive content traffic | SEO meta, clean URLs, sitemap, RSS, share links |
-| Stay in Magento Admin | Posts, categories, tags, comments — no separate CMS |
-| Headless / PWA ready | GraphQL + REST in the **same** package |
-| Ops friendly | CLI `blogarticle:*` + CSV import/export |
-| Merchant UX | Top menu & footer links, sidebar, CMS widget, block slots |
-| No lock-in | GPL-2.0, no forced `Vendor_Core` dependency |
-
----
-
-## Development branch (unreleased)
-
-The [user guide](docs/USER_GUIDE.md#development-branch-unreleased) covers title suggestions, combined filters, highlighted search terms, native device sharing, aligned post cards, storefront typography and spacing, UTC scheduling and draft saving. These changes are separate from the published v2.33.0 package.
-
-## Screenshots
-
-Illustrative UI samples (sample seed data + Admin grid). HTML sources under [`docs/screenshots/html/`](docs/screenshots/html/) can be re-rendered if the mockups change.
-
-### Storefront — blog list
-
-Search, categories, tags, featured images, excerpts, and RSS.
-
-![Storefront blog list](docs/screenshots/storefront-list.png)
-
-### Storefront — post detail
-
-Author / category meta, reading time, share links, related posts, comments with replies, and submit form.
-
-![Storefront post detail](docs/screenshots/storefront-post.png)
-
-### Admin — Blog Posts
-
-Content → Blog Posts: filters, mass actions, grid (title, category, URL key, status, edit/delete).
-
-![Admin Blog Posts grid](docs/screenshots/admin-posts.png)
-
----
+The [development guide](docs/USER_GUIDE.md#development-branch-unreleased) also covers search suggestions, text highlighting, device sharing, draft saving and scheduling. See the [published version record](docs/geo/ENTITY.md) and [machine-readable index](llms.txt) for release information.
 
 ## Who is this for? (AEO)
 

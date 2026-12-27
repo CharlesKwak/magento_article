@@ -16,9 +16,11 @@ For runtime dependencies and SBOM-style inventory, see [DEPENDENCIES_AND_SBOM.md
 
 The list shows a page heading, search and sort controls, filters, a result count and post cards. Choose a linked title, thumbnail or **Read more** to open a post. A card's category, tags and author are labels. The current filter and page number are also labels. Links in article details let readers continue to an author, category or tag when a destination exists.
 
-At a list width of 624px or more, browsers with container queries show two columns. CSS subgrid aligns metadata, titles, excerpts, tags and footers across each row. Other browsers keep the single-column or flexible card layout. The reading view, comments and sidebar use the same type sizes and spacing.
+With container queries, the grid uses one column below 624px, two from 624px and three from 1040px. At 800px or wider, the first post spans the row if it has a cover. Sorting and filtering determine which post comes first. CSS subgrid aligns titles, excerpts and footers within each row. A single column and flexible cards provide a fallback.
 
-The module defines six type sizes (14, 16, 18, 24, 32 and 40px) and eight spacing steps (4, 8, 12, 16, 24, 32, 48 and 64px) in `view/frontend/web/css/blogarticle-base.css`. Cards use a static double edge. Buttons have an inset stroke, a lower edge and a pressed state. Links and controls show keyboard focus. Reply buttons appear after the reply handler loads.
+On standard blog pages the optional sidebar blocks follow the stories. A post cover can span up to 1120px. Text and comments use a centered column up to 720px wide. Reading mode still removes the sidebar blocks. The [local preview guide](screenshots/README.md) explains how to view English and Korean examples.
+
+The module defines six type sizes (14, 16, 18, 24, 36 and 56px) and eight spacing steps (4, 8, 12, 16, 24, 32, 48 and 64px) in `view/frontend/web/css/blogarticle-base.css`. Cards use a static double edge. Buttons have an inset stroke, a lower edge and a pressed state. Links and controls show keyboard focus. Reply buttons appear after the reply handler loads.
 
 The palette test checks the module's text, field borders, selected suggestions and highlighted matches against a minimum contrast ratio of 4.5 to 1. When customizing the theme, check the rendered storefront again, including any rich text, images and third-party widgets.
 

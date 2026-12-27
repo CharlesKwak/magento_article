@@ -1,0 +1,57 @@
+<?php
+/** @var \ThirdParty\BlogArticle\Block\Article $block */
+$searchQuery = $block->getSearchQuery();
+$filters = $block->getListFilters();
+$categoryId = $block->getCategoryIdFilter();
+$tagId = $block->getTagIdFilter();
+$filterGroups = [
+    ['blog-categories', __('Categories:'), $block->getActiveCategories(), $categoryId, false],
+    ['blog-tags', __('Tags:'), $block->getActiveTags(), $tagId, true],
+];
+?>
+<div class="blog-filters">
+    <?php foreach ($filterGroups as [$class, $label, $options, $selectedId, $isTag]): ?>
+        <?php
+        if (!count($options)) {
+            continue;
+        }
+        ?>
+        <nav class="<?= $block->escapeHtmlAttr($class) ?>" aria-label="<?= $block->escapeHtmlAttr($label) ?>">
+            <strong><?= $block->escapeHtml($label) ?></strong>
+            <div class="blog-filter-options">
+                <?php if (!$selectedId): ?>
+                    <span aria-current="true"><?= $block->escapeHtml(__('All')) ?></span>
+                <?php else: ?>
+                    <a href="<?= $block->escapeUrl($isTag ? $block->getTagFilterUrl('') : $block->getCategoryFilterUrl('')) ?>">
+                        <?= $block->escapeHtml(__('All')) ?>
+                    </a>
+                <?php endif; ?>
+                <?php foreach ($options as $option): ?>
+                    <?php
+                    $name = ($isTag ? '#' : '') . $option->getName();
+                    $key = (string) $option->getUrlKey();
+                    ?>
+                    <?php if ($selectedId === (int) $option->getId()): ?>
+                        <span aria-current="true"><?= $block->escapeHtml($name) ?></span>
+                    <?php else: ?>
+                        <a href="<?= $block->escapeUrl($isTag ? $block->getTagFilterUrl($key) : $block->getCategoryFilterUrl($key)) ?>">
+                            <?= $block->escapeHtml($name) ?>
+                        </a>
+                    <?php endif; ?>
+                <?php endforeach; ?>
+            </div>
+        </nav>
+    <?php endforeach; ?>
+</div>
+<div class="blog-results">
+    <p class="blog-search-summary">
+        <?= $block->escapeHtml($searchQuery !== ''
+            ? __('Results for “%1” (%2)', $searchQuery, $block->getTotalCount())
+            : __('Posts (%1)', $block->getTotalCount())) ?>
+    </p>
+    <?php if ($filters): ?>
+        <a href="<?= $block->escapeUrl($block->getSearchFormAction()) ?>">
+            <?= $block->escapeHtml(__('Clear all filters')) ?>
+        </a>
+    <?php endif; ?>
+</div>

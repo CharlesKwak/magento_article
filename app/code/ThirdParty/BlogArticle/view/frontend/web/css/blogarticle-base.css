@@ -1,24 +1,26 @@
 /* Shared by blog pages, CMS widgets and related posts on product pages. */
 .blogarticle-page,
 .blogarticle-ui {
-    --blog-ink: #172e40;
-    --blog-text: #30485a;
-    --blog-muted: #506474;
-    --blog-accent: #115e75;
-    --blog-hover: #073e52;
-    --blog-control: #526777;
-    --blog-paper: #ffffff;
-    --blog-surface: #eff6f7;
-    --blog-line: #c7d5db;
+    --blog-ink: #262d1d;
+    --blog-text: #383c33;
+    --blog-muted: #565c50;
+    --blog-accent: #374929;
+    --blog-hover: #161f10;
+    --blog-control: #565f4d;
+    --blog-paper: #faf9f9;
+    --blog-surface: #efeee8;
+    --blog-line: #cacbc2;
     --blog-mark: #ffdf86;
     --blog-error: #92233a;
 
+    --blog-serif: Georgia, "Times New Roman", "Batang", serif;
+    --blog-sans: Arial, "Malgun Gothic", sans-serif;
     --blog-type-xs: 14px;
     --blog-type-sm: 16px;
     --blog-type-md: 18px;
     --blog-type-lg: 24px;
-    --blog-type-xl: 32px;
-    --blog-type-2xl: 40px;
+    --blog-type-xl: 36px;
+    --blog-type-2xl: 56px;
 
     --blog-space-1: 4px;
     --blog-space-2: 8px;
@@ -35,6 +37,7 @@
     min-width: 0;
     color: var(--blog-text);
     background-color: var(--blog-paper);
+    font-family: var(--blog-sans);
     font-size: var(--blog-type-sm);
     line-height: 24px;
     overflow-wrap: anywhere;
@@ -47,7 +50,8 @@
 .blogarticle-ui :is(h1, h2, h3, h4, h5, h6) {
     margin: 0;
     color: var(--blog-ink);
-    font-weight: 700;
+    font-family: var(--blog-serif);
+    font-weight: 400;
     text-wrap: balance;
     word-break: keep-all;
 }
@@ -87,9 +91,9 @@
     border: 0;
     box-shadow: inset 0 -2px var(--blog-ink);
     color: var(--blog-ink);
-    font-size: var(--blog-type-md);
-    line-height: 28px;
-    font-weight: 700;
+    font-size: var(--blog-type-lg);
+    line-height: 32px;
+    font-weight: 400;
 }
 
 .blogarticle-ui.blog-rail .blog-rail-list {

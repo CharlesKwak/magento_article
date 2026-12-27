@@ -27,7 +27,7 @@ class FpcGridLazyContentFilesTest extends TestCase
         $this->assertStringContainsString('loading="lazy"', $view);
         $this->assertStringContainsString("'img'", $view);
 
-        $tpl = file_get_contents($root . '/view/frontend/templates/post/view.phtml');
+        $tpl = file_get_contents($root . '/view/frontend/templates/post/body.phtml');
         $this->assertStringContainsString('getPreparedContentHtml', $tpl);
 
         $composer = file_get_contents(dirname(__DIR__, 2) . '/composer.json');

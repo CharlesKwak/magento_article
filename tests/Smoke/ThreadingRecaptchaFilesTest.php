@@ -85,10 +85,15 @@ class ThreadingRecaptchaFilesTest extends TestCase
         $this->assertStringContainsString('getReplyComments', $view);
         $this->assertStringContainsString('isRecaptchaEnabled', $view);
 
-        $phtml = file_get_contents($root . '/view/frontend/templates/post/view.phtml');
-        $this->assertStringContainsString('parent_id', $phtml);
-        $this->assertStringContainsString('g-recaptcha', $phtml);
-        $this->assertStringContainsString('blog-comment-reply', $phtml);
+        $comments = file_get_contents($root . '/view/frontend/templates/post/comments.phtml');
+        $this->assertStringContainsString('blog-comment-reply', $comments);
+        $this->assertStringContainsString('ThirdParty_BlogArticle/js/comment-reply', $comments);
+        $this->assertStringContainsString('ThirdParty_BlogArticle::post/comment_form.phtml', $comments);
+        $form = file_get_contents($root . '/view/frontend/templates/post/comment_form.phtml');
+        $this->assertStringContainsString('parent_id', $form);
+        $this->assertStringContainsString('g-recaptcha', $form);
+        $this->assertStringContainsString('getFormKeyValue()', $form);
+        $this->assertStringContainsString('getCommentHoneypotField()', $form);
 
         $listing = file_get_contents($root . '/view/adminhtml/ui_component/blogarticle_comment_listing.xml');
         $this->assertStringContainsString('parent_id', $listing);

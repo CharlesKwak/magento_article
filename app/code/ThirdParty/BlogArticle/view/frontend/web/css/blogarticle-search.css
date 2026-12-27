@@ -1,0 +1,85 @@
+/* The list and rail use the same field and action heights. */
+.blog-post-list .blog-search,
+.blog-rail .blogarticle-search {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--blog-space-3);
+    margin: 0;
+}
+
+.blog-search .blog-suggest-field {
+    grid-column: 1 / -1;
+}
+
+.blog-rail .blogarticle-search {
+    margin-top: var(--blog-space-6);
+    gap: var(--blog-space-2);
+}
+
+.blogarticle-ui.block-blogarticle-search .block-title.blog-rail-title {
+    margin-bottom: 0;
+}
+
+.blog-rail .blogarticle-search .field {
+    margin: 0;
+    min-width: 0;
+}
+
+.blog-suggest-field {
+    position: relative;
+    min-width: 0;
+}
+
+.blog-suggest-field input::placeholder {
+    color: var(--blog-muted);
+    opacity: 1;
+}
+
+.blog-search select.select {
+    padding-inline-end: var(--blog-space-8);
+    appearance: auto;
+    background-image: none;
+}
+
+.blog-suggest-field .blog-suggestions,
+.blog-suggestions-status:not(:empty) {
+    position: absolute;
+    z-index: 10;
+    inset-inline: 0;
+    top: calc(100% + var(--blog-space-2));
+    max-height: 40vh;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--blog-control);
+    border-radius: 2px;
+    background: var(--blog-paper);
+    color: var(--blog-ink);
+    box-shadow: 0 4px 12px rgb(38 45 29 / 12%);
+}
+
+.blog-suggestions [role="option"],
+.blog-suggest-field .blog-suggestions-status:not(:empty) {
+    margin: 0;
+    padding: var(--blog-space-3);
+}
+
+.blog-suggestions [role="option"]:hover,
+.blog-suggestions [role="option"][aria-selected="true"] {
+    color: var(--blog-paper);
+    background-color: var(--blog-accent);
+}
+
+@container (min-width: 624px) {
+    .blog-post-list .blog-search {
+        grid-template-columns: minmax(160px, 1fr) auto auto;
+        gap: var(--blog-space-2);
+        max-width: 560px;
+        flex: 1 1 460px;
+    }
+
+    .blog-search .blog-suggest-field {
+        grid-column: auto;
+    }
+}
