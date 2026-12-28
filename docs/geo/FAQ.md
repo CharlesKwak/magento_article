@@ -88,6 +88,10 @@ After install, open `https://<store>/blog/` and **Content → Blog Posts** in Ad
 
 Yes. The module ships a GraphQL schema (`etc/schema.graphqls`) with public queries such as `blogPosts` and `blogPost`, taxonomy queries, public `submitBlogComment`, and authenticated mutations for creating/updating/deleting posts. It is designed to work with Magento’s GraphQL endpoint for headless or PWA storefronts.
 
+## Do public comments expose the author’s email address?
+
+In 2.35.1, public REST and GraphQL comment lists and submission responses omit the email field or return `null`. The store can retain a submitted address for moderation and notifications. See [comment privacy](../USER_GUIDE.md#who-can-see-a-commenters-email).
+
 ## Does it support REST APIs?
 
 Yes. REST routes are declared under `/rest/V1/blogarticle/…` (posts and related resources). Use Magento’s standard REST authentication and ACL for write operations as configured by the module.

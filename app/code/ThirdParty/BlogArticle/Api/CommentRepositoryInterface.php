@@ -17,7 +17,7 @@ interface CommentRepositoryInterface
     public function getById($commentId);
 
     /**
-     * Approved comments for a post (public).
+     * Approved public comments without author email addresses.
      *
      * @param int $postId
      * @param int $page Page number (1-based). 0 or less = all (legacy default).
@@ -57,7 +57,7 @@ interface CommentRepositoryInterface
     public function getListTotalCount($status = 'all', $postId = null);
 
     /**
-     * Submit a new comment (storefront). May require moderation.
+     * Submit a comment for moderation or publication. The response omits the author email.
      *
      * @param \ThirdParty\BlogArticle\Api\Data\CommentInterface $comment
      * @return \ThirdParty\BlogArticle\Api\Data\CommentInterface

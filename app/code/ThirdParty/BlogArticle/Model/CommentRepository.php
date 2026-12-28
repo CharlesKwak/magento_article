@@ -44,7 +44,7 @@ class CommentRepository implements CommentRepositoryInterface
         if (!$model->getId()) {
             throw new NoSuchEntityException(__('Comment with ID "%1" does not exist.', $commentId));
         }
-        return $this->toDataModel($model);
+        return $this->toModerationDataModel($model);
     }
 
     public function getListByPostId($postId, $page = 0, $pageSize = 50)
@@ -56,7 +56,7 @@ class CommentRepository implements CommentRepositoryInterface
         $this->applyPagination($collection, $page, $pageSize);
         $items = [];
         foreach ($collection as $comment) {
-            $items[] = $this->toDataModel($comment);
+            $items[] = $this->toPublicDataModel($comment);
         }
         return $items;
     }
@@ -76,7 +76,7 @@ class CommentRepository implements CommentRepositoryInterface
         $this->applyPagination($collection, $page, $pageSize);
         $items = [];
         foreach ($collection as $comment) {
-            $items[] = $this->toDataModel($comment);
+            $items[] = $this->toModerationDataModel($comment);
         }
         return $items;
     }
@@ -184,9 +184,8 @@ class CommentRepository implements CommentRepositoryInterface
             throw new CouldNotSaveException(__('Could not save comment: %1', $e->getMessage()), $e);
         }
 
-        $data = $this->toDataModel($model);
-        $this->notifier->notify($data);
-        return $data;
+        $this->notifier->notify($this->toModerationDataModel($model));
+        return $this->toPublicDataModel($model);
     }
 
     public function save(CommentInterface $comment)
@@ -221,7 +220,7 @@ class CommentRepository implements CommentRepositoryInterface
         } catch (\Exception $e) {
             throw new CouldNotSaveException(__('Could not save comment: %1', $e->getMessage()), $e);
         }
-        return $this->toDataModel($model);
+        return $this->toModerationDataModel($model);
     }
 
     public function deleteById($commentId)
@@ -253,10 +252,29 @@ class CommentRepository implements CommentRepositoryInterface
         }
         $model->setIsApproved(1);
         $model->save();
-        return $this->toDataModel($model);
+        return $this->toModerationDataModel($model);
     }
 
-    private function toDataModel(Comment $comment): CommentInterface
+    /**
+     * Include the contact address only for moderation and internal notifications.
+     *
+     * @param Comment $comment
+     * @return CommentInterface
+     */
+    private function toModerationDataModel(Comment $comment): CommentInterface
+    {
+        $data = $this->toPublicDataModel($comment);
+        $data->setAuthorEmail($comment->getAuthorEmail() ? (string) $comment->getAuthorEmail() : null);
+        return $data;
+    }
+
+    /**
+     * Build the public response without copying the stored contact address.
+     *
+     * @param Comment $comment
+     * @return CommentInterface
+     */
+    private function toPublicDataModel(Comment $comment): CommentInterface
     {
         /** @var CommentInterface $data */
         $data = $this->dataFactory->create();
@@ -264,7 +282,6 @@ class CommentRepository implements CommentRepositoryInterface
         $data->setPostId((int) $comment->getPostId());
         $data->setParentId($comment->getParentId() ? (int) $comment->getParentId() : null);
         $data->setAuthorName((string) $comment->getAuthorName());
-        $data->setAuthorEmail($comment->getAuthorEmail() ? (string) $comment->getAuthorEmail() : null);
         $data->setContent((string) $comment->getContent());
         $data->setIsApproved((int) $comment->getIsApproved());
         $data->setCreationTime((string) $comment->getCreationTime());

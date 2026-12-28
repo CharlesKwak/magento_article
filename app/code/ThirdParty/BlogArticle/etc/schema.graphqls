@@ -35,7 +35,7 @@ type BlogComment {
     post_id: Int
     parent_id: Int
     author_name: String
-    author_email: String
+    author_email: String @doc(description: "Null for public comment lists and submissions. Available for authorized moderation.")
     content: String
     is_approved: Int
     creation_time: String

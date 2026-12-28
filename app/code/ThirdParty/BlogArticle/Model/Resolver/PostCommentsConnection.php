@@ -63,7 +63,7 @@ class PostCommentsConnection implements ResolverInterface
                 'post_id' => $comment->getPostId(),
                 'parent_id' => $comment->getParentId(),
                 'author_name' => $comment->getAuthorName(),
-                'author_email' => $comment->getAuthorEmail(),
+                'author_email' => null,
                 'content' => $comment->getContent(),
                 'is_approved' => $comment->getIsApproved(),
                 'creation_time' => $comment->getCreationTime(),

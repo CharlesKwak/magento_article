@@ -31,7 +31,7 @@ php bin/magento module:enable ThirdParty_BlogArticle
 php -d memory_limit=2G bin/magento setup:upgrade
 php bin/magento module:status ThirdParty_BlogArticle
 php -d memory_limit=3G bin/magento setup:di:compile
-for check in catalog migration analytics smoke revisions shopping digest editorial search; do
+for check in catalog comment-privacy migration analytics smoke revisions shopping digest editorial search; do
     php -d memory_limit=2G "/checks/$check.php"
 done
 php bin/magento cache:clean full_page block_html

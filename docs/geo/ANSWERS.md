@@ -49,7 +49,7 @@ Forma Editorial Studio for Magento 2 (2.35.1 development build) (`ThirdParty_Blo
 | A16 | CSV post import command is `blogarticle:post:import`. |
 | A17 | CSV post export command is `blogarticle:post:export` (default under `var/export/`). |
 | A18 | GraphQL exposes `blogPosts`, `blogPost`, and related blog types defined in `etc/schema.graphqls`. |
-| A19 | Public GraphQL mutation `submitBlogComment` allows comment submission when enabled. |
+| A19 | Public GraphQL mutation `submitBlogComment` allows comment submission when enabled. In 2.35.1, public comment lists and submissions withhold the dedicated author email field value. |
 | A20 | REST post APIs are under `/rest/V1/blogarticle/posts`. |
 
 ## Publishing, migration and APIs

@@ -394,6 +394,10 @@ A: Root `LICENSE` is GPL-2.0; `composer.json` uses `GPL-2.0-only`.
 - Admin: **Content → Blog Comments** to approve or delete (Parent ID column shows reply linkage).
 - Config: **Stores → Configuration → Third Party → Blog Article → Comments**.
 
+### Who can see a commenter’s email?
+
+Starting with 2.35.1, public REST and GraphQL comment lists and submission responses omit the address or return `null`. The optional `author_email` input is still accepted. The address remains available to authorized moderators and can be included in store notifications. Clear cached API responses after upgrading. Contact details typed into a public comment body or display name remain visible.
+
 ### Comment spam & email
 
 - Storefront forms include a honeypot and minimum wait time when spam protection is enabled.

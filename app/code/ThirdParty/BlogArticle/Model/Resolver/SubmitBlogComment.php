@@ -72,7 +72,7 @@ class SubmitBlogComment implements ResolverInterface
             'post_id' => $saved->getPostId(),
             'parent_id' => $saved->getParentId(),
             'author_name' => $saved->getAuthorName(),
-            'author_email' => $saved->getAuthorEmail(),
+            'author_email' => null,
             'content' => $saved->getContent(),
             'is_approved' => $saved->getIsApproved(),
             'creation_time' => $saved->getCreationTime(),

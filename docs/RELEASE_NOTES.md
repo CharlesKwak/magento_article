@@ -6,6 +6,10 @@
 
 `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · GPL-2.0-only · Magento Open Source or Adobe Commerce 2.4.8+ within 2.4.x · `magento/framework` ^103.0.8
 
+### Comment privacy
+
+Public REST and GraphQL comment lists and submission responses no longer include the author's email address. GraphQL keeps the nullable `author_email` field and returns `null` in public responses. REST consumers must accept an absent or null value. Authorized moderation and configured notification emails retain access. Purge any cached public comment responses when upgrading.
+
 ### Phase 12 · Compatibility and packaging
 
 - The module-root ZIP passed [Docker integration tests](../tests/magento/README.md) on Magento Open Source 2.4.8-p5 with PHP 8.3 or 8.4 and Magento Open Source 2.4.9 with PHP 8.5. Verify results for the specific commit and test Adobe Commerce separately.
