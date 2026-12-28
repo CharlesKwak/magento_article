@@ -108,6 +108,12 @@ define(['jquery', 'mage/cookies'], function ($) {
                 }
             });
         });
+        // Selection requests always need a post ID for validation. Consent is a separate decision.
+        document.addEventListener('blog:selection-credit', function (event) {
+            if (event.detail && event.detail.post === data.post && allowed(data)) {
+                event.detail.allowed = true;
+            }
+        });
         document.addEventListener('visibilitychange', observe);
         $(document).on('user:allowed:save:cookie blog:analytics-consent', observe);
         observe();

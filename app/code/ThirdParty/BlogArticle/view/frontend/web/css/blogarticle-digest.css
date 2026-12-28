@@ -1,0 +1,55 @@
+.blog-digest {
+    box-sizing: border-box;
+    max-width: 720px;
+    margin: var(--blog-space-8) auto;
+    padding: var(--blog-space-6);
+    color: var(--blog-text);
+    background: var(--blog-surface);
+    font: var(--blog-type-sm)/1.5 var(--blog-sans);
+}
+.blog-digest :is(h1, h2) {
+    margin: 0 0 var(--blog-space-4);
+    font: var(--blog-type-lg)/1.3 var(--blog-serif);
+}
+.blog-digest form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: var(--blog-space-4);
+    margin: 0;
+}
+.blog-digest :is(select, input[type=email]) {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    margin-top: var(--blog-space-1);
+    border: 1px solid var(--blog-control);
+    color: inherit;
+    font: inherit;
+    background-color: #fff;
+}
+.blog-digest-consent {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: baseline;
+    gap: var(--blog-space-2);
+    cursor: pointer;
+}
+.blog-digest button {
+    justify-self: start;
+    min-height: 44px;
+    padding: var(--blog-space-2) var(--blog-space-4);
+    background: var(--blog-accent);
+    border: 1px solid var(--blog-ink);
+    box-shadow: inset 0 0 0 1px var(--blog-paper), 0 2px var(--blog-ink);
+    font: inherit;
+    cursor: pointer;
+    color: #fff;
+}
+.blog-digest button:is(:focus-visible, :hover) {
+    background: var(--blog-hover);
+    color: #fff;
+}
+.blog-digest button:active {
+    transform: translateY(2px);
+    box-shadow: inset 0 0 0 1px var(--blog-paper);
+}

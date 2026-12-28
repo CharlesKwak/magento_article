@@ -1,4 +1,4 @@
-define(['ThirdParty_BlogArticle/js/studio/studio-core', 'mage/translate'], function (Core, $t) {
+define(['ThirdParty_BlogArticle/js/studio/studio-core', 'mage/translate', 'ThirdParty_BlogArticle/js/studio/library'], function (Core, $t, Library) {
     'use strict';
 
     var AGENT_DESCRIPTIONS = {
@@ -1917,10 +1917,14 @@ define(['ThirdParty_BlogArticle/js/studio/studio-core', 'mage/translate'], funct
                     draftBtn.click();
                     return;
                 }
-                var activeField = getFormField('is_active');
-                if (activeField) {
-                    activeField.value = '0';
+                // Published posts cannot be made into drafts by turning off the live record.
+                var revisionBtn = document.querySelector('button[name="revision_from_editor"]');
+                if (revisionBtn && !revisionBtn.disabled && typeof revisionBtn.click === 'function') {
+                    revisionBtn.click();
+                } else {
+                    setAgentStatus($t('No revision access for this post. The live post has not changed.'));
                 }
+                return;
             }
             if (typeof form.requestSubmit === 'function') {
                 form.requestSubmit();
@@ -2250,6 +2254,19 @@ define(['ThirdParty_BlogArticle/js/studio/studio-core', 'mage/translate'], funct
             window.addEventListener('keydown', function (ev) {
                 if (ev.key === 'Escape') {
                     closeModals();
+                }
+            });
+        }
+
+        var library = q('[data-library]');
+        if (library && Library && cfg.endpoints && cfg.endpoints.patterns) {
+            Library.mount(library, {
+                url: sameOriginUrl(cfg.endpoints.patterns), formKey: getFormKey,
+                state: function () {return state;}, store: resolveActiveStoreId, field: getFormField,
+                edit: function (blocks) {
+                    state.blocks = blocks;
+                    state.ui.selectedBlockId = blocks.length ? blocks[blocks.length - 1].id : '';
+                    onBlocksMutated();
                 }
             });
         }

@@ -23,7 +23,7 @@ php bin/magento module:enable ThirdParty_BlogArticle
 php -d memory_limit=2G bin/magento setup:upgrade
 php bin/magento module:status ThirdParty_BlogArticle
 php -d memory_limit=3G bin/magento setup:di:compile
-for check in catalog migration analytics smoke; do
+for check in catalog migration analytics smoke revisions shopping digest editorial search; do
     php -d memory_limit=2G "/checks/$check.php"
 done
 php bin/magento cache:clean full_page block_html
@@ -36,3 +36,15 @@ for attempt in {1..30}; do
 done
 kill -0 "$server"
 php /checks/http.php
+# Reuse the native query registered in the first request. Restore defaults for repeat runs.
+reset_search() {
+    kill "$server" 2>/dev/null || true
+    php bin/magento config:set blogarticle/discovery_search/enabled 0
+    php bin/magento config:set blogarticle/analytics/enabled 0
+    php bin/magento cache:clean config layout full_page block_html
+}
+trap reset_search EXIT
+php bin/magento config:set blogarticle/discovery_search/enabled 1
+php bin/magento config:set blogarticle/analytics/enabled 1
+php bin/magento cache:clean config layout full_page block_html
+php /checks/http.php --guide-search

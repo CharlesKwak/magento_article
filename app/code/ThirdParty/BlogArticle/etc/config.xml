@@ -84,6 +84,16 @@
             <media>
                 <max_upload_kb>2048</max_upload_kb>
             </media>
+            <digest>
+                <enabled>0</enabled>
+            </digest>
+            <shopping>
+                <compare>1</compare>
+                <substitutes>0</substitutes>
+                <extras>0</extras>
+                <selection>1</selection>
+            </shopping>
+            <discovery_search><enabled>0</enabled></discovery_search>
         </blogarticle>
     </default>
 </config>

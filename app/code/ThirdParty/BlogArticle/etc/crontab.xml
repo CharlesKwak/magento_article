@@ -7,5 +7,14 @@
              method="execute">
             <schedule>*/5 * * * *</schedule>
         </job>
+        <job name="blogarticle_publish_revisions" instance="ThirdParty\BlogArticle\Cron\PublishRevisions" method="execute">
+            <schedule>* * * * *</schedule>
+        </job>
+        <job name="blogarticle_weekly_digest" instance="ThirdParty\BlogArticle\Cron\SendWeeklyDigest" method="execute">
+            <schedule>*/15 * * * *</schedule>
+        </job>
+        <job name="blogarticle_purge_search_counts" instance="ThirdParty\BlogArticle\Model\Analytics\SearchActivity" method="purge">
+            <schedule>15 1 * * *</schedule>
+        </job>
     </group>
 </config>

@@ -1,0 +1,21 @@
+<?php
+/** @var \ThirdParty\BlogArticle\Block\Adminhtml\Revision $block */
+$hash = $block->editorHash();
+if ($hash === '') {
+    return;
+}
+$postId = (int) $block->getRequest()->getParam('post_id');
+?>
+<div class="admin__fieldset-wrapper-content">
+    <input type="hidden" form="blogarticle-post-form" name="base_hash" value="<?= $block->escapeHtmlAttr($hash) ?>">
+    <button type="submit" class="action-secondary" name="revision_from_editor" value="1"
+            form="blogarticle-post-form" formaction="<?= $block->escapeUrl($block->getUrl('blogarticle/revision/draft')) ?>">
+        <?= $block->escapeHtml(__('Save revision for review')) ?>
+    </button>
+    <a href="<?= $block->escapeUrl($block->getUrl('blogarticle/revision/index', ['post_id' => $postId])) ?>">
+        <?= $block->escapeHtml(__('Revision history')) ?>
+    </a>
+    <p class="admin__field-note">
+        <?= $block->escapeHtml(__('Revisions keep the live URL, store and publication date. Save Post still publishes directly.')) ?>
+    </p>
+</div>

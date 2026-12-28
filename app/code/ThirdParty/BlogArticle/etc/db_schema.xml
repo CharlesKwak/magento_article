@@ -151,4 +151,89 @@
             <column name="post_id"/>
         </constraint>
     </table>
+    <table name="thirdparty_blogarticle_pattern" resource="default" engine="innodb" comment="Store view editorial patterns">
+        <column xsi:type="int" name="pattern_id" unsigned="true" nullable="false" identity="true" comment="Pattern ID"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Owning article scope"/>
+        <column xsi:type="varchar" name="label" length="100" nullable="false" comment="Pattern label"/>
+        <column xsi:type="int" name="version" unsigned="true" nullable="false" default="1" comment="Pattern revision"/>
+        <column xsi:type="mediumtext" name="blocks_json" nullable="false" comment="Normalized block list"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="pattern_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="BLOGARTICLE_PATTERN_SCOPE_LABEL">
+            <column name="store_id"/>
+            <column name="label"/>
+        </constraint>
+    </table>
+    <table name="thirdparty_blogarticle_search_daily" resource="default" engine="innodb" comment="Consented catalog search activity by native query">
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store view"/>
+        <column xsi:type="date" name="event_day" nullable="false" comment="UTC day"/>
+        <column xsi:type="int" name="query_id" unsigned="true" nullable="false" comment="Magento search query ID"/>
+        <column xsi:type="int" name="views" unsigned="true" nullable="false" default="0" comment="Result views"/>
+        <column xsi:type="int" name="empty_views" unsigned="true" nullable="false" default="0" comment="Views without products"/>
+        <column xsi:type="int" name="clicks" unsigned="true" nullable="false" default="0" comment="Views with a tracked product or guide click"/>
+        <column xsi:type="int" name="guides" unsigned="true" nullable="false" default="0" comment="Views with a guide click"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="store_id"/>
+            <column name="event_day"/>
+            <column name="query_id"/>
+        </constraint>
+    </table>
+    <table name="thirdparty_blogarticle_digest" resource="default" engine="innodb" comment="Store and topic digest consent">
+        <column xsi:type="varchar" name="subscription_key" nullable="false" length="64" comment="Scoped address fingerprint"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store ID"/>
+        <column xsi:type="int" name="category_id" unsigned="true" nullable="false" comment="Topic ID"/>
+        <column xsi:type="text" name="contact" nullable="false" comment="Encrypted email and unsubscribe token"/>
+        <column xsi:type="varchar" name="confirm_hash" nullable="true" length="64" comment="One time confirmation token hash"/>
+        <column xsi:type="varchar" name="remove_hash" nullable="false" length="64" comment="Unsubscribe token hash"/>
+        <column xsi:type="int" name="requested_at" unsigned="true" nullable="false" comment="Consent request time UTC"/>
+        <column xsi:type="int" name="confirmed_at" unsigned="true" nullable="false" default="0" comment="Confirmation time UTC"/>
+        <column xsi:type="int" name="claimed_week" unsigned="true" nullable="false" default="0" comment="Last claimed UTC week boundary"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="subscription_key"/>
+        </constraint>
+        <index referenceId="THIRDPARTY_BLOGARTICLE_DIGEST_CONFIRM" indexType="btree">
+            <column name="confirm_hash"/>
+        </index>
+        <index referenceId="THIRDPARTY_BLOGARTICLE_DIGEST_REMOVE" indexType="btree">
+            <column name="remove_hash"/>
+        </index>
+        <index referenceId="THIRDPARTY_BLOGARTICLE_DIGEST_DUE" indexType="btree">
+            <column name="store_id"/>
+            <column name="claimed_week"/>
+        </index>
+    </table>
+    <table name="thirdparty_blogarticle_digest_limit" resource="default" engine="innodb" comment="Short lived digest request limits">
+        <column xsi:type="varchar" name="bucket_key" nullable="false" length="64" comment="Hourly sender or recipient fingerprint"/>
+        <column xsi:type="int" name="expires" unsigned="true" nullable="false" comment="Expiry time UTC"/>
+        <column xsi:type="int" name="attempts" unsigned="true" nullable="false" default="1" comment="Attempts in this hour"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="bucket_key"/>
+        </constraint>
+    </table>
+    <table name="thirdparty_blogarticle_revision" resource="default" engine="innodb" comment="Editorial revisions">
+        <column xsi:type="int" name="revision_id" unsigned="true" nullable="false" identity="true" comment="Revision ID"/>
+        <column xsi:type="int" name="post_id" unsigned="true" nullable="false" comment="Post ID"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Original store ID or zero for all stores"/>
+        <column xsi:type="int" name="author_id" unsigned="true" nullable="false" comment="Editor ID"/>
+        <column xsi:type="int" name="reviewer_id" unsigned="true" nullable="true" comment="Reviewer ID"/>
+        <column xsi:type="varchar" name="status" nullable="false" length="16" comment="Revision status"/>
+        <column xsi:type="varchar" name="base_hash" nullable="false" length="64" comment="Original state fingerprint"/>
+        <column xsi:type="mediumtext" name="snapshot_json" nullable="false" comment="Revision fields and relationships"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" on_update="false" default="CURRENT_TIMESTAMP" comment="Creation time UTC"/>
+        <column xsi:type="timestamp" name="publish_at" nullable="true" on_update="false" comment="Scheduled time UTC"/>
+        <column xsi:type="timestamp" name="published_at" nullable="true" on_update="false" comment="Published time UTC"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="revision_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="BLOGARTICLE_REVISION_POST_FK" table="thirdparty_blogarticle_revision" column="post_id" referenceTable="thirdparty_blogarticle_post" referenceColumn="post_id" onDelete="CASCADE"/>
+        <index referenceId="BLOGARTICLE_REVISION_HISTORY" indexType="btree">
+            <column name="post_id"/>
+            <column name="revision_id"/>
+        </index>
+        <index referenceId="BLOGARTICLE_REVISION_DUE" indexType="btree">
+            <column name="status"/>
+            <column name="publish_at"/>
+        </index>
+    </table>
 </schema>

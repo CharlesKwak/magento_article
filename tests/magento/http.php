@@ -30,6 +30,17 @@ $fetch = static function ($path, $post = null, $status = 200) use ($curl, $check
     $check($actual === $status, 'HTTP ' . $actual . ' on ' . strtok($path, '?'));
     return $result;
 };
+$results = $fetch('catalogsearch/result/?q=Guide');
+if (($argv[1] ?? '') === '--guide-search') {
+    $check(str_contains($results, 'data-guide-results') && str_contains($results, 'Blog Test Guide'),
+        'Opt-in buying guide missing from catalog search');
+    $check(str_contains($results, 'js/guide-search') && preg_match('/data-query="[1-9][0-9]*"/', $results),
+        'Missing native query identifier after a repeat search');
+    echo "Opt-in buying guides on the Magento catalog search page passed.\n";
+    exit;
+}
+$check(!str_contains($results, 'data-guide-results') && !str_contains($results, 'js/guide-search'),
+    'Guide discovery or tracking enabled by default');
 $list = $fetch('blog/');
 $check(str_contains($list, 'Blog Test Guide') && str_contains($list, 'application/feed+json'), 'List and alternate feed');
 $article = $fetch('blog/blog-test-guide');
@@ -71,4 +82,10 @@ unset($fields['blog_post_id']);
 $fetch($path, $fields, 302);
 $cart = $fetch('checkout/cart/');
 $check(str_contains($cart, 'Blog QA Simple'), 'Magento did not add the article product to the guest cart');
+$selection = ['form_key' => $fields['form_key'], 'post_id' => $id, 'product_id' => $fields['product'],
+    'source_id' => $fields['product'], 'role' => 'primary'];
+$add = static fn (array $values) => json_decode($fetch('blog/shopping/add/', $values), true, 16, JSON_THROW_ON_ERROR);
+$check(($add($selection)['added'] ?? null) === true, 'Valid multi-add choice failed');
+$selection['role'] = 'extras';
+$check(($add($selection)['added'] ?? null) === false, 'Unrelated multi-add choice accepted');
 echo "Storefront list, product card, discovery endpoints, preview exclusion and guest cart passed.\n";

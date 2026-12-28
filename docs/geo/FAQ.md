@@ -2,11 +2,27 @@
 
 ## What is Forma Editorial Studio for Magento 2?
 
-Forma Editorial Studio for Magento 2 v2.35.0 (`ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`) adds a single-screen 4-stage × 4-agent BYOK AI editorial studio, bidirectional MCP server/client support, blog posts, catalog-linked buying guides, categories, tags and moderated comments to Magento Open Source or Adobe Commerce 2.4.x. It requires PHP ≥ 8.4 and a compatible Magento host with `magento/framework` ^103.0.
+Forma Editorial Studio for Magento 2 (2.35.0 development) (`ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`) adds a single-screen 4-stage × 4-agent BYOK AI editorial studio, bidirectional MCP server/client support, blog posts, catalog-linked buying guides, categories, tags and moderated comments to Magento Open Source or Adobe Commerce 2.4.8+ in the 2.4.x line. It requires PHP ≥ 8.4 and a compatible Magento host with `magento/framework` ^103.0.
+
+## Can editors revise a live article without taking it offline?
+
+Yes. [Save a revision](../REVISIONS.md), review changes and approve immediate or scheduled publication. A reviewer can approve their own work. Restrict direct post access if approval is required.
+
+## Can I reuse a guide layout?
+
+Yes. [Studio patterns](../PATTERNS_AND_INSIGHTS.md) can be copied or inserted as a linked block. Select the linked articles that should receive a revision draft. Each article requires its own review. If the live HTML has diverged from its wireframe, reconcile the two before proposing an update.
+
+## How do I find underperforming guides?
+
+[Article insights](../PATTERNS_AND_INSIGHTS.md) compare product activity across two periods. With search discovery enabled and analytics consent, repeated unresolved queries can inform a new brief. Search Console exports are compared separately in the browser and cannot attribute an order to a specific search query.
+
+## Can readers subscribe to just one category?
+
+Yes, when the store enables the [weekly digest](../DIGEST.md). Readers confirm their address and chosen topic by email. Each message links to an unsubscribe page.
 
 ## Can readers shop from buying guides?
 
-`ThirdParty_BlogArticle` supports [product cards and comparison](../COMMERCE_GUIDES.md) inside a guide. Eligible simple products support direct cart actions. Products with required choices link to their product pages.
+`ThirdParty_BlogArticle` supports [product cards and comparison](../SHOPPING.md) inside a guide. Eligible simple products support direct cart actions. Products with required choices link to their product pages.
 
 ## How can I identify buying guides that need updates?
 
@@ -46,11 +62,11 @@ Yes. It is licensed under **GPL-2.0-only**. You can use, study, modify, and redi
 
 ## Which Magento versions are supported?
 
-The module targets **Magento Open Source and Adobe Commerce 2.4.x** with a host installation providing `magento/framework` **^103.0**. PHP must be **8.4 or newer** (Magento 2.4.8+ officially supports PHP 8.4). Always match the PHP version allowed by your exact Magento patch release.
+The module targets **Magento Open Source and Adobe Commerce 2.4.8+ in the 2.4.x line** with a host installation providing `magento/framework` **^103.0**. PHP must be **8.4 or newer** (Magento 2.4.8+ officially supports PHP 8.4). Always match the PHP version allowed by your exact Magento patch release.
 
 ## How do I install ThirdParty_BlogArticle?
 
-Copy only the module directory into `app/code/ThirdParty/BlogArticle` in your Magento root or install `thirdparty/module-blog-article` 2.35.0 using the [GitHub VCS instructions](../PACKAGIST.md). Run the following commands from the Magento root.
+Copy only `app/code/ThirdParty/BlogArticle/` from the `develop` checkout into the corresponding Magento directory or use the [GitHub VCS development instructions](../../README.md#installation). Run the following commands from the Magento root.
 
 ```bash
 php bin/magento module:enable ThirdParty_BlogArticle

@@ -5,18 +5,26 @@
     <head>
         <css src="ThirdParty_BlogArticle::css/editorial.css"/>
         <css src="ThirdParty_BlogArticle::css/studio.css"/>
+        <css src="ThirdParty_BlogArticle::css/patterns.css"/>
     </head>
     <body>
         <referenceContainer name="content">
             <block class="ThirdParty\BlogArticle\Block\Adminhtml\Studio"
                    name="blogarticle.studio"
                    before="blogarticle.post.edit"
-                   template="ThirdParty_BlogArticle::studio/workspace.phtml"/>
+                   template="ThirdParty_BlogArticle::studio/workspace.phtml">
+                <block class="Magento\Backend\Block\Template" name="blogarticle.patterns" as="patterns"
+                       template="ThirdParty_BlogArticle::studio/library.phtml"/>
+            </block>
             <block class="ThirdParty\BlogArticle\Block\Adminhtml\Post\Edit"
                    name="blogarticle.post.edit"
                    template="ThirdParty_BlogArticle::post/edit.phtml"/>
             <block class="ThirdParty\BlogArticle\Block\Adminhtml\Assistant" name="blogarticle.assistant"
                    after="blogarticle.post.edit" template="ThirdParty_BlogArticle::assistant.phtml"/>
+            <block class="ThirdParty\BlogArticle\Block\Adminhtml\Revision"
+                   name="blogarticle.revision.save"
+                   before="blogarticle.studio"
+                   template="ThirdParty_BlogArticle::revision/save.phtml"/>
         </referenceContainer>
     </body>
 </page>

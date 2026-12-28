@@ -5,21 +5,56 @@ namespace ThirdParty\BlogArticle\Block\Post;
 
 use Magento\Catalog\Block\Product\AbstractProduct;
 use Magento\Catalog\Model\Product;
-use Magento\Catalog\Model\Product\Type;
+use Magento\Catalog\Block\Product\Context;
+use Magento\Framework\DataObject\IdentityInterface;
+use ThirdParty\BlogArticle\Model\Catalog\GuideComparison;
+use ThirdParty\BlogArticle\Model\Catalog\GuideOffers;
 use Magento\Catalog\Pricing\Price\FinalPrice;
 use Magento\Framework\Pricing\Render;
 
 /** Use catalog rendering so tax, currency, customer group and price rules stay in Magento. */
-class Products extends AbstractProduct
+class Products extends AbstractProduct implements IdentityInterface
 {
+    private array $candidateIds = [];
+
+    public function __construct(
+        Context $context,
+        private GuideComparison $comparison,
+        private GuideOffers $offers,
+        array $data = []
+    ) {
+        parent::__construct($context, $data);
+    }
+
+    public function getGuide(array $items, bool $preview): array
+    {
+        $guide = ['rows' => [], 'matches' => [], 'offers' => [], 'selection' => false];
+        $store = (int) $this->_storeManager->getStore()->getId();
+        $products = array_column($items, 'product', 'id');
+        try {
+            $guide = array_replace($guide, $this->comparison->describe(array_keys($products), $store));
+        } catch (\Throwable $e) {
+            $this->_logger->warning('Guide attributes unavailable', ['exception' => $e]);
+        }
+        try {
+            $links = $this->offers->resolve($products, $store);
+            $this->candidateIds = $links['ids'];
+            $guide['offers'] = $links['offers'];
+            $guide['selection'] = !$preview && $this->offers->enabled('selection', $store);
+        } catch (\Throwable $e) {
+            $this->_logger->warning('Guide offers unavailable', ['exception' => $e]);
+        }
+        return $guide;
+    }
+
+    public function getIdentities(): array
+    {
+        return array_map(static fn (int $id): string => Product::CACHE_TAG . '_' . $id, $this->candidateIds);
+    }
+
     public function canAddDirectly(Product $product): bool
     {
-        return !$this->getParentBlock()->isPreviewMode()
-            && $product->getTypeId() === Type::TYPE_SIMPLE
-            && !$product->getHasOptions()
-            && !$product->getRequiredOptions()
-            && $product->isSaleable()
-            && $product->getTypeInstance()->isPossibleBuyFromList($product);
+        return !$this->getParentBlock()->isPreviewMode() && GuideOffers::direct($product);
     }
 
     public function getCardPrice(Product $product, bool $comparison = false): string

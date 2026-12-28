@@ -43,6 +43,11 @@ function mount(cookies = accepted, changes = {}, navigator = {}) {
     init({}, {dataset: {website: '7', restricted: '1', layer: '1', post: '42', endpoint, ...changes}});
     return {
         calls, events, document, layer: window.dataLayer,
+        selection(post = '42') {
+            const detail = {post, allowed: false};
+            events['blog:selection-credit']?.({detail});
+            return detail.allowed;
+        },
         submit() {
             const field = {disabled: true, value: '42'};
             events.submit?.({target: {querySelector: () => field, matches: () => true}});
@@ -64,6 +69,7 @@ for (const test of [
     assert.equal(test.calls.length, 0);
     assert.equal(test.layer.length, 0);
     assert.equal(test.submit(), false);
+    assert.equal(test.selection(), false);
 }
 
 const explicit = mount({form_key: 'test', blog_analytics_consent: '{"7":1}'}, {restricted: '0', layer: '0'});
@@ -73,6 +79,8 @@ assert.equal(explicit.layer.length, 0);
 
 const test = mount();
 assert.equal(test.submit(), true);
+assert.equal(test.selection(), true);
+assert.equal(test.selection('999'), false);
 test.show(0.49);
 test.click(false);
 assert.equal(test.calls.length, 0);

@@ -133,5 +133,86 @@
         "constraint": {
             "PRIMARY": true
         }
+    },
+    "thirdparty_blogarticle_pattern": {
+        "column": {
+            "pattern_id": true,
+            "store_id": true,
+            "label": true,
+            "version": true,
+            "blocks_json": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "BLOGARTICLE_PATTERN_SCOPE_LABEL": true
+        }
+    },
+    "thirdparty_blogarticle_search_daily": {
+        "column": {
+            "store_id": true,
+            "event_day": true,
+            "query_id": true,
+            "views": true,
+            "empty_views": true,
+            "clicks": true,
+            "guides": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "thirdparty_blogarticle_digest": {
+        "column": {
+            "subscription_key": true,
+            "store_id": true,
+            "category_id": true,
+            "contact": true,
+            "confirm_hash": true,
+            "remove_hash": true,
+            "requested_at": true,
+            "confirmed_at": true,
+            "claimed_week": true
+        },
+        "index": {
+            "THIRDPARTY_BLOGARTICLE_DIGEST_CONFIRM": true,
+            "THIRDPARTY_BLOGARTICLE_DIGEST_REMOVE": true,
+            "THIRDPARTY_BLOGARTICLE_DIGEST_DUE": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "thirdparty_blogarticle_digest_limit": {
+        "column": {
+            "bucket_key": true,
+            "expires": true,
+            "attempts": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "thirdparty_blogarticle_revision": {
+        "column": {
+            "revision_id": true,
+            "post_id": true,
+            "store_id": true,
+            "author_id": true,
+            "reviewer_id": true,
+            "status": true,
+            "base_hash": true,
+            "snapshot_json": true,
+            "created_at": true,
+            "publish_at": true,
+            "published_at": true
+        },
+        "index": {
+            "BLOGARTICLE_REVISION_HISTORY": true,
+            "BLOGARTICLE_REVISION_DUE": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "BLOGARTICLE_REVISION_POST_FK": true
+        }
     }
 }

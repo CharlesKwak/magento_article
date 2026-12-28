@@ -2,20 +2,32 @@
 
 # Forma Editorial Studio for Magento 2
 
-**Forma Editorial Studio for Magento 2** (**v2.35.0**, module `ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`) is an open-source commerce blog, buying-guide engine, and **BYOK AI multi-agent editorial studio** with **bidirectional MCP** support for Magento Open Source and Adobe Commerce 2.4.8+ (2.4.x).
+**Forma Editorial Studio for Magento 2** (2.35.0 development) lets editors build buying guides, review changes without interrupting a live article and see where shoppers need more help. Readers can compare products, choose items for their cart and follow a topic by email.
 
-Work in a single-screen 4-stage (`Brief · Sitemap · Wireframe · Design`) × 4-agent (`Strategist · MD · Copywriter · Designer`) workspace alongside the Classic Magento editor, bring your own LLM API token (OpenAI, Anthropic, Gemini, or OpenAI-Compatible), connect external MCP clients or tools directly to Magento Core, and publish fast shoppable buying guides with the Forma storefront design.
+The [v2.34.0 tag](https://github.com/forma-editorial/magento-editorial-studio/tree/v2.34.0) preserves the previous release. This development branch targets Magento Open Source and Adobe Commerce 2.4.8+ in the 2.4.x line. The four-stage editor works without an API key. Merchants can connect their own AI providers and MCP tools.
 
 [![CI/CD](https://github.com/forma-editorial/magento-editorial-studio/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/forma-editorial/magento-editorial-studio/actions/workflows/ci.yml)
-**[v2.35.0](https://github.com/forma-editorial/magento-editorial-studio/releases/tag/v2.35.0)** · `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · PHP ≥ 8.4 · `magento/framework` ^103.0 · [GPL-2.0-only](LICENSE)
+**[2.35.0 development](https://github.com/forma-editorial/magento-editorial-studio/tree/develop)** · `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · PHP ≥ 8.4 · `magento/framework` ^103.0 · [GPL-2.0-only](LICENSE)
 
 [AI Studio](#single-screen-4-stage--4-agent-ai-studio) · [BYOK Tokens](#customer-supplied-byok-tokens) · [MCP Integration](#bidirectional-mcp-connections) · [Storefront Preview](#storefront-preview) · [Installation](#installation) · [Upgrade](#upgrading-to-2350) · [Testing](#development-and-testing)
 
 ---
 
+## From a draft to a returning reader
+
+| Task | Where to start |
+|---|---|
+| Change a published guide | [Compare, approve, schedule or restore a revision](docs/REVISIONS.md) while keeping its public URL. |
+| Reuse a successful layout | [Insert a template or linked block](docs/PATTERNS_AND_INSIGHTS.md) and propose updates as separate drafts for selected articles. |
+| Help shoppers choose | [Compare public attributes, show differences and add selected items](docs/SHOPPING.md). Review catalog links before enabling alternatives and accessories. |
+| Find the next article to improve | [Review product trends, unresolved searches and Search Console exports](docs/PATTERNS_AND_INSIGHTS.md). CSV comparisons run in the browser. |
+| Invite readers back | [Enable weekly topic email](docs/DIGEST.md) with a separate confirmation and unsubscribe link per store and category. |
+
+Catalog search suggestions for guides, commerce analytics and the weekly digest default to off. Public attribute comparison and selected-item cart controls default to on.
+
 ## Architecture overview
 
-Everything runs natively inside Magento 2 Core with **zero external SaaS dependency**. AI agents, inbound HTTP MCP, outbound external MCP servers, and commerce analytics all start **disabled by default** and require explicit merchant opt-in.
+The module runs inside Magento. External AI calls, the inbound HTTP MCP endpoint and outbound MCP connections require explicit configuration.
 
 ```mermaid
 flowchart LR
@@ -185,18 +197,14 @@ Choose **one** installation method on a staging store first and run Magento comm
 ```bash
 cd "$MAGENTO_ROOT"
 composer config repositories.blogarticle vcs https://github.com/forma-editorial/magento-editorial-studio
-composer require thirdparty/module-blog-article:2.35.0
+composer require thirdparty/module-blog-article:dev-develop
 ```
 
-Commit the host project's `composer.lock` to reproduce the tested build. See [Composer setup](docs/PACKAGIST.md).
+Review the source commit in the host project's `composer.lock` and keep the lockfile for reproducible builds.
 
-### Option B — Release ZIP download
+### Option B — Copy the module
 
-| Download | Use |
-|---|---|
-| [app/code ZIP](https://github.com/forma-editorial/magento-editorial-studio/releases/download/v2.35.0/thirdparty-blog-article-2.35.0.zip) | Extract outside Magento root; copy only `app/code/ThirdParty/BlogArticle` into the matching Magento directory. |
-| [Module-root ZIP](https://github.com/forma-editorial/magento-editorial-studio/releases/download/v2.35.0/thirdparty-blog-article-module-2.35.0.zip) | For tooling that expects `registration.php` and module `composer.json` at the archive root. |
-| [SHA256SUMS](https://github.com/forma-editorial/magento-editorial-studio/releases/download/v2.35.0/SHA256SUMS) | Verify integrity with `sha256sum -c SHA256SUMS`. |
+Check out the [develop branch](https://github.com/forma-editorial/magento-editorial-studio/tree/develop) outside your Magento root. Copy only `app/code/ThirdParty/BlogArticle/` to the matching directory. Keep Magento's root `composer.json` intact. Use one installation method per store.
 
 ### Enable and verify
 
@@ -213,12 +221,10 @@ An empty fresh installation seeds two disabled draft examples. Manage articles a
 
 ### Upgrading to 2.35.0
 
-The Magento module name (`ThirdParty_BlogArticle`), PHP namespace (`ThirdParty\BlogArticle\`), Composer package (`thirdparty/module-blog-article`), REST routes, GraphQL schema, and existing tables remain **100% backward-compatible**.
-
-1. Verify your host runs **PHP ≥ 8.4** (officially supported by Magento 2.4.8+).
-2. Back up database, media and code, update the package, and run `php bin/magento setup:upgrade` to create the `thirdparty_blogarticle_studio_state` sidecar table.
-3. Run `setup:di:compile`, deploy static assets for your active locales, and clean caches.
-4. Review Admin role permissions (`ThirdParty_BlogArticle::posts`, `::assistant`, `::mcp`, `::config`).
+1. Verify PHP ≥ 8.4 and the supported environment for your Magento patch. Back up code, configuration, media and database on staging.
+2. Update the module and run `php bin/magento setup:upgrade` for Studio state, revisions, patterns, daily search counts, subscriptions and rate limits.
+3. Compile DI, redeploy assets for active locales and clean caches. Check Magento cron for scheduled revisions and email. Test outgoing mail with a staging sink.
+4. Review role permissions. **Save Post** can still publish directly. Give revision-only contributors the revision editor and catalog permissions and withhold direct write access.
 
 [Installation & upgrade guide](docs/INSTALLATION_GUIDE.md) · [Release notes](docs/RELEASE_NOTES.md)
 

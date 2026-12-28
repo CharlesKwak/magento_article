@@ -1,0 +1,25 @@
+.forma-library {
+    background: #f6f7f2;
+    border: 1px solid #c6cebc;
+    border-radius: 8px;
+    color: #263322;
+    margin: 0 0 16px;
+    padding: 12px 16px;
+}
+.forma-library summary { cursor: pointer; font-weight: 600; }
+.forma-library summary:focus-visible { outline: 2px solid #31543e; outline-offset: 4px; }
+.forma-library__row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.forma-library__row :is(select, input) {
+    background-color: #fff;
+    border: 1px solid #83937b;
+    border-radius: 4px;
+    color: #263322;
+    max-width: 100%;
+    min-height: 36px;
+    padding: 4px 12px;
+}
+.forma-library [data-lib="preview"] {
+    white-space: pre-line; max-height: 13rem; overflow: auto; overflow-wrap: anywhere;
+}
+.forma-library [data-lib="uses"] a { display: inline-block; padding: 4px; text-decoration: underline; }
+.forma-library p { margin: 8px 0; }

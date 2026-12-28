@@ -33,6 +33,8 @@ class CatalogSnapshot
             ->addAttributeToSelect(['name', 'status', 'visibility', 'price'])
             ->addWebsiteNamesToResult();
         $this->stock->addStockDataToCollection($collection, false);
+        // The frontend inventory plugin must not add a second stock_status_index join.
+        $collection->setFlag('has_stock_status_filter', true);
         $catalog = [];
         foreach ($ids as $id) {
             $catalog[$id] = ['id' => (int) $id, 'problem' => 'missing'];

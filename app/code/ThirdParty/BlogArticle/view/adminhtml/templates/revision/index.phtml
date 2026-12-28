@@ -1,0 +1,188 @@
+<?php
+/** @var \ThirdParty\BlogArticle\Block\Adminhtml\Revision $block */
+$data = $block->pageData();
+$postId = $data['postId'];
+$id = $data['id'];
+$page = $data['page'];
+$route = 'blogarticle/revision/index';
+?>
+<section class="forma-revisions">
+    <form class="revision-controls" method="get" action="<?= $block->escapeUrl($block->getUrl($route)) ?>">
+        <label>
+            <?= $block->escapeHtml(__('Published post ID')) ?>
+            <input type="number" min="1" required name="post_id" class="admin__control-text"
+                   value="<?= $postId ?: '' ?>">
+        </label>
+        <button type="submit" class="action-secondary"><?= $block->escapeHtml(__('Open live article')) ?></button>
+        <a href="<?= $block->escapeUrl($block->getUrl($route)) ?>"><?= $block->escapeHtml(__('All revisions')) ?></a>
+    </form>
+    <?php if (!empty($data['error'])): ?>
+        <p class="message message-error"><?= $block->escapeHtml($data['error']) ?></p>
+    <?php elseif (isset($data['live'])): ?>
+        <?php
+        $live = $data['live'];
+        $draft = $data['draft'];
+        $row = $data['row'];
+        $status = $row['status'] ?? null;
+        $stale = $id && $row['base_hash'] !== $live['hash'];
+        ?>
+        <h2><?= $block->escapeHtml($live['fields']['title']) ?></h2>
+        <p>
+            <?= $block->escapeHtml(__('Store %1', $live['scope']['store_id'] ?: __('All views'))) ?>
+            · <?= $block->escapeHtml($live['scope']['url_key']) ?>
+            <?php if ($id): ?>
+                · <?= $block->escapeHtml(__('Revision #%1', $id)) ?>
+                · <?= $block->escapeHtml($status) ?>
+            <?php endif; ?>
+        </p>
+
+        <?php if ($id): ?>
+            <?php if ($stale): ?>
+                <p class="message message-warning">
+                    <?= $block->escapeHtml(__('The live post changed. Check each difference before creating a fresh draft.')) ?>
+                </p>
+            <?php endif; ?>
+            <h3><?= $block->escapeHtml(__('Changes from the live article')) ?></h3>
+            <?php if (!$data['diff']): ?>
+                <p><?= $block->escapeHtml(__('No editorial changes.')) ?></p>
+            <?php else: ?>
+                <table class="data-grid revision-diff">
+                    <thead>
+                    <tr>
+                        <th><?= $block->escapeHtml(__('Field')) ?></th>
+                        <th><?= $block->escapeHtml(__('Live')) ?></th>
+                        <th><?= $block->escapeHtml(__('Revision')) ?></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <?php foreach ($data['diff'] as $field => $pair): ?>
+                        <tr>
+                            <td><?= $block->escapeHtml($field) ?></td>
+                            <?php foreach ($pair as $value): ?>
+                                <td><pre><?= $block->escapeHtml($block->renderValue($value)) ?></pre></td>
+                            <?php endforeach; ?>
+                        </tr>
+                    <?php endforeach; ?>
+                    </tbody>
+                </table>
+            <?php endif; ?>
+            <p><?= $block->escapeHtml(__('Live SKUs')) ?> · <?= $block->escapeHtml($block->productTokens($live)) ?></p>
+            <p><?= $block->escapeHtml(__('Revision SKUs')) ?> · <?= $block->escapeHtml($block->productTokens($draft)) ?></p>
+            <?php if ($draft['product_ids']): ?>
+                <details>
+                    <summary><?= $block->escapeHtml(__('Review guest prices and availability by store ID')) ?></summary>
+                    <pre><?= $block->escapeHtml($block->renderValue($draft['catalog'])) ?></pre>
+                </details>
+            <?php endif; ?>
+
+            <?php if ($block->canApprove() && in_array($status, ['draft', 'scheduled'], true)): ?>
+                <form class="revision-controls" method="post"
+                      action="<?= $block->escapeUrl($block->getUrl('blogarticle/revision/decision')) ?>">
+                    <input type="hidden" name="form_key" value="<?= $block->escapeHtmlAttr($block->getFormKey()) ?>">
+                    <input type="hidden" name="post_id" value="<?= $postId ?>">
+                    <input type="hidden" name="revision_id" value="<?= $id ?>">
+                    <?php if ($status === 'draft' && !$stale): ?>
+                        <label>
+                            <?= $block->escapeHtml(__('Publish at (UTC) · blank publishes now')) ?>
+                            <input type="datetime-local" name="publish_at" class="admin__control-text">
+                        </label>
+                        <button type="submit" name="decision" value="approve" class="action-primary">
+                            <?= $block->escapeHtml(__('Approve and publish or schedule')) ?>
+                        </button>
+                    <?php endif; ?>
+                    <button type="submit" formnovalidate name="decision" value="cancel" class="action-secondary">
+                        <?= $block->escapeHtml(__('Cancel revision')) ?>
+                    </button>
+                </form>
+            <?php endif; ?>
+        <?php endif; ?>
+
+        <details <?= !$id ? 'open' : '' ?>>
+            <summary>
+                <?= $block->escapeHtml($id ? __('Edit or restore as a new draft') : __('Create a revision')) ?>
+            </summary>
+            <form method="post" class="revision-draft"
+                  action="<?= $block->escapeUrl($block->getUrl('blogarticle/revision/draft')) ?>">
+                <input type="hidden" name="form_key" value="<?= $block->escapeHtmlAttr($block->getFormKey()) ?>">
+                <input type="hidden" name="post_id" value="<?= $postId ?>">
+                <input type="hidden" name="source_revision" value="<?= $id ?>">
+                <input type="hidden" name="base_hash" value="<?= $block->escapeHtmlAttr($live['hash']) ?>">
+                <?php foreach ([
+                    'title' => __('Title'), 'author' => __('Author'), 'content' => __('Article HTML'),
+                    'excerpt' => __('Excerpt'), 'featured_image' => __('Featured image path'),
+                    'meta_title' => __('Meta title'), 'meta_description' => __('Meta description'),
+                    'meta_robots' => __('Meta robots')
+                ] as $field => $label): ?>
+                    <label class="<?= $field === 'content' ? 'revision-body' : '' ?>">
+                        <?= $block->escapeHtml($label) ?>
+                        <textarea class="admin__control-textarea" name="<?= $block->escapeHtmlAttr($field) ?>"
+                                  rows="<?= $field === 'content' ? '12' : '2' ?>"
+                                  <?= in_array($field, ['title', 'content'], true) ? 'required' : '' ?>><?= $block->escapeHtml((string) $draft['fields'][$field]) ?></textarea>
+                    </label>
+                <?php endforeach; ?>
+                <label>
+                    <?= $block->escapeHtml(__('Category ID')) ?>
+                    <input class="admin__control-text" type="number" min="1" name="category_id"
+                           value="<?= (int) $draft['category_id'] ?: '' ?>">
+                </label>
+                <label>
+                    <?= $block->escapeHtml(__('Tag IDs, separated by commas')) ?>
+                    <input class="admin__control-text" name="tag_ids"
+                           value="<?= $block->escapeHtmlAttr(implode(', ', $draft['tag_ids'])) ?>">
+                </label>
+                <label>
+                    <?= $block->escapeHtml(__('Product SKUs or IDs')) ?>
+                    <input class="admin__control-text" name="product_skus"
+                           value="<?= $block->escapeHtmlAttr($block->productTokens($draft)) ?>">
+                </label>
+                <button type="submit" class="action-secondary"><?= $block->escapeHtml(__('Save revision for review')) ?></button>
+            </form>
+        </details>
+    <?php endif; ?>
+
+    <h3><?= $block->escapeHtml(__('Revision history')) ?></h3>
+    <?php if (!$data['history']): ?>
+        <p><?= $block->escapeHtml(__('No saved revisions on this page.')) ?></p>
+    <?php else: ?>
+        <table class="data-grid">
+            <thead>
+            <tr>
+                <th><?= $block->escapeHtml(__('Revision')) ?></th>
+                <th><?= $block->escapeHtml(__('Status')) ?></th>
+                <th><?= $block->escapeHtml(__('Editor ID')) ?></th>
+                <th><?= $block->escapeHtml(__('Reviewer ID')) ?></th>
+                <th><?= $block->escapeHtml(__('Created (UTC)')) ?></th>
+                <th><?= $block->escapeHtml(__('Scheduled / published (UTC)')) ?></th>
+            </tr>
+            </thead>
+            <tbody>
+            <?php foreach ($data['history'] as $item): ?>
+                <tr>
+                    <td>
+                        <a href="<?= $block->escapeUrl($block->getUrl($route, [
+                            'post_id' => (int) $item['post_id'], 'revision_id' => (int) $item['revision_id']
+                        ])) ?>">#<?= (int) $item['revision_id'] ?> · <?= $block->escapeHtml($item['title']) ?></a>
+                    </td>
+                    <td><?= $block->escapeHtml($item['status']) ?></td>
+                    <td><?= (int) $item['author_id'] ?></td>
+                    <td><?= (int) $item['reviewer_id'] ?: '—' ?></td>
+                    <td><?= $block->escapeHtml($item['created_at']) ?></td>
+                    <td><?= $block->escapeHtml($item['published_at'] ?? $item['publish_at'] ?? '—') ?></td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+    <?php endif; ?>
+    <nav class="revision-controls">
+        <?php if ($page > 1): ?>
+            <a href="<?= $block->escapeUrl($block->getUrl($route, ['post_id' => $postId, 'p' => $page - 1])) ?>">
+                <?= $block->escapeHtml(__('Previous page')) ?>
+            </a>
+        <?php endif; ?>
+        <?php if (count($data['history']) === 20): ?>
+            <a href="<?= $block->escapeUrl($block->getUrl($route, ['post_id' => $postId, 'p' => $page + 1])) ?>">
+                <?= $block->escapeHtml(__('Next page')) ?>
+            </a>
+        <?php endif; ?>
+    </nav>
+</section>

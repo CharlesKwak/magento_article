@@ -95,6 +95,7 @@ class Studio extends Template
             'postId' => $postId,
             'postTitle' => $post ? (string) $post->getTitle() : '',
             'endpoints' => [
+                'patterns' => $this->getUrl('blogarticle/studio/patterns'),
                 'runAgent' => $this->getUrl('blogarticle/studio/runagent'),
                 'preview' => $this->getUrl('blogarticle/studio/preview'),
                 'configure' => $this->getUrl('blogarticle/studio/configure'),
@@ -105,6 +106,10 @@ class Studio extends Template
                 'mcpPublicEndpoint' => $this->buildPublicMcpEndpoint(),
             ],
             'permissions' => [
+                'canProposePatterns' => $this->_authorization->isAllowed('ThirdParty_BlogArticle::patterns')
+                    && $this->_authorization->isAllowed('ThirdParty_BlogArticle::revisions')
+                    && $this->_authorization->isAllowed('Magento_Catalog::products'),
+                'canManagePatterns' => $this->_authorization->isAllowed('ThirdParty_BlogArticle::patterns'),
                 'canRunAgents' => $this->_authorization->isAllowed('ThirdParty_BlogArticle::assistant')
                     && $this->_authorization->isAllowed('ThirdParty_BlogArticle::posts')
                     && $this->_authorization->isAllowed('Magento_Catalog::products'),

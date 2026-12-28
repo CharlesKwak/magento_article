@@ -7,4 +7,6 @@
               type="html"
               module="ThirdParty_BlogArticle"
               area="frontend"/>
+    <template id="blogarticle_digest_confirm" label="Blog Digest Confirmation" file="digest_confirm.html" type="html" module="ThirdParty_BlogArticle" area="frontend"/>
+    <template id="blogarticle_digest_weekly" label="Weekly Blog Digest" file="digest_weekly.html" type="html" module="ThirdParty_BlogArticle" area="frontend"/>
 </config>

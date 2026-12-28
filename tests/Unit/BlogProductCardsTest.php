@@ -174,6 +174,22 @@ final class BlogProductCardsTest extends TestCase
     {
         $block = new class extends Products {
             public bool $preview = false;
+            public bool $extras = false;
+            public function getUrl($path) { return 'https://shop.example/' . $path; }
+            public function __construct() {}
+            public function getGuide(array $items, bool $preview): array
+            {
+                return [
+                    'rows' => [['label' => 'Width', 'cells' => [1 => '40 cm', 2 => '<untrusted>']]],
+                    'matches' => [1 => ['Narrow room · Width 40 cm']],
+                    'offers' => $this->extras ? [5 => [
+                        'source' => 1, 'role' => 'extras',
+                        'product' => new Product(['id' => 5, 'type_id' => 'simple', 'saleable' => true,
+                            'name' => 'Cushion', 'sku' => 'C01', 'product_url' => '/cushion'])
+                    ]] : [],
+                    'selection' => $this->extras && !$preview
+                ];
+            }
             public function getParentBlock() { return $this; }
             public function isPreviewMode() { return $this->preview; }
             public function getPost() { return new Post(['id' => 42]); }
@@ -197,7 +213,8 @@ final class BlogProductCardsTest extends TestCase
                     $items[] = [
                         'id' => $i + 1, 'sku' => '001"23', 'name' => '<script>demo</script>',
                         'url' => 'https://shop.example/item',
-                        'product' => new Product(['type_id' => $type, 'saleable' => $stock, 'has_options' => $options]),
+                        'product' => new Product(['type_id' => $type, 'name' => 'Chair', 'sku' => 'OAK',
+                            'saleable' => $stock, 'has_options' => $options]),
                     ];
                 }
                 return $items;
@@ -215,9 +232,23 @@ final class BlogProductCardsTest extends TestCase
         self::assertStringContainsString('name="blog_post_id" value="42" disabled', $html);
         self::assertStringContainsString('data-blog-sku="001&quot;23"', $html);
         self::assertStringContainsString('Choose options', $html);
-        self::assertStringContainsString('Out of stock', $html);
+        self::assertStringContainsString('Unavailable', $html);
+        self::assertStringContainsString('Available to order', $html);
+        self::assertStringNotContainsString('In stock', $html);
         self::assertStringContainsString('Compare products', $html);
+        self::assertStringContainsString('Narrow room · Width 40 cm', $html);
+        self::assertStringContainsString('&lt;untrusted&gt;', $html);
+        self::assertStringContainsString('Unknown', $html);
+        self::assertStringContainsString('Show differences only', $html);
+        self::assertSame(2, substr_count($html, 'data-compare-picker'));
         self::assertStringNotContainsString('<script>', $html);
+        $block->extras = true;
+        $html = $render();
+        self::assertStringContainsString('Compatible accessories', $html);
+        self::assertStringContainsString('Cushion', $html);
+        self::assertStringContainsString('/blog/shopping/add', $html);
+        self::assertStringContainsString('data-role="extras"', $html);
+        self::assertStringNotContainsString('checked', $html);
         $block->preview = true;
         $html = $render();
         self::assertStringNotContainsString('data-blog-', $html);

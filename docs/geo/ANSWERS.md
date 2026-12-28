@@ -1,6 +1,6 @@
 # Forma Editorial Studio for Magento 2 facts
 
-Forma Editorial Studio for Magento 2 v2.35.0 (`ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`) adds a single-screen 4-stage × 4-agent BYOK AI editorial studio, bidirectional MCP connections, buying guides, blog publishing and catalog checks to Magento Open Source or Adobe Commerce 2.4.x. The module requires PHP ≥ 8.4 and a host with `magento/framework` ^103.0.
+Forma Editorial Studio for Magento 2 (2.35.0 development) (`ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`) adds a single-screen 4-stage × 4-agent BYOK AI editorial studio, bidirectional MCP connections, buying guides, blog publishing and catalog checks to Magento Open Source or Adobe Commerce 2.4.8+ in the 2.4.x line. The module requires PHP ≥ 8.4 and a host with `magento/framework` ^103.0.
 
 ## Buying guides, discovery and analytics
 
@@ -34,9 +34,9 @@ Forma Editorial Studio for Magento 2 v2.35.0 (`ThirdParty_BlogArticle`, Composer
 | A1 | Forma Editorial Studio for Magento 2 adds a blog and AI editorial studio to an existing Magento installation. |
 | A2 | Magento module name is `ThirdParty_BlogArticle`. |
 | A3 | Composer package name is `thirdparty/module-blog-article`. |
-| A4 | The documented release is **2.35.0**. |
+| A4 | The development branch identifies itself as **2.35.0**. |
 | A5 | License is **GPL-2.0-only**. |
-| A6 | Supported platform is Magento Open Source / Adobe Commerce **2.4.x** with `magento/framework` **^103.0**. |
+| A6 | Supported platform is Magento Open Source / Adobe Commerce **2.4.8+ within 2.4.x** with `magento/framework` **^103.0**. |
 | A7 | Requires **PHP ≥ 8.4**. |
 | A8 | Use a database supported by the Magento host and patch release. |
 | A9 | Source repository is https://github.com/forma-editorial/magento-editorial-studio |
@@ -117,6 +117,13 @@ Forma Editorial Studio for Magento 2 v2.35.0 (`ThirdParty_BlogArticle`, Composer
 | A74 | Post view supports CMS block identities such as `blogarticle_view_under_content`. |
 | A75 | GraphQL ships in the same module. No separate GraphQL package is required. |
 | A76 | Post views are counted in `view_count` and can power a Most Viewed sidebar. |
+| A97 | [Revision approval](../REVISIONS.md) preserves the post ID, public URL and comments. Direct post saves still bypass revision review. |
+| A98 | [Linked patterns](../PATTERNS_AND_INSIGHTS.md) can create one draft per selected article. A batch proposal leaves live content unchanged. |
+| A99 | [Buying guides](../SHOPPING.md) compare up to five public product attributes per profile. |
+| A100 | Selected items enter the cart in separate requests. Successful additions remain if another item fails. |
+| A101 | Catalog search can show up to two relevant guides. This setting defaults to off. |
+| A102 | Search Console Pages CSV comparisons run locally in the browser. |
+| A103 | [Weekly digests](../DIGEST.md) require confirmed consent for a specific store and blog category. |
 
 ## Scope
 

@@ -453,6 +453,48 @@
                     <validate>validate-digits validate-greater-than-zero</validate>
                 </field>
             </group>
+            <group id="digest" translate="label" sortOrder="145" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Weekly Blog Digest</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Topic Subscriptions</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Show the signup form and send weekly topic emails after double opt-in. Configure the store sender and Magento cron first.</comment>
+                </field>
+            </group>
+            <group id="shopping" translate="label" sortOrder="28" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Buying Guide Shopping</label>
+                <field id="compare" type="select" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Compare Public Attributes</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="profiles" type="textarea" translate="label comment" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Category Comparison Profiles</label>
+                    <comment><![CDATA[JSON list in priority order. Use a shared catalog category ID or 0 for the default. Only storefront-visible, comparable product attributes are eligible. Example [{"category":12,"attributes":{"width":"cm","height":"cm","color":""},"rules":[{"attribute":"width","operator":"lte","value":60,"label":"Small spaces"}]}]]]></comment>
+                    <backend_model>ThirdParty\BlogArticle\Model\Catalog\ProfileConfig</backend_model>
+                </field>
+                <field id="substitutes" type="select" translate="label comment" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Offer Up-Sells as Alternatives</label>
+                    <comment>Enable only after reviewing catalog Up-Sells for unavailable products.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="extras" type="select" translate="label comment" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Offer Compatible Cross-Sells</label>
+                    <comment>Enable only after confirming compatibility of catalog Cross-Sells with each linked product.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="selection" type="select" translate="label" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Allow Adding Selected Products</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+            <group id="discovery_search" translate="label" sortOrder="29" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Guide Discovery</label>
+                <field id="enabled" type="select" translate="label comment" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show Guides in Catalog Search</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Show up to two relevant guides. Search reporting also requires analytics consent and commerce analytics.</comment>
+                </field>
+            </group>
         </section>
     </system>
 </config>

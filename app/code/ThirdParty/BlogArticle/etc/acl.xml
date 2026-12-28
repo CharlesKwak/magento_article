@@ -10,6 +10,9 @@
                     <resource id="ThirdParty_BlogArticle::comments" title="Blog Comments" sortOrder="17"/>
                     <resource id="ThirdParty_BlogArticle::config" title="Blog Article Configuration" sortOrder="20"/>
                 </resource>
+                <resource id="ThirdParty_BlogArticle::revisions" title="Edit Blog Revisions" sortOrder="25"/>
+                <resource id="ThirdParty_BlogArticle::approve_revisions" title="Approve Blog Revisions" sortOrder="26"/>
+                <resource id="ThirdParty_BlogArticle::patterns" title="Manage Studio Pattern Library" sortOrder="27"/>
                 <resource id="ThirdParty_BlogArticle::health" title="Blog Content Health" sortOrder="21"/>
                 <resource id="ThirdParty_BlogArticle::analytics" title="Blog Commerce Analytics" sortOrder="22"/>
                 <resource id="ThirdParty_BlogArticle::assistant" title="Use Blog Editorial Assistant &amp; AI Studio" sortOrder="23"/>

@@ -288,6 +288,7 @@ $postTitle = trim((string) ($config['postTitle'] ?? ''));
                     </div>
                 </div>
 
+                <?= $block->getChildHtml('patterns') ?>
                 <div class="forma-wireframe-bar">
                     <div class="forma-stats" data-role="wireframe-stats">
                         <span><strong>0</strong> <?= $block->escapeHtml(__('bytes')) ?></span>

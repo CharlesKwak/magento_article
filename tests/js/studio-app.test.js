@@ -331,6 +331,7 @@ function buildStudioFixture(options = {}) {
         querySelector(sel) {
             if (sel === '.blogarticle-post-edit') return classicWrap;
             if (sel === '.blogarticle-post-edit form') return form;
+            if (sel === 'button[name="revision_from_editor"]') return options.revisionButton || null;
             return null;
         },
         createElement(tag) {
@@ -405,6 +406,33 @@ function buildStudioFixture(options = {}) {
 }
 
 async function runTests() {
+    // A live post must never be unpublished by Save Draft. Send the explicitly synced wireframe to review.
+    {
+        const review = new MockElement('button', { name: 'revision_from_editor' });
+        const ctx = buildStudioFixture({ revisionButton: review });
+        const form = ctx.classicWrap.querySelector('form');
+        const active = form.appendChild(new MockElement('select', { name: 'is_active', value: '1' }));
+        form.requestSubmit = () => assert.fail('Save Draft fell through to direct publication');
+        let drafts = 0;
+        review.addEventListener('click', () => drafts++);
+        ctx.root.querySelector('[data-action="sync-content"]').click();
+        const synced = ctx.classicFields.content.value;
+        ctx.root.querySelector('[data-action="save-draft"]').click();
+        assert.equal(drafts, 1);
+        assert.equal(active.value, '1');
+        assert.ok(synced.includes('<p>[blog-products]</p>'));
+        assert.equal(ctx.classicFields.content.value, synced);
+        assert.ok(JSON.parse(ctx.hiddenState.value).wireframe.blocks.length > 0);
+        const denied = buildStudioFixture();
+        const deniedForm = denied.classicWrap.querySelector('form');
+        deniedForm.requestSubmit = form.requestSubmit;
+        denied.root.querySelector('[data-action="save-draft"]').click();
+        assert.match(denied.root.querySelector('[data-role="agent-status"]').textContent, /revision access/);
+        const classic = deniedForm.appendChild(new MockElement('button', { name: 'save_as_draft' }));
+        classic.addEventListener('click', () => drafts++);
+        denied.root.querySelector('[data-action="save-draft"]').click();
+        assert.equal(drafts, 2);
+    }
     // 1. Deep-link hash routing (#mode=wireframe&agent=md) & Classic Form bidirectional sync
     {
         const ctx = buildStudioFixture({ hash: '#mode=wireframe&agent=md' });
