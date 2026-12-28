@@ -19,6 +19,8 @@ final class ReleaseMetadataTest extends TestCase
         $composer = $this->composer();
         self::assertSame('thirdparty/module-blog-article', $composer['name']);
         self::assertSame('magento2-module', $composer['type']);
+        self::assertSame('>=8.4', $composer['require']['php']);
+        self::assertSame('>=8.4', $composer['extra']['magento']['php']);
         self::assertContains(self::MODULE . 'registration.php', $composer['autoload']['files']);
         self::assertSame(self::MODULE, $composer['autoload']['psr-4']['ThirdParty\\BlogArticle\\']);
     }

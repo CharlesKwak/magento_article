@@ -1,6 +1,6 @@
 # Installation Guide
 
-Install **Forma Editorial Studio for Magento 2** (`thirdparty/module-blog-article`, `ThirdParty_BlogArticle`) into an existing Magento Open Source or Adobe Commerce 2.4.x installation with PHP 8.1 or later. First choose the code revision, then install by **one** method and complete the [upgrade and verification steps](#5-enable-and-upgrade).
+Install **Forma Editorial Studio for Magento 2** 2.35.0 (`thirdparty/module-blog-article`, `ThirdParty_BlogArticle`) into an existing Magento Open Source or Adobe Commerce 2.4.8+ (2.4.x) installation with PHP 8.4 or later. First choose the code revision, then install by **one** method and complete the [upgrade and verification steps](#5-enable-and-upgrade).
 
 Use [release v2.35.0](https://github.com/forma-editorial/magento-editorial-studio/releases/tag/v2.35.0) for the code and ZIP packages described here. Back up existing installations before upgrading. Review the [release notes](RELEASE_NOTES.md) for changes to AI Studio, MCP connections, product links, sample posts and optional services.
 
@@ -61,7 +61,7 @@ Use a staging copy of the target Magento store to verify the exact release, them
 | Component | Requirement | Notes |
 |---|---|---|
 | Magento Open Source / Adobe Commerce | **2.4.x** with host-provided `magento/framework` ^103.0 | The root `composer.json` records this expectation under `suggest` and `extra.magento`. Its only runtime `require` entry is PHP. |
-| PHP | **≥ 8.1** | Match your Magento patch version’s supported PHP list |
+| PHP | **≥ 8.4** | Match your Magento patch version’s supported PHP list (Magento 2.4.8+ officially supports PHP 8.4) |
 | Database | MySQL or MariaDB version appropriate for your Magento patch | Check the host requirements before deployment. |
 | Search engine | Elasticsearch / OpenSearch as required by Magento | Not used by this module, but required by Magento itself |
 | Web server | Nginx or Apache as required by Magento | Standard Magento vhost |
@@ -86,7 +86,7 @@ Use `composer check-platform-reqs` in the Magento root to check the dependencies
 ## 3. Pre-install checklist
 
 - [ ] Magento store boots successfully (storefront and Admin login work).
-- [ ] PHP version is ≥ 8.1 and matches Magento’s support matrix.
+- [ ] PHP version is ≥ 8.4 and matches Magento’s support matrix.
 - [ ] Database version matches the Magento patch.
 - [ ] You can run `php bin/magento --version`.
 - [ ] Deployment mode is known (`developer` or `production`).

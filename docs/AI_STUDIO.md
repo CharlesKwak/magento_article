@@ -2,7 +2,7 @@
 
 **Forma Editorial Studio for Magento 2** (`ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`, version **2.35.0**) adds a single-screen 4-stage (`Brief · Sitemap · Wireframe · Design`) and 4-agent (`Strategist · MD · Copywriter · Designer`) workspace inside Magento Admin alongside the Classic Magento editor. Merchants enter their own LLM API token (BYOK) encrypted at rest in Magento configuration; manual editing and live Forma storefront previews work without any API key.
 
-Requires Magento Open Source or Adobe Commerce 2.4.x with `magento/framework` ^103.0 and PHP ≥ 8.1.
+Requires Magento Open Source or Adobe Commerce 2.4.x with `magento/framework` ^103.0 and PHP ≥ 8.4.
 
 ## How does the 4-stage × 4-agent Studio work?
 

@@ -25,7 +25,7 @@ services:
       timeout: 5s
       retries: 50
   shop:
-    image: markoshust/magento-php:8.3-fpm
+    image: markoshust/magento-php:8.4-fpm
     entrypoint: ["sleep", "infinity"]
     working_dir: /var/www/html
     environment:

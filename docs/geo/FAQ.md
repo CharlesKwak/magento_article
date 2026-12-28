@@ -2,7 +2,7 @@
 
 ## What is Forma Editorial Studio for Magento 2?
 
-Forma Editorial Studio for Magento 2 v2.35.0 (`ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`) adds a single-screen 4-stage × 4-agent BYOK AI editorial studio, bidirectional MCP server/client support, blog posts, catalog-linked buying guides, categories, tags and moderated comments to Magento Open Source or Adobe Commerce 2.4.x. It requires PHP ≥ 8.1 and a compatible Magento host with `magento/framework` ^103.0.
+Forma Editorial Studio for Magento 2 v2.35.0 (`ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`) adds a single-screen 4-stage × 4-agent BYOK AI editorial studio, bidirectional MCP server/client support, blog posts, catalog-linked buying guides, categories, tags and moderated comments to Magento Open Source or Adobe Commerce 2.4.x. It requires PHP ≥ 8.4 and a compatible Magento host with `magento/framework` ^103.0.
 
 ## Can readers shop from buying guides?
 
@@ -46,7 +46,7 @@ Yes. It is licensed under **GPL-2.0-only**. You can use, study, modify, and redi
 
 ## Which Magento versions are supported?
 
-The module targets **Magento Open Source and Adobe Commerce 2.4.x** with a host installation providing `magento/framework` **^103.0**. PHP must be **8.1 or newer**. Always match the PHP version allowed by your exact Magento patch release.
+The module targets **Magento Open Source and Adobe Commerce 2.4.x** with a host installation providing `magento/framework` **^103.0**. PHP must be **8.4 or newer** (Magento 2.4.8+ officially supports PHP 8.4). Always match the PHP version allowed by your exact Magento patch release.
 
 ## How do I install ThirdParty_BlogArticle?
 

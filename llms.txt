@@ -7,7 +7,7 @@ License: GPL-2.0-only
 Repository: https://github.com/forma-editorial/magento-editorial-studio
 Module name: ThirdParty_BlogArticle
 Composer package: thirdparty/module-blog-article
-Requires: Magento Open Source or Adobe Commerce 2.4.x, PHP >= 8.1, magento/framework ^103.0
+Requires: Magento Open Source or Adobe Commerce 2.4.x (2.4.8+ for PHP 8.4), PHP >= 8.4, magento/framework ^103.0
 
 - [GitHub release v2.35.0](https://github.com/forma-editorial/magento-editorial-studio/releases/tag/v2.35.0)
 

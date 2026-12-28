@@ -1,6 +1,6 @@
 # Dependencies & SBOM-oriented inventory
 
-**Forma Editorial Studio for Magento 2** 2.35.0 (`thirdparty/module-blog-article`, `ThirdParty_BlogArticle`) runs inside Magento Open Source or Adobe Commerce 2.4.x with PHP ≥ 8.1 and `magento/framework` ^103.0.
+**Forma Editorial Studio for Magento 2** 2.35.0 (`thirdparty/module-blog-article`, `ThirdParty_BlogArticle`) runs inside Magento Open Source or Adobe Commerce 2.4.8+ (2.4.x) with PHP ≥ 8.4 and `magento/framework` ^103.0.
 
 This inventory describes runtime services and development dependencies. Generate a formal SBOM from your Magento root if compliance tooling requires it (see [§6](#6-generating-a-machine-readable-sbom)).
 
@@ -11,7 +11,7 @@ This inventory describes runtime services and development dependencies. Generate
 | Layer | What you need |
 |---|---|
 | Application host | Magento Open Source or Adobe Commerce **2.4.x** |
-| Language runtime | **PHP ≥ 8.1** (use the version pair Adobe documents for your Magento patch) |
+| Language runtime | **PHP ≥ 8.4** (use the version pair Adobe documents for your Magento patch; Magento 2.4.8+ supports PHP 8.4) |
 | Database | A MySQL or MariaDB version supported by the host Magento patch |
 | Search / cache | Elasticsearch/OpenSearch + Redis as required by **Magento**, not by this module |
 | Module third-party PHP libs at runtime | **None** beyond Magento Framework |
@@ -32,9 +32,9 @@ Check [Adobe’s system requirements](https://experienceleague.adobe.com/en/docs
 
 | Scope | Environment |
 |---|---|
-| Module metadata | PHP ≥ 8.1 is required by Composer. The framework requirement appears in `suggest` and `extra.magento` because the host supplies Magento. |
-| Repository tests | PHP 8.1, PHPUnit 10 and Node.js |
-| [Docker integration tests](https://github.com/forma-editorial/magento-editorial-studio/tree/v2.35.0/tests/magento) | Magento Open Source 2.4.8, PHP 8.3, MariaDB 11.4 and OpenSearch 3.1 |
+| Module metadata | PHP ≥ 8.4 is required by Composer. The framework requirement appears in `suggest` and `extra.magento` because the host supplies Magento. |
+| Repository tests | PHP 8.4, PHPUnit 10 and Node.js |
+| [Docker integration tests](https://github.com/forma-editorial/magento-editorial-studio/tree/v2.35.0/tests/magento) | Magento Open Source 2.4.8, PHP 8.4, MariaDB 11.4 and OpenSearch 3.1 |
 
 The integration suite covers one Magento Open Source configuration. Test Adobe Commerce, other patch levels, custom themes and third-party checkout flows on the target stack.
 
@@ -47,7 +47,7 @@ The integration suite covers one Magento Open Source configuration. Test Adobe C
 | Component | Version / constraint | Supplier | License (as packaged) | Required |
 |---|---|---|---|---|
 | `ThirdParty_BlogArticle` source | 2.34.0 | This repository | GPL-2.0-only | Yes |
-| PHP | ≥ 8.1 | php.net / distro | PHP License | Yes |
+| PHP | ≥ 8.4 | php.net / distro | PHP License | Yes |
 | `magento/framework` | ^103.0 | Adobe / Magento | OSL-3.0 / AFL-3.0 (Magento components) | Yes (peer via Magento) |
 
 **Important:** `composer.lock` in this repository lists **zero** production packages (`"packages": []`).  
@@ -181,7 +181,7 @@ GitHub Actions workflow (`.github/workflows/ci.yml`) currently:
 | Item | Value |
 |---|---|
 | Runner | `ubuntu-latest` |
-| PHP | 8.1 |
+| PHP | 8.4 |
 | Extensions (CI) | `mbstring`, `intl`, `dom` |
 | Build | Composer install, PHPUnit, PHP and template syntax, JavaScript tests, preview build and ZIP checks |
 | Integration | Docker Compose provisions the Magento environment in section 2, installs and compiles the module, runs the fixtures and removes test services. |

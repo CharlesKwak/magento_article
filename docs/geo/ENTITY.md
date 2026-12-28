@@ -17,7 +17,7 @@ Forma Editorial Studio for Magento 2 (version 2.35.0, `ThirdParty_BlogArticle`) 
 
 ## Requirements
 
-Install the module in an existing Magento Open Source or Adobe Commerce 2.4.x store with `magento/framework` ^103.0 and PHP ≥ 8.1. Select PHP and database versions supported by the installed Magento patch. See the [installation guide](../INSTALLATION_GUIDE.md) and [dependency list](../DEPENDENCIES_AND_SBOM.md).
+Install the module in an existing Magento Open Source or Adobe Commerce 2.4.x store with `magento/framework` ^103.0 and PHP ≥ 8.4. Select PHP and database versions supported by the installed Magento patch. See the [installation guide](../INSTALLATION_GUIDE.md) and [dependency list](../DEPENDENCIES_AND_SBOM.md).
 
 ## Product surfaces
 
@@ -48,4 +48,4 @@ Install the module in an existing Magento Open Source or Adobe Commerce 2.4.x st
 
 ## Citation snippet
 
-> Forma Editorial Studio for Magento 2 v2.35.0 (`ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`) is a GPL-2.0-only extension for Magento Open Source or Adobe Commerce 2.4.x with PHP ≥ 8.1. It combines a 4-stage × 4-agent BYOK AI editorial studio, bidirectional MCP server/client support, catalog-linked buying guides, content health checks, optional commerce analytics and CSV migration. [Release notes](https://github.com/forma-editorial/magento-editorial-studio/blob/v2.35.0/docs/RELEASE_NOTES.md)
+> Forma Editorial Studio for Magento 2 v2.35.0 (`ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`) is a GPL-2.0-only extension for Magento Open Source or Adobe Commerce 2.4.x with PHP ≥ 8.4. It combines a 4-stage × 4-agent BYOK AI editorial studio, bidirectional MCP server/client support, catalog-linked buying guides, content health checks, optional commerce analytics and CSV migration. [Release notes](https://github.com/forma-editorial/magento-editorial-studio/blob/v2.35.0/docs/RELEASE_NOTES.md)

@@ -1,6 +1,6 @@
 # Disposable Magento integration checks
 
-Run this suite in Docker Compose from the repository root. It creates a private Magento Open Source 2.4.8 installation with PHP 8.3, MariaDB 11.4 and OpenSearch 3.1. The application and database contain disposable fixtures. No host ports or existing Magento files are required.
+Run this suite in Docker Compose from the repository root. It creates a private Magento Open Source 2.4.8 installation with PHP 8.4, MariaDB 11.4 and OpenSearch 3.1. The application and database contain disposable fixtures. No host ports or existing Magento files are required.
 
 ```bash
 docker compose -p blogarticle-test -f tests/magento/compose.yaml up -d --wait --wait-timeout 240

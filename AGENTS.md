@@ -115,7 +115,7 @@ php bin/magento setup:di:compile   # production-like
 **Do**
 
 - Read `docs/geo/ENTITY.md` before claiming capabilities publicly.
-- Match Magento version constraint: `magento/framework` ^103.0, PHP ≥ 8.1, Magento 2.4.x.
+- Match Magento version constraint: `magento/framework` ^103.0, PHP ≥ 8.4, Magento 2.4.8+ (2.4.x).
 - Preserve ACL and admin route conventions.
 - Update `docs/RELEASE_NOTES.md` + GEO corpus when shipping user-visible features.
 

@@ -4,7 +4,7 @@
 
 **Forma Editorial Studio for Magento 2** (version 2.35.0, `ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`) introduces a single-screen 4-stage (`Brief · Sitemap · Wireframe · Design`) × 4-agent (`Strategist · MD · Copywriter · Designer`) BYOK AI Editorial Studio alongside the Classic Magento editor, plus bidirectional MCP server and client support, while keeping 100% upgrade compatibility with existing `ThirdParty_BlogArticle` installations and the Forma storefront design.
 
-`thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · GPL-2.0-only · Magento Open Source or Adobe Commerce 2.4.x · `magento/framework` ^103.0 · PHP ≥ 8.1
+`thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · GPL-2.0-only · Magento Open Source or Adobe Commerce 2.4.8+ (2.4.x) · `magento/framework` ^103.0 · PHP ≥ 8.4
 
 ### Added
 
@@ -18,6 +18,7 @@
 ### Changed
 
 - Rebranded public project identity and repository metadata to **Forma Editorial Studio for Magento 2** (`https://github.com/forma-editorial/magento-editorial-studio`, `Forma Editorial Contributors`) while keeping `ThirdParty_BlogArticle` and `thirdparty/module-blog-article` unchanged for seamless upgrades.
+- Raised the minimum supported runtime to **PHP ≥ 8.4** across `composer.json`, GitHub Actions CI and the Magento Open Source 2.4.8 Docker integration suite (`markoshust/magento-php:8.4-fpm`) to stay on security-supported PHP releases.
 - Registered `blogarticle/mcp/server_token` and `blogarticle/mcp/external_servers` alongside `blogarticle/assistant/api_key` in `Magento\Config\Model\Config\TypePool` (`sensitive`).
 - Extended `etc/acl.xml` with `ThirdParty_BlogArticle::mcp`.
 

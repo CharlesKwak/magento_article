@@ -2,7 +2,7 @@
 
 The **Blog Commerce Analytics** report shows how often readers see a linked product, follow its link, add it to a cart and reach the order success page. Both collection and data layer events are off by default. Enable collection only after configuring consent for the target website.
 
-Forma Editorial Studio for Magento 2 · `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · 2.35.0 · Magento Open Source or Adobe Commerce 2.4.x · `magento/framework` ^103.0 · PHP 8.1 or newer
+Forma Editorial Studio for Magento 2 · `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · 2.35.0 · Magento Open Source or Adobe Commerce 2.4.x · `magento/framework` ^103.0 · PHP 8.4 or newer
 
 ## How do I enable collection?
 

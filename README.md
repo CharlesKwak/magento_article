@@ -6,7 +6,7 @@ Build and maintain catalog-linked buying guides in Magento Open Source or Adobe 
 
 **[v2.35.0](https://github.com/forma-editorial/magento-editorial-studio/releases/tag/v2.35.0)** · `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · [GPL-2.0-only](LICENSE)
 
-Requires an existing Magento Open Source or Adobe Commerce 2.4.x store with `magento/framework` ^103.0 and PHP ≥ 8.1. Use a PHP and database combination supported by your specific Magento release.
+Requires an existing Magento Open Source or Adobe Commerce 2.4.x store with `magento/framework` ^103.0 and PHP ≥ 8.4 (Magento 2.4.8+ recommended). Use a PHP and database combination supported by your specific Magento release.
 
 [Install](#installation) · [Upgrade](#upgrading-to-2350) · [AI Studio & BYOK](docs/AI_STUDIO.md) · [MCP Integration](docs/MCP_INTEGRATION.md) · [Release notes](docs/RELEASE_NOTES.md) · [Catalog checks](docs/COMMERCE_GUIDES.md)
 
@@ -92,7 +92,7 @@ These desktop and mobile views use the module's storefront templates and the For
 
 ### Try the interactive preview
 
-Build the **English and Korean** previews from the module templates with PHP 8.1 or newer and SimpleXML.
+Build the **English and Korean** previews from the module templates with PHP 8.4 or newer and SimpleXML.
 
 ```bash
 php scripts/preview/build.php
@@ -149,7 +149,7 @@ bash scripts/package_module.sh
 bash scripts/package_module.sh --module-root
 ```
 
-The [Docker integration suite](tests/magento/README.md) installs Magento Open Source 2.4.8 with PHP 8.3, MariaDB 11.4 and OpenSearch 3.1. It exercises module setup, DI compilation, catalog visibility, CSV transfers, redirects, permissions, analytics and guest cart submission. It uses simulated orders and an offline AI provider response.
+The [Docker integration suite](tests/magento/README.md) installs Magento Open Source 2.4.8 with PHP 8.4, MariaDB 11.4 and OpenSearch 3.1. It exercises module setup, DI compilation, catalog visibility, CSV transfers, redirects, permissions, analytics and guest cart submission. It uses simulated orders and an offline AI provider response.
 
 [CI runs](https://github.com/forma-editorial/magento-editorial-studio/actions/workflows/ci.yml) cover pull requests and pushes to `develop`, `master` and `main`. Server deployment is restricted to configured pushes to `main`.
 

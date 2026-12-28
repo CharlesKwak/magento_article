@@ -20,7 +20,7 @@ Apply this skill whenever you work in the `magento-editorial-studio` repository.
 - Version: **2.35.0** (confirm in `composer.json` / `etc/module.xml` if stale)
 - Code root: `app/code/ThirdParty/BlogArticle/`
 - License: GPL-2.0-only
-- Platform: Magento 2.4.x, PHP ≥ 8.1, `magento/framework` ^103.0
+- Platform: Magento 2.4.8+ (2.4.x), PHP ≥ 8.4, `magento/framework` ^103.0
 
 ## Always do
 
