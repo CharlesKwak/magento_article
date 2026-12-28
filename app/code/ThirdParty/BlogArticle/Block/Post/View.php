@@ -17,6 +17,7 @@ use ThirdParty\BlogArticle\Model\CategoryFactory;
 use ThirdParty\BlogArticle\Model\CommentSpamGuard;
 use ThirdParty\BlogArticle\Model\Config;
 use ThirdParty\BlogArticle\Model\Discovery\RobotsPolicy;
+use ThirdParty\BlogArticle\Model\Editorial\Studio\StateRepository;
 use ThirdParty\BlogArticle\Model\FeaturedImageUploader;
 use ThirdParty\BlogArticle\Model\Post;
 use ThirdParty\BlogArticle\Model\PostFactory;
@@ -60,6 +61,7 @@ class View extends Template implements IdentityInterface
     /** @var string|null prepared body HTML cache */
     private ?string $preparedContentHtml = null;
     private ?bool $isPreviewMode = null;
+    private ?StateRepository $studioStates = null;
 
     public function __construct(
         Context $context,
@@ -80,7 +82,8 @@ class View extends Template implements IdentityInterface
         StoreManagerInterface $storeManager,
         HreflangBuilder $hreflangBuilder,
         PostVisibility $postVisibility,
-        array $data = []
+        array $data = [],
+        ?StateRepository $studioStates = null
     ) {
         $this->postFactory = $postFactory;
         $this->postRepository = $postRepository;
@@ -99,7 +102,25 @@ class View extends Template implements IdentityInterface
         $this->storeManager = $storeManager;
         $this->hreflangBuilder = $hreflangBuilder;
         $this->postVisibility = $postVisibility;
+        $this->studioStates = $studioStates;
         parent::__construct($context, $data);
+    }
+
+    /**
+     * Optional non-default Forma theme preset key saved from AI Studio Design stage.
+     * Empty string preserves the default Forma storefront styling unchanged.
+     */
+    public function getDesignTheme(): string
+    {
+        $post = $this->getPost();
+        if (!$post || !$post->getId() || $this->studioStates === null) {
+            return '';
+        }
+        try {
+            return $this->studioStates->getDesignPreset((int) $post->getId());
+        } catch (\Throwable) {
+            return '';
+        }
     }
 
     /**

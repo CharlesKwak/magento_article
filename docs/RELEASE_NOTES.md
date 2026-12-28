@@ -1,5 +1,36 @@
 # Release Notes
 
+## 2.35.0 - 2026-12-28
+
+**Forma Editorial Studio for Magento 2** (version 2.35.0, `ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`) introduces a single-screen 4-stage (`Brief · Sitemap · Wireframe · Design`) × 4-agent (`Strategist · MD · Copywriter · Designer`) BYOK AI Editorial Studio alongside the Classic Magento editor, plus bidirectional MCP server and client support, while keeping 100% upgrade compatibility with existing `ThirdParty_BlogArticle` installations and the Forma storefront design.
+
+`thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · GPL-2.0-only · Magento Open Source or Adobe Commerce 2.4.x · `magento/framework` ^103.0 · PHP ≥ 8.1
+
+### Added
+
+- **Single-screen 4-stage × 4-agent AI Editorial Studio.** Mounted alongside the Classic Magento editor with bidirectional form sync and URL hash routing (`#mode=brief|sitemap|wireframe|design&breakpoint=desktop|tablet|mobile&agent=strategist|md|copywriter|designer`). Existing HTML posts are reverse-parsed into blocks on read via `WireframeParser`, and deterministic `WireframeCompiler` outputs strict allow-list HTML plus at most one `<p>[blog-products]</p>` marker. [AI Studio guide](https://github.com/forma-editorial/magento-editorial-studio/blob/v2.35.0/docs/AI_STUDIO.md)
+- **Customer-supplied BYOK multi-provider tokens.** Supports OpenAI (Responses API), Anthropic Claude (Messages API), Google Gemini (GenerateContent API) and OpenAI-Compatible custom HTTPS endpoints with SSRF protection (`EndpointGuard`), Default + Website scope inheritance, inline Studio configuration with live connection testing, `bin/magento blogarticle:ai:configure`, daily request limits and per-run token usage reporting.
+- **Bidirectional MCP connections.** Exposes an inbound JSON-RPC 2.0 MCP server over CLI stdio (`bin/magento blogarticle:mcp:serve`) and opt-in authenticated Streamable HTTP (`POST /blog/mcp/endpoint`, Bearer token verified via `hash_equals`, disabled by default), plus an outbound HTTPS MCP client so AI Studio agents can discover and invoke allow-listed read-only external MCP tools. Draft-only writes (`blog_save_draft`) default to off and never publish live posts. [MCP guide](https://github.com/forma-editorial/magento-editorial-studio/blob/v2.35.0/docs/MCP_INTEGRATION.md)
+- **Forma live preview and optional CSS presets.** Sandboxed `Design` stage renders storefront Forma CSS across desktop/tablet/mobile viewports with optional `data-blog-theme` presets (`forma`, `warm-linen`, `crisp-commerce`, `minimal-mono`). Default storefront rendering stays unchanged.
+- **Day-2 editorial deep links.** **Blog Content Health** and **Blog Commerce Analytics** rows link straight into AI Studio (`#mode=wireframe&agent=md`) for catalog refresh workflows.
+- **Sidecar persistence.** Added declarative schema table `thirdparty_blogarticle_studio_state` (`etc/db_schema.xml`, `Setup/Patch/Schema/AddStudioState.php`) without modifying existing post tables, REST or GraphQL contracts.
+
+### Changed
+
+- Rebranded public project identity and repository metadata to **Forma Editorial Studio for Magento 2** (`https://github.com/forma-editorial/magento-editorial-studio`, `Forma Editorial Contributors`) while keeping `ThirdParty_BlogArticle` and `thirdparty/module-blog-article` unchanged for seamless upgrades.
+- Registered `blogarticle/mcp/server_token` and `blogarticle/mcp/external_servers` alongside `blogarticle/assistant/api_key` in `Magento\Config\Model\Config\TypePool` (`sensitive`).
+- Extended `etc/acl.xml` with `ThirdParty_BlogArticle::mcp`.
+
+### Installation and upgrade
+
+1. Back up the store database, media and code. Update `thirdparty/module-blog-article` to `2.35.0` using Composer VCS (`https://github.com/forma-editorial/magento-editorial-studio`) or the matching release ZIP.
+2. Run `php bin/magento setup:upgrade` to create the `thirdparty_blogarticle_studio_state` table, then compile DI, deploy static content and flush caches.
+3. BYOK AI agents, inbound HTTP MCP and outbound external MCP servers start **disabled**. Configure encrypted tokens via **AI Studio → API Token / MCP**, **Stores → Configuration → Third Party → Blog Article**, or `php bin/magento blogarticle:ai:configure`.
+
+[Installation guide](https://github.com/forma-editorial/magento-editorial-studio/blob/v2.35.0/docs/INSTALLATION_GUIDE.md) · [Full comparison](https://github.com/forma-editorial/magento-editorial-studio/compare/v2.34.0...v2.35.0)
+
+---
+
 ## 2.34.0 - 2026-12-27
 
 Magento Blog Article Module 2.34.0 connects buying guides to the store catalog. Readers can compare products and add eligible items to their carts. Editors can find guides affected by a catalog change and measure which articles assisted checkout.
@@ -8,12 +39,12 @@ Magento Blog Article Module 2.34.0 connects buying guides to the store catalog. 
 
 ### Added
 
-- **Product selection and shopping.** Search by SKU or name in Admin. Place `[blog-products]` in its own paragraph to show images, catalog prices, availability and product comparison. Eligible simple products support direct cart additions. Signed previews disable purchases. [Buying guides](https://github.com/CharlesKwak/magento_article/blob/v2.34.0/docs/COMMERCE_GUIDES.md)
+- **Product selection and shopping.** Search by SKU or name in Admin. Place `[blog-products]` in its own paragraph to show images, catalog prices, availability and product comparison. Eligible simple products support direct cart additions. Signed previews disable purchases. [Buying guides](https://github.com/forma-editorial/magento-editorial-studio/blob/v2.34.0/docs/COMMERCE_GUIDES.md)
 - **Blog Content Health.** Filter published guides by store, SKU and age. Inspect missing or disabled products, website and visibility mismatches, stock warnings and indexing restrictions. The price check compares a single unambiguous article amount with the guest price of one linked simple product.
-- **Blog Commerce Analytics.** Count consented impressions, product clicks, cart additions and assisted orders by store, post and product. Optional data layer events work with a merchant's tag manager. Assisted orders indicate checkout activity, not paid revenue. [Measurement and consent](https://github.com/CharlesKwak/magento_article/blob/v2.34.0/docs/ANALYTICS.md)
+- **Blog Commerce Analytics.** Count consented impressions, product clicks, cart additions and assisted orders by store, post and product. Optional data layer events work with a merchant's tag manager. Assisted orders indicate checkout activity, not paid revenue. [Measurement and consent](https://github.com/forma-editorial/magento-editorial-studio/blob/v2.34.0/docs/ANALYTICS.md)
 - **Editorial assistant.** Request a guide, recommendations, claim review, internal links, an excerpt or a translation. The editor must confirm each request and review the suggestion. The optional integration requires an OpenAI project key and may incur charges.
-- **Migration.** Import supported WordPress, Magefan and Mageplaza CSV snapshots. Map staged media and existing categories and tags. Preview and explicitly apply store-specific 301 redirects, then roll back eligible redirects using the manifest. [Migration runbook](https://github.com/CharlesKwak/magento_article/blob/v2.34.0/docs/MIGRATION.md)
-- **Public discovery.** Store-specific article indexes, JSON Feed, Markdown and read-only WebMCP tools respect post and store restrictions. Feeds and WebMCP default to enabled and have independent switches. [AI discovery](https://github.com/CharlesKwak/magento_article/blob/v2.34.0/docs/AI_DISCOVERY.md)
+- **Migration.** Import supported WordPress, Magefan and Mageplaza CSV snapshots. Map staged media and existing categories and tags. Preview and explicitly apply store-specific 301 redirects, then roll back eligible redirects using the manifest. [Migration runbook](https://github.com/forma-editorial/magento-editorial-studio/blob/v2.34.0/docs/MIGRATION.md)
+- **Public discovery.** Store-specific article indexes, JSON Feed, Markdown and read-only WebMCP tools respect post and store restrictions. Feeds and WebMCP default to enabled and have independent switches. [AI discovery](https://github.com/forma-editorial/magento-editorial-studio/blob/v2.34.0/docs/AI_DISCOVERY.md)
 
 ### Changed and fixed
 
@@ -31,7 +62,7 @@ Magento Blog Article Module 2.34.0 connects buying guides to the store catalog. 
 3. Review Admin role permissions and previously published sample content. Check numeric product references, dry-run imports and verify a guide in each store view.
 4. Commerce analytics, data layer events and the editorial assistant start **disabled**. Configure consent and review the information sent to the AI provider before enabling them.
 
-[Installation guide](https://github.com/CharlesKwak/magento_article/blob/v2.34.0/docs/INSTALLATION_GUIDE.md) · [Full comparison](https://github.com/CharlesKwak/magento_article/compare/v2.33.0...v2.34.0)
+[Installation guide](https://github.com/forma-editorial/magento-editorial-studio/blob/v2.34.0/docs/INSTALLATION_GUIDE.md) · [Full comparison](https://github.com/forma-editorial/magento-editorial-studio/compare/v2.33.0...v2.34.0)
 
 ---
 

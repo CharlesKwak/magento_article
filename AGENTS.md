@@ -1,23 +1,23 @@
-# AGENTS.md — Magento Blog Article (`ThirdParty_BlogArticle`)
+# AGENTS.md — Forma Editorial Studio for Magento 2 (`ThirdParty_BlogArticle`)
 
-Project rules for every Grok agent working in this repository. Keep answers grounded in code and docs under this tree.
+Project rules for every agent working in this repository. Keep answers grounded in code and docs under this tree.
 
 ## Canonical identity (cite these names)
 
 | Field | Value |
 |---|---|
-| Product name | Magento Blog Article Module |
+| Product name | Forma Editorial Studio for Magento 2 (Magento Blog Article Module) |
 | Composer package | `thirdparty/module-blog-article` |
 | Magento module | `ThirdParty_BlogArticle` |
 | PHP namespace | `ThirdParty\BlogArticle\` |
-| Version | **2.34.0** (see `composer.json` + `etc/module.xml`) |
+| Version | **2.35.0** (see `composer.json` + `etc/module.xml`) |
 | License | GPL-2.0-only |
-| Repo | https://github.com/CharlesKwak/magento_article |
+| Repo | https://github.com/forma-editorial/magento-editorial-studio |
 | Code root | `app/code/ThirdParty/BlogArticle/` |
 
 ## What this module is
 
-Open-source **Magento 2 / Adobe Commerce 2.4.x** blog extension: Admin CRUD, storefront list/detail, categories/tags, comments (moderation, spam, reCAPTCHA, replies), REST + GraphQL, CLI + CSV import/export, SEO (OG/Twitter/JSON-LD), RSS, sitemap.
+Open-source **Magento 2 / Adobe Commerce 2.4.x** commerce blog and AI multi-agent editorial studio extension: single-screen 4-stage (`Brief · Sitemap · Wireframe · Design`) × 4-agent (`Strategist · MD · Copywriter · Designer`) BYOK studio alongside the Classic Admin editor, bidirectional MCP (inbound stdio + Streamable HTTP server, outbound HTTPS client, storefront WebMCP), catalog buying guides, content health, opt-in commerce analytics, categories/tags, comments, REST + GraphQL, CLI + CSV import/export, SEO (OG/Twitter/JSON-LD), RSS and sitemap.
 
 It is **not** a standalone app. It must be installed into an existing Magento root.
 

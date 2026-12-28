@@ -1,6 +1,6 @@
 # Dependencies & SBOM-oriented inventory
 
-**Magento Blog Article Module** 2.34.0 (`thirdparty/module-blog-article`, `ThirdParty_BlogArticle`) runs inside Magento Open Source or Adobe Commerce 2.4.x with PHP ≥ 8.1 and `magento/framework` ^103.0.
+**Forma Editorial Studio for Magento 2** 2.35.0 (`thirdparty/module-blog-article`, `ThirdParty_BlogArticle`) runs inside Magento Open Source or Adobe Commerce 2.4.x with PHP ≥ 8.1 and `magento/framework` ^103.0.
 
 This inventory describes runtime services and development dependencies. Generate a formal SBOM from your Magento root if compliance tooling requires it (see [§6](#6-generating-a-machine-readable-sbom)).
 
@@ -34,7 +34,7 @@ Check [Adobe’s system requirements](https://experienceleague.adobe.com/en/docs
 |---|---|
 | Module metadata | PHP ≥ 8.1 is required by Composer. The framework requirement appears in `suggest` and `extra.magento` because the host supplies Magento. |
 | Repository tests | PHP 8.1, PHPUnit 10 and Node.js |
-| [Docker integration tests](https://github.com/CharlesKwak/magento_article/tree/v2.34.0/tests/magento) | Magento Open Source 2.4.8, PHP 8.3, MariaDB 11.4 and OpenSearch 3.1 |
+| [Docker integration tests](https://github.com/forma-editorial/magento-editorial-studio/tree/v2.35.0/tests/magento) | Magento Open Source 2.4.8, PHP 8.3, MariaDB 11.4 and OpenSearch 3.1 |
 
 The integration suite covers one Magento Open Source configuration. Test Adobe Commerce, other patch levels, custom themes and third-party checkout flows on the target stack.
 

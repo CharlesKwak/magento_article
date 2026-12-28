@@ -3,9 +3,11 @@ declare(strict_types=1);
 
 // Loaded only in the isolated analytics request test.
 namespace Magento\Framework\App\Action {
-    interface HttpPostActionInterface
-    {
-        public function execute();
+    if (!interface_exists(HttpPostActionInterface::class, false)) {
+        interface HttpPostActionInterface
+        {
+            public function execute();
+        }
     }
 }
 

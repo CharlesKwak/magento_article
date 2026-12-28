@@ -359,22 +359,89 @@
                     <depends><field id="enabled">1</field></depends>
                 </field>
             </group>
-            <group id="assistant" translate="label" sortOrder="26" showInDefault="1" showInWebsite="0" showInStore="0">
-                <label>Blog Editorial Assistant</label>
-                <field id="enabled" type="select" translate="label comment" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
-                    <label>Enable OpenAI Suggestions</label>
+            <group id="assistant" translate="label" sortOrder="26" showInDefault="1" showInWebsite="1" showInStore="0">
+                <label>AI Editorial Studio &amp; BYOK Tokens</label>
+                <field id="studio_enabled" type="select" translate="label comment" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Enable 4-Stage AI Studio Workspace</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
-                    <comment>Authorized editors can send selected text and product facts to the OpenAI API. API charges may apply. Suggestions require review.</comment>
+                    <comment>Shows the single-screen Brief, Sitemap, Wireframe and Design workspace alongside the Classic Magento editor. Manual editing and Forma previews work without an API key.</comment>
                 </field>
-                <field id="model" type="text" translate="label comment" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
-                    <label>OpenAI Model ID</label>
-                    <comment>Choose a text model available to your project on the Responses API.</comment>
+                <field id="enabled" type="select" translate="label comment" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Enable AI Agent Suggestions (BYOK)</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Authorized editors can send selected brief text and catalog facts to the configured LLM provider. Provider API charges apply. Suggestions require review and never auto-publish.</comment>
+                </field>
+                <field id="provider" type="select" translate="label comment" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>LLM Provider</label>
+                    <source_model>ThirdParty\BlogArticle\Model\Source\AiProvider</source_model>
+                    <comment>Choose the provider for your own API token. Website scope can override the default provider.</comment>
                     <depends><field id="enabled">1</field></depends>
                 </field>
-                <field id="api_key" type="obscure" translate="label" sortOrder="30" showInDefault="1" showInWebsite="0" showInStore="0">
-                    <label>OpenAI API Key</label>
+                <field id="custom_endpoint" type="text" translate="label comment" sortOrder="18" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Custom HTTPS Endpoint</label>
+                    <comment>HTTPS base URL for OpenAI-compatible gateways (e.g. https://openrouter.ai/api/v1). Private, loopback and metadata addresses are blocked.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                        <field id="provider">openai_compatible</field>
+                    </depends>
+                </field>
+                <field id="model" type="text" translate="label comment" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Model ID</label>
+                    <comment>Model identifier available to your provider account (e.g. gpt-4.1-mini, claude-sonnet-4-5, gemini-2.5-flash).</comment>
+                    <depends><field id="enabled">1</field></depends>
+                </field>
+                <field id="api_key" type="obscure" translate="label comment" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Provider API Key</label>
                     <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <comment>Encrypted at rest and excluded from app:config:dump. Never exposed to the browser.</comment>
                     <depends><field id="enabled">1</field></depends>
+                </field>
+                <field id="daily_request_limit" type="text" translate="label comment" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Daily Agent Request Limit</label>
+                    <validate>validate-digits validate-greater-than-zero</validate>
+                    <comment>Maximum Studio AI requests per UTC day per website scope (1–10000). Default: 100.</comment>
+                    <depends><field id="enabled">1</field></depends>
+                </field>
+                <field id="max_output_tokens" type="text" translate="label comment" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Max Output Tokens Per Request</label>
+                    <validate>validate-digits validate-greater-than-zero</validate>
+                    <comment>Upper output token limit per agent call (256–16000). Default: 3000.</comment>
+                    <depends><field id="enabled">1</field></depends>
+                </field>
+            </group>
+            <group id="mcp" translate="label" sortOrder="27" showInDefault="1" showInWebsite="1" showInStore="0">
+                <label>MCP Connections (Inbound Server &amp; Outbound Client)</label>
+                <field id="server_enabled" type="select" translate="label comment" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Enable Inbound MCP HTTP Endpoint</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Exposes an authenticated JSON-RPC 2.0 MCP server at /blog/mcp/endpoint. Disabled by default. CLI stdio (php bin/magento blogarticle:mcp:serve) works independently.</comment>
+                </field>
+                <field id="server_token" type="obscure" translate="label comment" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Inbound MCP Bearer Token</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <comment>Minimum 16 characters. Verified in constant time via Authorization: Bearer. Encrypted at rest and excluded from config dumps.</comment>
+                    <depends><field id="server_enabled">1</field></depends>
+                </field>
+                <field id="allow_draft_writes" type="select" translate="label comment" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Allow Draft-Only Writes Over MCP</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Permits blog_save_draft over MCP. Saved posts always remain disabled drafts and can never auto-publish.</comment>
+                </field>
+                <field id="allow_agent_tools" type="select" translate="label comment" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Expose AI Studio Agents Over MCP</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Allows authenticated MCP clients to call blog_studio_run_agent when BYOK credentials are configured.</comment>
+                </field>
+                <field id="client_enabled" type="select" translate="label comment" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Enable Outbound External MCP Servers</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Allows AI Studio agents to fetch read-only context from merchant-configured HTTPS MCP servers.</comment>
+                </field>
+                <field id="external_servers" type="obscure" translate="label comment" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>External MCP Server Registry (Encrypted)</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <comment>Managed from the AI Studio MCP Connections modal. Encrypted at rest and excluded from config dumps.</comment>
+                    <depends><field id="client_enabled">1</field></depends>
                 </field>
             </group>
             <group id="media" translate="label" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">

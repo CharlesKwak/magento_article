@@ -11,6 +11,7 @@
         <css src="ThirdParty_BlogArticle::css/blogarticle-comments.css"/>
         <css src="ThirdParty_BlogArticle::css/blogarticle-toc.css"/>
         <css src="ThirdParty_BlogArticle::css/blogarticle-progress.css"/>
+        <css src="ThirdParty_BlogArticle::css/blogarticle-presets.css"/>
     </head>
     <body>
         <attribute name="class" value="blogarticle-page"/>

@@ -2,7 +2,7 @@
 
 Import articles from CSV with `blogarticle:post:import`. Start with a staging copy and a dry run, then verify article URLs, product links and store scopes.
 
-**Magento Blog Article Module** · `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · 2.34.0 · Magento Open Source or Adobe Commerce 2.4.x · `magento/framework` ^103.0 · PHP ≥ 8.1
+**Forma Editorial Studio for Magento 2** · `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · 2.35.0 · Magento Open Source or Adobe Commerce 2.4.x · `magento/framework` ^103.0 · PHP ≥ 8.1
 
 Follow the [CSV and redirect guide](MIGRATION.md) for explicit SKU and ID references, media mappings, WordPress, Magefan, Mageplaza and store-scoped redirect rollback.
 

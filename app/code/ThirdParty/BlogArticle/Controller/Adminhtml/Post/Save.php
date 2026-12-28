@@ -8,6 +8,7 @@ use Magento\Backend\App\Action;
 use Magento\Backend\App\Action\Context;
 use Magento\Framework\App\Request\DataPersistorInterface;
 use Magento\Framework\Exception\LocalizedException;
+use ThirdParty\BlogArticle\Model\Editorial\Studio\StateRepository;
 use ThirdParty\BlogArticle\Model\FeaturedImageUploader;
 use ThirdParty\BlogArticle\Model\PostFactory;
 use ThirdParty\BlogArticle\Model\PostProductLink;
@@ -24,6 +25,7 @@ class Save extends Action implements HttpPostActionInterface
     private UrlKeyGenerator $urlKeyGenerator;
     private PostProductLink $postProductLink;
     private FeaturedImageUploader $imageUploader;
+    private ?StateRepository $studioStates;
 
     public function __construct(
         Context $context,
@@ -32,7 +34,8 @@ class Save extends Action implements HttpPostActionInterface
         UrlKeyGenerator $urlKeyGenerator,
         private PostWriter $postWriter,
         PostProductLink $postProductLink,
-        FeaturedImageUploader $imageUploader
+        FeaturedImageUploader $imageUploader,
+        ?StateRepository $studioStates = null
     ) {
         parent::__construct($context);
         $this->postFactory = $postFactory;
@@ -40,6 +43,7 @@ class Save extends Action implements HttpPostActionInterface
         $this->urlKeyGenerator = $urlKeyGenerator;
         $this->postProductLink = $postProductLink;
         $this->imageUploader = $imageUploader;
+        $this->studioStates = $studioStates;
     }
 
     public function execute()
@@ -151,6 +155,17 @@ class Save extends Action implements HttpPostActionInterface
 
         try {
             $this->postWriter->save($post, $tagIds, $productIds);
+            if ($this->studioStates !== null
+                && isset($data['studio_state_json'])
+                && is_string($data['studio_state_json'])
+                && trim($data['studio_state_json']) !== ''
+                && strlen($data['studio_state_json']) <= 524288
+            ) {
+                $decodedStudio = json_decode($data['studio_state_json'], true);
+                if (is_array($decodedStudio)) {
+                    $this->studioStates->save((int) $post->getId(), $decodedStudio);
+                }
+            }
             $this->messageManager->addSuccessMessage(
                 $saveDraft ? __('Draft saved. It is hidden from the storefront.') : __('The blog post has been saved.')
             );

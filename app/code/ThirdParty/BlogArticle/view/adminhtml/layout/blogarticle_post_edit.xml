@@ -4,9 +4,14 @@
     <update handle="editor"/>
     <head>
         <css src="ThirdParty_BlogArticle::css/editorial.css"/>
+        <css src="ThirdParty_BlogArticle::css/studio.css"/>
     </head>
     <body>
         <referenceContainer name="content">
+            <block class="ThirdParty\BlogArticle\Block\Adminhtml\Studio"
+                   name="blogarticle.studio"
+                   before="blogarticle.post.edit"
+                   template="ThirdParty_BlogArticle::studio/workspace.phtml"/>
             <block class="ThirdParty\BlogArticle\Block\Adminhtml\Post\Edit"
                    name="blogarticle.post.edit"
                    template="ThirdParty_BlogArticle::post/edit.phtml"/>

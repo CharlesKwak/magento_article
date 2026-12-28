@@ -52,6 +52,7 @@ final class PreviewBlock
     public function getListPageTitle() { return $this->language === 'ko' ? '저널' : 'Journal'; }
     public function getPosts() { return new Rows($this->posts); }
     public function getPost() { return $this->post; }
+    public function getDesignTheme(): string { return ''; }
     public function getTotalCount() { return count($this->posts); }
     public function hasPager() { return false; }
     public function getSearchQuery() { return ''; }

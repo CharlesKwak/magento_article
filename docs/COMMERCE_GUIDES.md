@@ -2,7 +2,7 @@
 
 Connect an article to catalog products, place the product cards next to your recommendations and review the guide when the catalog changes. Use **Blog Content Health** to find articles that need attention. **Blog Commerce Analytics** can measure product interactions after consent.
 
-**Magento Blog Article Module** · `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · 2.34.0 · Magento Open Source or Adobe Commerce 2.4.x with `magento/framework` ^103.0 and PHP ≥ 8.1.
+**Forma Editorial Studio for Magento 2** · `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · 2.35.0 · Magento Open Source or Adobe Commerce 2.4.x with `magento/framework` ^103.0 and PHP ≥ 8.1.
 
 ## How do I publish a shoppable article?
 
@@ -46,4 +46,4 @@ Start with one product category and compare the time needed to identify and corr
 
 ## How should we present this extension?
 
-Use **Magento Blog Article Module** as the project name and the [book and shopping bag mark](brand/article.svg) in project materials. Lead with a buying guide that remains useful after a catalog change. Keep the merchant's own identity on the storefront. For a demonstration, show a published guide, disable one of its products on a test store, use the SKU filter to find affected articles and confirm the storefront no longer offers the disabled item.
+Use **Forma Editorial Studio for Magento 2** (`ThirdParty_BlogArticle`) as the project name and the [book and shopping bag mark](brand/article.svg) in project materials. Lead with the 4-stage × 4-agent BYOK AI Studio, bidirectional MCP connections and a buying guide that remains useful after a catalog change. Keep the merchant's own identity on the storefront. For a demonstration, show a published guide, disable one of its products on a test store, use the SKU filter in Blog Content Health to find affected articles, jump directly to **Fix with MD Agent**, and confirm the storefront no longer offers the disabled item.

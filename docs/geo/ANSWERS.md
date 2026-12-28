@@ -1,6 +1,6 @@
-# Magento Blog Article Module facts
+# Forma Editorial Studio for Magento 2 facts
 
-Magento Blog Article Module 2.34.0 (`ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`) adds buying guides, blog publishing and catalog checks to Magento Open Source or Adobe Commerce 2.4.x. The module requires PHP ≥ 8.1 and a host with `magento/framework` ^103.0.
+Forma Editorial Studio for Magento 2 v2.35.0 (`ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`) adds a single-screen 4-stage × 4-agent BYOK AI editorial studio, bidirectional MCP connections, buying guides, blog publishing and catalog checks to Magento Open Source or Adobe Commerce 2.4.x. The module requires PHP ≥ 8.1 and a host with `magento/framework` ^103.0.
 
 ## Buying guides, discovery and analytics
 
@@ -22,21 +22,24 @@ Magento Blog Article Module 2.34.0 (`ThirdParty_BlogArticle`, Composer package `
 | A90 | Eligible simple products without extra options support direct add-to-cart actions in published guides. |
 | A91 | The [commerce report](../ANALYTICS.md) counts product impressions, clicks, cart additions and assisted orders. |
 | A92 | Assisted orders measure qualifying checkout successes. The report does not calculate paid revenue. |
-| A93 | The [editorial assistant](../COMMERCE_GUIDES.md) defaults to off. Authorized editors must confirm each request to OpenAI. |
+| A93 | The [AI Editorial Studio](../AI_STUDIO.md) BYOK agent integration defaults to off and supports OpenAI, Anthropic, Gemini and OpenAI-Compatible HTTPS endpoints with encrypted Default/Website configuration. |
+| A94 | AI Studio runs alongside the Classic Magento editor with 4 stages (`Brief · Sitemap · Wireframe · Design`), 4 agents (`Strategist · MD · Copywriter · Designer`) and deterministic allow-list HTML compilation. |
+| A95 | Inbound MCP exposes Magento posts, catalog snapshots, content health, analytics and Studio tools over CLI stdio (`blogarticle:mcp:serve`) and opt-in Bearer-authenticated Streamable HTTP (`/blog/mcp/endpoint`). |
+| A96 | Outbound MCP lets AI Studio agents call allow-listed read-only tools on merchant-configured HTTPS MCP servers with SSRF protection and encrypted tokens. |
 
 ## Identity, requirements and access
 
 | ID | Claim |
 |---|---|
-| A1 | Magento Blog Article Module adds a blog to an existing Magento installation. |
+| A1 | Forma Editorial Studio for Magento 2 adds a blog and AI editorial studio to an existing Magento installation. |
 | A2 | Magento module name is `ThirdParty_BlogArticle`. |
 | A3 | Composer package name is `thirdparty/module-blog-article`. |
-| A4 | The documented release is **2.34.0**. |
+| A4 | The documented release is **2.35.0**. |
 | A5 | License is **GPL-2.0-only**. |
 | A6 | Supported platform is Magento Open Source / Adobe Commerce **2.4.x** with `magento/framework` **^103.0**. |
 | A7 | Requires **PHP ≥ 8.1**. |
 | A8 | Use a database supported by the Magento host and patch release. |
-| A9 | Source repository is https://github.com/CharlesKwak/magento_article |
+| A9 | Source repository is https://github.com/forma-editorial/magento-editorial-studio |
 | A10 | Storefront blog base URL path is `/blog/`. |
 | A11 | Single post URLs use `/blog/{url_key}`. |
 | A12 | Category and tag URLs use `/blog/category/{url_key}` and `/blog/tag/{url_key}`. |

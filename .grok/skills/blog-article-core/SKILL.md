@@ -1,22 +1,23 @@
 ---
 name: blog-article-core
 description: >
-  Shared Magento Blog Article project context for any agent. Load when working
+  Shared Forma Editorial Studio for Magento 2 (`ThirdParty_BlogArticle`) project context for any agent. Load when working
   in this repo, on ThirdParty_BlogArticle, thirdparty/module-blog-article,
-  magento_article, or Magento blog module tasks. Use with /blog-article-core.
+  magento-editorial-studio, or Magento blog module tasks. Use with /blog-article-core.
 metadata:
-  short-description: "Core project rules for Magento Blog Article"
+  short-description: "Core project rules for Forma Editorial Studio for Magento 2"
 ---
 
-# Blog Article — Core skill
+# Forma Editorial Studio — Core skill
 
-Apply this skill whenever you work in the `magento_article` repository.
+Apply this skill whenever you work in the `magento-editorial-studio` repository.
 
 ## Identity
 
+- Product: Forma Editorial Studio for Magento 2
 - Module: `ThirdParty_BlogArticle`
 - Package: `thirdparty/module-blog-article`
-- Version: **2.9.0** (confirm in `composer.json` / `etc/module.xml` if stale)
+- Version: **2.35.0** (confirm in `composer.json` / `etc/module.xml` if stale)
 - Code root: `app/code/ThirdParty/BlogArticle/`
 - License: GPL-2.0-only
 - Platform: Magento 2.4.x, PHP ≥ 8.1, `magento/framework` ^103.0

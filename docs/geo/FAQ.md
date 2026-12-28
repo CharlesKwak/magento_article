@@ -1,8 +1,8 @@
-# Magento Blog Article Module FAQ
+# Forma Editorial Studio for Magento 2 FAQ
 
-## What is the Magento Blog Article Module?
+## What is Forma Editorial Studio for Magento 2?
 
-Magento Blog Article Module 2.34.0 (`ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`) adds blog posts, catalog-linked buying guides, categories, tags and moderated comments to Magento Open Source or Adobe Commerce 2.4.x. It requires PHP ≥ 8.1 and a compatible Magento host with `magento/framework` ^103.0.
+Forma Editorial Studio for Magento 2 v2.35.0 (`ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`) adds a single-screen 4-stage × 4-agent BYOK AI editorial studio, bidirectional MCP server/client support, blog posts, catalog-linked buying guides, categories, tags and moderated comments to Magento Open Source or Adobe Commerce 2.4.x. It requires PHP ≥ 8.1 and a compatible Magento host with `magento/framework` ^103.0.
 
 ## Can readers shop from buying guides?
 
@@ -12,17 +12,17 @@ Magento Blog Article Module 2.34.0 (`ThirdParty_BlogArticle`, Composer package `
 
 Open **Content → Blog Content Health**, select a store view and filter by SKU. The [health report](../COMMERCE_GUIDES.md) flags issues including missing or disabled products, stock warnings and older articles. It checks prices only when a single simple product and a single explicit amount can be compared.
 
-## Are AI editing and commerce analytics enabled by default?
+## Are AI agents, MCP connections and commerce analytics enabled by default?
 
-No. Both features are disabled by default. Authorized editors can request OpenAI suggestions after the store owner configures the integration. [Commerce analytics](../ANALYTICS.md) requires consent and uses aggregate counters.
+No. BYOK AI agent suggestions, inbound HTTP MCP, outbound external MCP servers and commerce analytics are all disabled by default. Store owners enter their own encrypted API tokens (OpenAI, Anthropic, Gemini or OpenAI-Compatible) at Default or Website scope via **AI Studio**, **Stores → Configuration**, or `bin/magento blogarticle:ai:configure`. Manual 4-stage Studio editing and Forma previews work without an API key. See [AI Studio](../AI_STUDIO.md) and [MCP Integration](../MCP_INTEGRATION.md).
 
 ## Does Blog Commerce Analytics report revenue?
 
 No. The [report](../ANALYTICS.md) counts product impressions, clicks, cart additions and assisted orders for each article and product in a 30-minute session window. An assisted order records a qualifying checkout success. The count does not establish payment or account for later refunds.
 
-## Does the module support WebMCP?
+## Does the module support MCP and WebMCP?
 
-`ThirdParty_BlogArticle` registers two read-only tools in supported secure browser contexts. `search_blog_posts` returns up to eight matching public posts from the current store. `read_blog_post` reads the current eligible article. Ordinary browsing works without WebMCP.
+Yes. `ThirdParty_BlogArticle` supports three MCP surfaces: (1) an inbound JSON-RPC 2.0 MCP server over CLI stdio (`php bin/magento blogarticle:mcp:serve`) and opt-in Bearer-authenticated Streamable HTTP (`/blog/mcp/endpoint`), (2) an outbound HTTPS MCP client allowing AI Studio agents to call allow-listed external read-only MCP tools, and (3) two read-only browser WebMCP tools (`search_blog_posts` and `read_blog_post`) on the storefront. See [MCP Integration](../MCP_INTEGRATION.md).
 
 ## Does enabling AI discovery guarantee a search result or citation?
 
@@ -50,7 +50,7 @@ The module targets **Magento Open Source and Adobe Commerce 2.4.x** with a host 
 
 ## How do I install ThirdParty_BlogArticle?
 
-Copy only the module directory into `app/code/ThirdParty/BlogArticle` in your Magento root or install `thirdparty/module-blog-article` 2.34.0 using the [GitHub VCS instructions](../PACKAGIST.md). Run the following commands from the Magento root.
+Copy only the module directory into `app/code/ThirdParty/BlogArticle` in your Magento root or install `thirdparty/module-blog-article` 2.35.0 using the [GitHub VCS instructions](../PACKAGIST.md). Run the following commands from the Magento root.
 
 ```bash
 php bin/magento module:enable ThirdParty_BlogArticle
@@ -90,7 +90,7 @@ The GPL-2.0-only module includes buying guides, catalog checks, REST, GraphQL an
 
 ## Where is the source code?
 
-The public repository is https://github.com/CharlesKwak/magento_article. Module code lives at `app/code/ThirdParty/BlogArticle/`.
+The public repository is https://github.com/forma-editorial/magento-editorial-studio. Module code lives at `app/code/ThirdParty/BlogArticle/`.
 
 ## How do I verify the install worked?
 

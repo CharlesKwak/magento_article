@@ -68,8 +68,19 @@
                 <datalayer_enabled>0</datalayer_enabled>
             </analytics>
             <assistant>
+                <studio_enabled>1</studio_enabled>
                 <enabled>0</enabled>
+                <provider>openai</provider>
+                <custom_endpoint></custom_endpoint>
+                <daily_request_limit>100</daily_request_limit>
+                <max_output_tokens>3000</max_output_tokens>
             </assistant>
+            <mcp>
+                <server_enabled>0</server_enabled>
+                <allow_draft_writes>0</allow_draft_writes>
+                <allow_agent_tools>1</allow_agent_tools>
+                <client_enabled>0</client_enabled>
+            </mcp>
             <media>
                 <max_upload_kb>2048</max_upload_kb>
             </media>

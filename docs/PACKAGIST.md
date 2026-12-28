@@ -1,6 +1,6 @@
 # Composer installation and package publication
 
-Install **Magento Blog Article Module** 2.34.0 (`thirdparty/module-blog-article`, `ThirdParty_BlogArticle`) into an existing Magento Open Source or Adobe Commerce 2.4.x installation with PHP ≥ 8.1. Pin the release through a GitHub VCS repository. This route works independently of public Packagist availability.
+Install **Forma Editorial Studio for Magento 2** 2.35.0 (`thirdparty/module-blog-article`, `ThirdParty_BlogArticle`) into an existing Magento Open Source or Adobe Commerce 2.4.x installation with PHP ≥ 8.1. Pin the release through a GitHub VCS repository. This route works independently of public Packagist availability.
 
 The host supplies `magento/framework` ^103.0. The module's [composer.json](../composer.json) records the framework expectation in `suggest` and `extra.magento` and requires PHP. Confirm your exact Magento patch, PHP and database combination against [Adobe’s system requirements](https://experienceleague.adobe.com/en/docs/commerce-operations/installation-guide/system-requirements).
 
@@ -8,9 +8,9 @@ The host supplies `magento/framework` ^103.0. The module's [composer.json](../co
 
 | Source | Composer constraint | Use |
 |---|---|---|
-| [v2.34.0](https://github.com/CharlesKwak/magento_article/releases/tag/v2.34.0) | `2.34.0` | Install the release covered by these guides. |
-| [master](https://github.com/CharlesKwak/magento_article/tree/master) | `dev-master` | Inspect the repository's default branch. |
-| [develop](https://github.com/CharlesKwak/magento_article/tree/develop) | `dev-develop` | Evaluate unreleased changes on staging. |
+| [v2.35.0](https://github.com/forma-editorial/magento-editorial-studio/releases/tag/v2.35.0) | `2.35.0` | Install the release covered by these guides. |
+| [master](https://github.com/forma-editorial/magento-editorial-studio/tree/master) | `dev-master` | Inspect the repository's default branch. |
+| [develop](https://github.com/forma-editorial/magento-editorial-studio/tree/develop) | `dev-develop` | Evaluate unreleased changes on staging. |
 
 Branches move independently of tags. Confirm the commit in the Magento project's `composer.lock` before deployment. See [Composer branch constraints](https://getcomposer.org/doc/articles/versions.md#branches).
 
@@ -20,8 +20,8 @@ Run from the Magento root. Configure the [VCS repository](https://getcomposer.or
 
 ```bash
 cd "$MAGENTO_ROOT"
-composer config repositories.blogarticle vcs https://github.com/CharlesKwak/magento_article
-composer require thirdparty/module-blog-article:2.34.0
+composer config repositories.blogarticle vcs https://github.com/forma-editorial/magento-editorial-studio
+composer require thirdparty/module-blog-article:2.35.0
 composer show thirdparty/module-blog-article
 composer check-platform-reqs
 ```

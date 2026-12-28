@@ -54,4 +54,11 @@ class Analytics extends Template
             return null;
         }
     }
+
+    public function editLink(int $id): string
+    {
+        return $id > 0 && $this->_authorization->isAllowed('ThirdParty_BlogArticle::posts')
+            ? $this->getUrl('blogarticle/post/edit', ['post_id' => $id])
+            : '';
+    }
 }

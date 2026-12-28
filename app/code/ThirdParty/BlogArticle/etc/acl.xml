@@ -12,7 +12,8 @@
                 </resource>
                 <resource id="ThirdParty_BlogArticle::health" title="Blog Content Health" sortOrder="21"/>
                 <resource id="ThirdParty_BlogArticle::analytics" title="Blog Commerce Analytics" sortOrder="22"/>
-                <resource id="ThirdParty_BlogArticle::assistant" title="Use Blog Editorial Assistant" sortOrder="23"/>
+                <resource id="ThirdParty_BlogArticle::assistant" title="Use Blog Editorial Assistant &amp; AI Studio" sortOrder="23"/>
+                <resource id="ThirdParty_BlogArticle::mcp" title="Manage Blog MCP Connections" sortOrder="24"/>
             </resource>
         </resources>
     </acl>

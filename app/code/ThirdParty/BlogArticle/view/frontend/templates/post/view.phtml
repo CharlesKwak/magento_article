@@ -1,8 +1,9 @@
 <?php
 /** @var \ThirdParty\BlogArticle\Block\Post\View $block */
 $post = $block->getPost();
+$designTheme = method_exists($block, 'getDesignTheme') ? $block->getDesignTheme() : '';
 ?>
-<div class="blogarticle-ui blog-post-view<?= $block->isReadingMode() ? ' blog-post-view--reading' : '' ?>">
+<div class="blogarticle-ui blog-post-view<?= $block->isReadingMode() ? ' blog-post-view--reading' : '' ?>"<?= $designTheme !== '' ? ' data-blog-theme="' . $block->escapeHtmlAttr($designTheme) . '"' : '' ?>>
     <?php if ($post && $block->isReadingProgressEnabled()): ?>
         <div class="blog-reading-progress" aria-hidden="true"
              data-mage-init='{"ThirdParty_BlogArticle/js/reading-progress":{}}'>

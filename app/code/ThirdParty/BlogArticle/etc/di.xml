@@ -5,7 +5,87 @@
         <arguments>
             <argument name="sensitive" xsi:type="array">
                 <item name="blogarticle/assistant/api_key" xsi:type="string">1</item>
+                <item name="blogarticle/mcp/server_token" xsi:type="string">1</item>
+                <item name="blogarticle/mcp/external_servers" xsi:type="string">1</item>
             </argument>
+        </arguments>
+    </type>
+    <type name="ThirdParty\BlogArticle\Model\Editorial\Provider\ProviderRegistry">
+        <arguments>
+            <argument name="providers" xsi:type="array">
+                <item name="openai" xsi:type="object">ThirdParty\BlogArticle\Model\Editorial\Provider\OpenAiProvider</item>
+                <item name="anthropic" xsi:type="object">ThirdParty\BlogArticle\Model\Editorial\Provider\AnthropicProvider</item>
+                <item name="gemini" xsi:type="object">ThirdParty\BlogArticle\Model\Editorial\Provider\GeminiProvider</item>
+                <item name="openai_compatible" xsi:type="object">ThirdParty\BlogArticle\Model\Editorial\Provider\OpenAiCompatibleProvider</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="ThirdParty\BlogArticle\Model\Editorial\Agent\AgentRegistry">
+        <arguments>
+            <argument name="agents" xsi:type="array">
+                <item name="strategist" xsi:type="object">ThirdParty\BlogArticle\Model\Editorial\Agent\StrategistAgent</item>
+                <item name="merchandiser" xsi:type="object">ThirdParty\BlogArticle\Model\Editorial\Agent\MerchandiserAgent</item>
+                <item name="copywriter" xsi:type="object">ThirdParty\BlogArticle\Model\Editorial\Agent\CopywriterAgent</item>
+                <item name="designer" xsi:type="object">ThirdParty\BlogArticle\Model\Editorial\Agent\DesignerAgent</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="ThirdParty\BlogArticle\Model\Editorial\Settings">
+        <arguments>
+            <argument name="configWriter" xsi:type="object">Magento\Framework\App\Config\Storage\WriterInterface</argument>
+            <argument name="cacheTypeList" xsi:type="object">Magento\Framework\App\Cache\TypeListInterface</argument>
+        </arguments>
+    </type>
+    <type name="ThirdParty\BlogArticle\Model\Editorial\Studio\ContextBuilder">
+        <arguments>
+            <argument name="mcpClient" xsi:type="object">ThirdParty\BlogArticle\Model\Mcp\Client</argument>
+            <argument name="mcpRegistry" xsi:type="object">ThirdParty\BlogArticle\Model\Mcp\ExternalServerRegistry</argument>
+        </arguments>
+    </type>
+    <type name="ThirdParty\BlogArticle\Model\Editorial\Studio\StudioOrchestrator">
+        <arguments>
+            <argument name="cache" xsi:type="object">Magento\Framework\App\CacheInterface</argument>
+        </arguments>
+    </type>
+    <type name="ThirdParty\BlogArticle\Model\Mcp\ExternalServerRegistry">
+        <arguments>
+            <argument name="cacheTypeList" xsi:type="object">Magento\Framework\App\Cache\TypeListInterface</argument>
+            <argument name="reinitableConfig" xsi:type="object">Magento\Framework\App\Config\ReinitableConfigInterface</argument>
+        </arguments>
+    </type>
+    <type name="ThirdParty\BlogArticle\Model\Mcp\Server">
+        <arguments>
+            <argument name="editorialSettings" xsi:type="object">ThirdParty\BlogArticle\Model\Editorial\Settings</argument>
+            <argument name="postRepository" xsi:type="object">ThirdParty\BlogArticle\Api\PostRepositoryInterface</argument>
+            <argument name="postCollectionFactory" xsi:type="object">ThirdParty\BlogArticle\Model\ResourceModel\Post\CollectionFactory</argument>
+            <argument name="postFilter" xsi:type="object">ThirdParty\BlogArticle\Model\PostFilter</argument>
+            <argument name="postFactory" xsi:type="object">ThirdParty\BlogArticle\Model\PostFactory</argument>
+            <argument name="postWriter" xsi:type="object">ThirdParty\BlogArticle\Model\PostWriter</argument>
+            <argument name="urlKeyGenerator" xsi:type="object">ThirdParty\BlogArticle\Model\UrlKeyGenerator</argument>
+            <argument name="postProductLink" xsi:type="object">ThirdParty\BlogArticle\Model\PostProductLink</argument>
+            <argument name="catalogSnapshot" xsi:type="object">ThirdParty\BlogArticle\Model\Health\CatalogSnapshot</argument>
+            <argument name="healthReport" xsi:type="object">ThirdParty\BlogArticle\Model\Health\Report</argument>
+            <argument name="analyticsCounters" xsi:type="object">ThirdParty\BlogArticle\Model\Analytics\Counters</argument>
+            <argument name="stateRepository" xsi:type="object">ThirdParty\BlogArticle\Model\Editorial\Studio\StateRepository</argument>
+            <argument name="wireframeParser" xsi:type="object">ThirdParty\BlogArticle\Model\Editorial\Studio\WireframeParser</argument>
+            <argument name="wireframeCompiler" xsi:type="object">ThirdParty\BlogArticle\Model\Editorial\Studio\WireframeCompiler</argument>
+            <argument name="studioOrchestrator" xsi:type="object">ThirdParty\BlogArticle\Model\Editorial\Studio\StudioOrchestrator</argument>
+            <argument name="storeManager" xsi:type="object">Magento\Store\Model\StoreManagerInterface</argument>
+        </arguments>
+    </type>
+    <type name="ThirdParty\BlogArticle\Controller\Adminhtml\Post\Save">
+        <arguments>
+            <argument name="studioStates" xsi:type="object">ThirdParty\BlogArticle\Model\Editorial\Studio\StateRepository</argument>
+        </arguments>
+    </type>
+    <type name="ThirdParty\BlogArticle\Block\Post\View">
+        <arguments>
+            <argument name="studioStates" xsi:type="object">ThirdParty\BlogArticle\Model\Editorial\Studio\StateRepository</argument>
+        </arguments>
+    </type>
+    <type name="ThirdParty\BlogArticle\Block\Adminhtml\Studio">
+        <arguments>
+            <argument name="postFactory" xsi:type="object">ThirdParty\BlogArticle\Model\PostFactory</argument>
         </arguments>
     </type>
     <preference for="ThirdParty\BlogArticle\Api\PostRepositoryInterface"
@@ -177,6 +257,12 @@
                 </item>
                 <item name="blogarticle_tag_export" xsi:type="object">
                     ThirdParty\BlogArticle\Console\Command\TagExportCommand\Proxy
+                </item>
+                <item name="blogarticle_ai_configure" xsi:type="object">
+                    ThirdParty\BlogArticle\Console\Command\AiConfigureCommand\Proxy
+                </item>
+                <item name="blogarticle_mcp_serve" xsi:type="object">
+                    ThirdParty\BlogArticle\Console\Command\McpServeCommand\Proxy
                 </item>
             </argument>
         </arguments>

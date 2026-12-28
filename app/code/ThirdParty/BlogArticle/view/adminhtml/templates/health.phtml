@@ -53,6 +53,14 @@ $params = ['store_id' => $report['storeId'], 'days' => $report['days'], 'sku' =>
                         <?php $edit = $block->editLink($row['id']); ?>
                         <?php if ($edit): ?>
                             <a href="<?= $block->escapeUrl($edit) ?>"><?= $block->escapeHtml($row['title']) ?></a>
+                            <?php if (!empty($row['issues'])): ?>
+                                <div style="margin-top: 0.4rem;">
+                                    <a class="action-default"
+                                       href="<?= $block->escapeUrl($edit . '#mode=wireframe&agent=md') ?>">
+                                        <?= $block->escapeHtml(__('Fix with MD Agent')) ?>
+                                    </a>
+                                </div>
+                            <?php endif; ?>
                         <?php else: ?>
                             <?= $block->escapeHtml($row['title']) ?>
                         <?php endif; ?>

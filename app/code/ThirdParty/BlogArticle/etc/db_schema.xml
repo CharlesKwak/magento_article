@@ -137,4 +137,18 @@
             <column name="product_id"/>
         </constraint>
     </table>
+
+    <table name="thirdparty_blogarticle_studio_state" resource="default" engine="innodb" comment="BlogArticle AI Studio 4-Stage Workspace State">
+        <column xsi:type="int" name="post_id" unsigned="true" nullable="false" comment="Post ID"/>
+        <column xsi:type="smallint" name="schema_version" unsigned="true" nullable="false" default="1" comment="Studio JSON schema version"/>
+        <column xsi:type="mediumtext" name="brief_json" nullable="true" comment="Stage 1 Brief JSON"/>
+        <column xsi:type="mediumtext" name="sitemap_json" nullable="true" comment="Stage 2 Sitemap JSON"/>
+        <column xsi:type="mediumtext" name="wireframe_json" nullable="true" comment="Stage 3 Wireframe JSON"/>
+        <column xsi:type="text" name="design_json" nullable="true" comment="Stage 4 Design Preset and Layout JSON"/>
+        <column xsi:type="mediumtext" name="agent_runs_json" nullable="true" comment="Recent agent run summaries"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false" default="CURRENT_TIMESTAMP" comment="Last studio update time"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="post_id"/>
+        </constraint>
+    </table>
 </schema>

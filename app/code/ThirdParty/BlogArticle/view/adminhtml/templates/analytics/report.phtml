@@ -56,9 +56,25 @@ $rows = $block->getReportRows();
             </thead>
             <tbody>
             <?php foreach ($rows as $row): ?>
-                <?php $views = max(1, (int) $row['impressions']); ?>
+                <?php
+                $views = max(1, (int) $row['impressions']);
+                $edit = $block->editLink((int) $row['post_id']);
+                ?>
                 <tr>
-                    <td><?= $block->escapeHtml($row['title'] ?? '') ?> (#<?= (int) $row['post_id'] ?>)</td>
+                    <td>
+                        <?php if ($edit !== ''): ?>
+                            <a href="<?= $block->escapeUrl($edit) ?>"><?= $block->escapeHtml($row['title'] ?? '') ?></a>
+                            (#<?= (int) $row['post_id'] ?>)
+                            <div style="margin-top: 0.4rem;">
+                                <a class="action-default"
+                                   href="<?= $block->escapeUrl($edit . '#mode=wireframe&agent=md') ?>">
+                                    <?= $block->escapeHtml(__('Optimize with AI Team')) ?>
+                                </a>
+                            </div>
+                        <?php else: ?>
+                            <?= $block->escapeHtml($row['title'] ?? '') ?> (#<?= (int) $row['post_id'] ?>)
+                        <?php endif; ?>
+                    </td>
                     <td><?= $block->escapeHtml($row['sku']) ?> (#<?= (int) $row['product_id'] ?>)</td>
                     <td><?= (int) $row['impressions'] ?></td>
                     <td><?= (int) $row['clicks'] ?></td>

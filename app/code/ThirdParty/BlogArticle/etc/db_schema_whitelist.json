@@ -118,5 +118,20 @@
         "constraint": {
             "PRIMARY": true
         }
+    },
+    "thirdparty_blogarticle_studio_state": {
+        "column": {
+            "post_id": true,
+            "schema_version": true,
+            "brief_json": true,
+            "sitemap_json": true,
+            "wireframe_json": true,
+            "design_json": true,
+            "agent_runs_json": true,
+            "updated_at": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
     }
 }

@@ -1,33 +1,36 @@
 <img src="docs/brand/article.svg" alt="" width="72" height="72">
 
-# Magento Blog Article Module
+# Forma Editorial Studio for Magento 2
 
-Publish buying guides that use your Magento catalog. Readers can compare products and add eligible items to their carts. When a product goes out of stock, editors can find the affected guides by SKU and update them in Admin.
+Build and maintain catalog-linked buying guides in Magento Open Source or Adobe Commerce 2.4.x. Work from a single-screen 4-stage (`Brief · Sitemap · Wireframe · Design`) × 4-agent (`Strategist · MD · Copywriter · Designer`) AI Studio alongside the Classic Magento editor, bring your own LLM API key (BYOK), and connect external AI tools over bidirectional MCP. Readers keep the fast Forma storefront design with product comparison and direct cart actions.
 
-**[v2.34.0](https://github.com/CharlesKwak/magento_article/releases/tag/v2.34.0)** · `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · [GPL-2.0-only](LICENSE)
+**[v2.35.0](https://github.com/forma-editorial/magento-editorial-studio/releases/tag/v2.35.0)** · `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · [GPL-2.0-only](LICENSE)
 
 Requires an existing Magento Open Source or Adobe Commerce 2.4.x store with `magento/framework` ^103.0 and PHP ≥ 8.1. Use a PHP and database combination supported by your specific Magento release.
 
-[Install](#installation) · [Upgrade](#upgrading-to-2340) · [User guide](docs/USER_GUIDE.md) · [Release notes](docs/RELEASE_NOTES.md) · [Catalog checks](docs/COMMERCE_GUIDES.md)
+[Install](#installation) · [Upgrade](#upgrading-to-2350) · [AI Studio & BYOK](docs/AI_STUDIO.md) · [MCP Integration](docs/MCP_INTEGRATION.md) · [Release notes](docs/RELEASE_NOTES.md) · [Catalog checks](docs/COMMERCE_GUIDES.md)
 
-## What's new in 2.34.0
+## What's new in 2.35.0
 
 | What you want to do | Where to start |
 |---|---|
-| Select by SKU or ID and preserve product links during CSV transfers | [Product references and migration](docs/MIGRATION.md) |
-| Add product cards, a comparison table and cart actions to an article | [Publish a buying guide](docs/COMMERCE_GUIDES.md) |
-| Find guides affected by unavailable products, stale content or price changes | [Blog Content Health](docs/COMMERCE_GUIDES.md#how-do-i-find-articles-affected-by-a-catalog-change) |
+| Draft and polish buying guides in a 4-stage (`Brief · Sitemap · Wireframe · Design`) × 4-agent (`Strategist · MD · Copywriter · Designer`) AI Studio | [AI Studio & BYOK guide](docs/AI_STUDIO.md) |
+| Enter your own OpenAI, Anthropic, Gemini or OpenAI-Compatible API key in Magento (encrypted, Default or Website scope) | [BYOK Token Configuration](docs/AI_STUDIO.md#how-do-customers-enter-their-own-api-token-byok) |
+| Connect Claude, Cursor or Antigravity to Magento over MCP (CLI stdio or authenticated HTTP) or attach external HTTPS MCP servers to Studio agents | [MCP Integration guide](docs/MCP_INTEGRATION.md) |
+| Add product cards, a comparison table and cart actions while preserving the Forma storefront design | [Publish a buying guide](docs/COMMERCE_GUIDES.md) |
+| Find guides affected by unavailable products, stale content or price changes and jump straight to MD Agent | [Blog Content Health](docs/COMMERCE_GUIDES.md#how-do-i-find-articles-affected-by-a-catalog-change) |
 | Measure impressions, clicks, cart additions and assisted orders by article and product | [Blog Commerce Analytics](docs/ANALYTICS.md) |
-| Review AI suggestions or migrate posts from WordPress, Magefan or Mageplaza | [Editorial assistant](docs/COMMERCE_GUIDES.md#how-can-an-editor-request-ai-suggestions) · [CSV profiles and 301 redirects](docs/MIGRATION.md) |
+| Migrate posts from WordPress, Magefan or Mageplaza with store-scoped 301 redirects | [CSV profiles and 301 redirects](docs/MIGRATION.md) |
 
-### Publish your first buying guide
+### Publish your first buying guide with AI Studio
 
-1. In **Content → Blog Posts**, open a draft and choose the store view. Search for a product by name or SKU. Add two products to enable comparison.
-2. Put `[blog-products]` in its own paragraph where readers should see the cards. Without this marker, cards appear below the article.
-3. Preview the guide, then publish. Check the storefront as a guest. Simple products with no required options can offer direct cart actions. Products that need a choice link to their detail pages.
-4. In **Content → Blog Content Health**, filter by SKU to review related articles before changing a product or retiring it.
+1. In **Content → Blog Posts**, open a draft. The **AI Studio** mounts alongside the **Classic Form** (toggle anytime with full bidirectional field sync).
+2. In **Brief**, choose the store view, search catalog products by name or SKU, and define goals and target audience.
+3. Optional: click **API Token** (requires `ThirdParty_BlogArticle::config`) to test and encrypt your own LLM API key, or click **MCP** to attach external read-only MCP servers or enable the inbound MCP server.
+4. Shape the section outline in **Sitemap**, assemble product blocks and `[blog-products]` in **Wireframe** with the **Strategist**, **MD**, **Copywriter** and **Designer** agents, and verify desktop/tablet/mobile rendering in **Design** with real Forma CSS.
+5. Save as draft or publish through Magento's standard `PostWriter` transaction. Review affected articles anytime in **Content → Blog Content Health** and jump directly to **Fix with MD Agent**.
 
-**Privacy defaults.** Commerce analytics, data layer events and the OpenAI assistant start disabled. Analytics requires consent. Assisted orders measure checkout activity and do not establish paid revenue. Editors must confirm each AI request and review the result. Provider charges may apply.
+**Privacy and security defaults.** BYOK AI agents, inbound HTTP MCP, outbound external MCP servers, commerce analytics and data layer events all start **disabled**. All keys and MCP tokens are encrypted with Magento's `Backend\Encrypted` and marked `sensitive` so `app:config:dump` excludes them. Browser code never holds raw keys or calls external LLMs directly. Agents never publish posts automatically.
 
 ## Installation
 
@@ -37,8 +40,8 @@ Choose one installation method. Use a staging store first and run Magento comman
 
 ```bash
 cd "$MAGENTO_ROOT"
-composer config repositories.blogarticle vcs https://github.com/CharlesKwak/magento_article
-composer require thirdparty/module-blog-article:2.34.0
+composer config repositories.blogarticle vcs https://github.com/forma-editorial/magento-editorial-studio
+composer require thirdparty/module-blog-article:2.35.0
 ```
 
 Commit the host project's lockfile to reproduce the tested build. See [Composer setup](docs/PACKAGIST.md) for path installations and development builds.
@@ -47,9 +50,9 @@ Commit the host project's lockfile to reproduce the tested build. See [Composer 
 
 | Download | Use |
 |---|---|
-| [app/code ZIP](https://github.com/CharlesKwak/magento_article/releases/download/v2.34.0/thirdparty-blog-article-2.34.0.zip) | Extract into a temporary folder. Copy only `app/code/ThirdParty/BlogArticle` into the matching Magento directory. |
-| [Module-root ZIP](https://github.com/CharlesKwak/magento_article/releases/download/v2.34.0/thirdparty-blog-article-module-2.34.0.zip) | For tooling that expects `registration.php` and the module's `composer.json` at the archive root. |
-| [SHA256SUMS](https://github.com/CharlesKwak/magento_article/releases/download/v2.34.0/SHA256SUMS) | Download both ZIPs and run `sha256sum -c SHA256SUMS` in the download directory. |
+| [app/code ZIP](https://github.com/forma-editorial/magento-editorial-studio/releases/download/v2.35.0/thirdparty-blog-article-2.35.0.zip) | Extract into a temporary folder. Copy only `app/code/ThirdParty/BlogArticle` into the matching Magento directory. |
+| [Module-root ZIP](https://github.com/forma-editorial/magento-editorial-studio/releases/download/v2.35.0/thirdparty-blog-article-module-2.35.0.zip) | For tooling that expects `registration.php` and the module's `composer.json` at the archive root. |
+| [SHA256SUMS](https://github.com/forma-editorial/magento-editorial-studio/releases/download/v2.35.0/SHA256SUMS) | Download both ZIPs and run `sha256sum -c SHA256SUMS` in the download directory. |
 
 Keep the store's root `composer.json` intact. Install the module only once, either through Composer or under `app/code`.
 
@@ -63,17 +66,17 @@ php bin/magento cache:flush
 php bin/magento module:status ThirdParty_BlogArticle
 ```
 
-An empty, fresh installation creates two draft examples. Publish a post under **Content → Blog Posts** and open `/blog/`. Configure navigation, sidebar and discovery settings in **Stores → Configuration → Third Party → Blog Article**.
+An empty, fresh installation creates two draft examples. Publish a post under **Content → Blog Posts** and open `/blog/`. Configure navigation, sidebar, AI Studio BYOK tokens, MCP and discovery settings in **Stores → Configuration → Third Party → Blog Article**.
 
-### Upgrading to 2.34.0
+### Upgrading to 2.35.0
 
-Back up the database, media and current code. Update the package using the same installation method and run `php bin/magento setup:upgrade` to add the analytics table. Follow your production deployment process for dependency injection compilation, static assets and cache refresh. Review Admin role permissions and existing published examples. Test ambiguous numeric references using `sku:00123` or `id:123` before importing any CSV.
+Existing Magento module name (`ThirdParty_BlogArticle`) and Composer package (`thirdparty/module-blog-article`) are preserved for non-breaking upgrades. Back up the database, media and code, update the package, and run `php bin/magento setup:upgrade` to create the `thirdparty_blogarticle_studio_state` sidecar table. Recompile DI, deploy static assets and clean caches. Existing posts open seamlessly in AI Studio via `WireframeParser` and keep the default Forma storefront styling unchanged.
 
-[Installation and upgrade guide](docs/INSTALLATION_GUIDE.md) · [What changed since 2.33.0](docs/RELEASE_NOTES.md)
+[Installation and upgrade guide](docs/INSTALLATION_GUIDE.md) · [What changed since 2.34.0](docs/RELEASE_NOTES.md)
 
 ## Storefront preview
 
-These desktop and mobile views use the module's storefront templates and a fictional homewares store called Forma. They were rendered offline from the generated HTML with a document renderer. Browser layout and the installed Magento theme can differ.
+These desktop and mobile views use the module's storefront templates and the Forma editorial design system. They were rendered offline from the generated HTML with a document renderer. Browser layout and the installed Magento theme can differ.
 
 ### Desktop · 1440px
 
@@ -97,10 +100,12 @@ php scripts/preview/build.php
 
 Open `dist/preview/index.html` or `dist/preview/ko.html` locally. The previews work offline. See [preview scope and development notes](docs/screenshots/README.md) for details.
 
-## Storefront, publishing and integrations
+## Storefront, AI Studio, MCP and integrations
 
 | Area | Included features |
 |---|---|
+| AI Studio (BYOK) | Single-screen `Brief · Sitemap · Wireframe · Design` workspace, 4 agents (`Strategist · MD · Copywriter · Designer`), OpenAI / Anthropic / Gemini / OpenAI-Compatible providers, encrypted Default/Website keys, inline connection test, Forma live preview + optional CSS presets, Classic Editor toggle |
+| MCP Connections | Inbound CLI stdio (`blogarticle:mcp:serve`) + authenticated Streamable HTTP (`/blog/mcp/endpoint`) MCP server, outbound HTTPS MCP client with SSRF guard & tool discovery, read-only storefront WebMCP |
 | Publishing | WYSIWYG editor, draft previews, UTC scheduling, Media Gallery, store views, authors, categories and tags |
 | Reading | Search suggestions and highlighting, filters, archive, table of contents, reading progress, device sharing and related posts |
 | Discussion | Moderation, spam checks, one-level replies, email notifications and optional reCAPTCHA |
@@ -111,11 +116,11 @@ Open `dist/preview/index.html` or `dist/preview/ko.html` locally. The previews w
 
 See the [publishing guide](docs/USER_GUIDE.md#publishing-and-storefront-features) for store settings and day-to-day editing.
 
-### How can AI agents read published posts?
+### How can AI agents read published posts and connect over MCP?
 
-Each store can serve `/blog/llms.txt`, a JSON Feed and Markdown articles. Supported browsers can expose the read-only WebMCP tools `search_blog_posts` and `read_blog_post`. Feeds and WebMCP use separate settings under **Blog Article → AI Discovery**. Both default to enabled for eligible public posts. Store and post restrictions apply. Search engines decide what to index and cite.
+Each store can serve `/blog/llms.txt`, a JSON Feed and Markdown articles, plus browser WebMCP tools (`search_blog_posts`, `read_blog_post`) under **Blog Article → AI Discovery**. For authenticated editorial workflows, connect external MCP clients via `php bin/magento blogarticle:mcp:serve` or opt-in `POST /blog/mcp/endpoint`, and connect AI Studio agents to external HTTPS MCP servers under **Blog Article → MCP Connections**.
 
-[AI discovery guide](docs/AI_DISCOVERY.md) · [Project index](llms.txt) · [Entity card](docs/geo/ENTITY.md) · [FAQ](docs/geo/FAQ.md) · [Feature reference](docs/geo/ANSWERS.md) · [Comparison](docs/geo/COMPARISON.md)
+[AI Studio guide](docs/AI_STUDIO.md) · [MCP integration guide](docs/MCP_INTEGRATION.md) · [AI discovery guide](docs/AI_DISCOVERY.md) · [Project index](llms.txt) · [Entity card](docs/geo/ENTITY.md) · [FAQ](docs/geo/FAQ.md) · [Feature reference](docs/geo/ANSWERS.md) · [Comparison](docs/geo/COMPARISON.md)
 
 ### CLI examples
 
@@ -124,8 +129,9 @@ Run from the Magento root. Stage trusted imports under `var/import` and review t
 ```bash
 php bin/magento blogarticle:stats
 php bin/magento blogarticle:post:list --status=enabled
+printf '%s' "$API_KEY" | php bin/magento blogarticle:ai:configure --provider=openai --model=gpt-4.1-mini --enable --api-key-stdin --test
+php bin/magento blogarticle:mcp:serve
 php bin/magento blogarticle:post:import var/import/posts.csv --dry-run
-php bin/magento blogarticle:post:import var/import/wordpress.csv --format=wordpress --dry-run
 php bin/magento blogarticle:post:export --file=var/export/posts.csv
 ```
 
@@ -145,7 +151,7 @@ bash scripts/package_module.sh --module-root
 
 The [Docker integration suite](tests/magento/README.md) installs Magento Open Source 2.4.8 with PHP 8.3, MariaDB 11.4 and OpenSearch 3.1. It exercises module setup, DI compilation, catalog visibility, CSV transfers, redirects, permissions, analytics and guest cart submission. It uses simulated orders and an offline AI provider response.
 
-[CI runs](https://github.com/CharlesKwak/magento_article/actions/workflows/ci.yml) cover pull requests and pushes to `develop`, `master` and `main`. Server deployment is restricted to configured pushes to `main`.
+[CI runs](https://github.com/forma-editorial/magento-editorial-studio/actions/workflows/ci.yml) cover pull requests and pushes to `develop`, `master` and `main`. Server deployment is restricted to configured pushes to `main`.
 
 ## Contributing
 

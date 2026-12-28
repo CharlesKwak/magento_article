@@ -1,8 +1,8 @@
 # Installation Guide
 
-Install the **Magento Blog Article Module** (`thirdparty/module-blog-article`, `ThirdParty_BlogArticle`) into an existing Magento Open Source or Adobe Commerce 2.4.x installation with PHP 8.1 or later. First choose the code revision, then install by **one** method and complete the [upgrade and verification steps](#5-enable-and-upgrade).
+Install **Forma Editorial Studio for Magento 2** (`thirdparty/module-blog-article`, `ThirdParty_BlogArticle`) into an existing Magento Open Source or Adobe Commerce 2.4.x installation with PHP 8.1 or later. First choose the code revision, then install by **one** method and complete the [upgrade and verification steps](#5-enable-and-upgrade).
 
-Use [release v2.34.0](https://github.com/CharlesKwak/magento_article/releases/tag/v2.34.0) for the code and ZIP packages described here. Back up existing installations before upgrading. Review the [release notes](RELEASE_NOTES.md) for changes to product links, sample posts and optional services.
+Use [release v2.35.0](https://github.com/forma-editorial/magento-editorial-studio/releases/tag/v2.35.0) for the code and ZIP packages described here. Back up existing installations before upgrading. Review the [release notes](RELEASE_NOTES.md) for changes to AI Studio, MCP connections, product links, sample posts and optional services.
 
 ---
 
@@ -16,7 +16,7 @@ After a successful install, the module:
 4. Exposes a **storefront list page** at `/blog/index/index` (frontName: `blog`).
 5. Exposes an **Admin list + CRUD** under **Content → Blog Posts** (Add / Edit / Delete).
 
-### Capability matrix (v2.34.0)
+### Capability matrix (v2.35.0)
 
 | Capability | Status |
 |---|---|
@@ -131,8 +131,8 @@ From the Magento root, add the source repository once and pin the tagged version
 
 ```bash
 cd "$MAGENTO_ROOT"
-composer config repositories.blogarticle vcs https://github.com/CharlesKwak/magento_article
-composer require thirdparty/module-blog-article:2.34.0
+composer config repositories.blogarticle vcs https://github.com/forma-editorial/magento-editorial-studio
+composer require thirdparty/module-blog-article:2.35.0
 composer show thirdparty/module-blog-article
 ```
 
@@ -140,12 +140,12 @@ The same `composer require` command switches a previous branch constraint to the
 
 ### Method C — Manual ZIP package
 
-Download one ZIP from the [v2.34.0 release](https://github.com/CharlesKwak/magento_article/releases/tag/v2.34.0). **Extract it outside the Magento root** to protect the store's `composer.json` and other project files.
+Download one ZIP from the [v2.35.0 release](https://github.com/forma-editorial/magento-editorial-studio/releases/tag/v2.35.0). **Extract it outside the Magento root** to protect the store's `composer.json` and other project files.
 
 | Archive | What to install |
 |---|---|
-| `thirdparty-blog-article-2.34.0.zip` | Copy only the `app/code/ThirdParty/BlogArticle/` subtree as in Method A. |
-| `thirdparty-blog-article-module-2.34.0.zip` | Copy the extracted contents directly into `$MAGENTO_ROOT/app/code/ThirdParty/BlogArticle/`. This archive has `registration.php` at its root. |
+| `thirdparty-blog-article-2.35.0.zip` | Copy only the `app/code/ThirdParty/BlogArticle/` subtree as in Method A. |
+| `thirdparty-blog-article-module-2.35.0.zip` | Copy the extracted contents directly into `$MAGENTO_ROOT/app/code/ThirdParty/BlogArticle/`. This archive has `registration.php` at its root. |
 
 Check that `$MAGENTO_ROOT/app/code/ThirdParty/BlogArticle/registration.php` exists before continuing. To build both packages locally, run these commands from a checkout of the release tag.
 

@@ -1,11 +1,11 @@
 {
     "name": "thirdparty/module-blog-article",
-    "description": "Magento 2 blog module for shoppable buying guides, catalog checks, opt-in commerce analytics, REST, GraphQL and CSV migration.",
+    "description": "Forma Editorial Studio for Magento 2: AI multi-agent buying-guide studio (BYOK), bidirectional MCP server/client, catalog health checks, opt-in commerce analytics, REST, GraphQL and CSV migration.",
     "type": "magento2-module",
     "license": [
         "GPL-2.0-only"
     ],
-    "version": "2.34.0",
+    "version": "2.35.0",
     "require": {
         "php": ">=8.1"
     },
@@ -33,23 +33,26 @@
         "magento2",
         "magento",
         "blog",
+        "editorial-studio",
+        "ai-agents",
+        "mcp",
+        "byok",
         "magento2-module",
         "magento2-extension",
-        "magento2-blog",
         "adobe-commerce",
         "graphql",
         "open-source"
     ],
-    "homepage": "https://github.com/CharlesKwak/magento_article",
+    "homepage": "https://github.com/forma-editorial/magento-editorial-studio",
     "authors": [
         {
-            "name": "Charles Kwak / ThirdParty",
-            "homepage": "https://github.com/CharlesKwak/magento_article",
+            "name": "Forma Editorial Contributors",
+            "homepage": "https://github.com/forma-editorial/magento-editorial-studio",
             "role": "Developer"
         }
     ],
     "support": {
-        "source": "https://github.com/CharlesKwak/magento_article",
-        "issues": "https://github.com/CharlesKwak/magento_article/issues"
+        "source": "https://github.com/forma-editorial/magento-editorial-studio",
+        "issues": "https://github.com/forma-editorial/magento-editorial-studio/issues"
     }
 }

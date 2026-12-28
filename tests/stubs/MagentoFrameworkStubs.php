@@ -181,6 +181,8 @@ namespace Magento\Store\Model {
     interface ScopeInterface
     {
         public const SCOPE_STORE = 'store';
+        public const SCOPE_WEBSITES = 'websites';
+        public const SCOPE_WEBSITE = 'website';
     }
 
     if (!interface_exists(StoreManagerInterface::class, false)) {
@@ -248,21 +250,148 @@ namespace Magento\Framework\App\Action {
     {
         public function execute();
     }
+
+    if (!interface_exists(HttpPostActionInterface::class, false)) {
+        interface HttpPostActionInterface
+        {
+            public function execute();
+        }
+    }
+}
+
+namespace Magento\Framework\App\Request {
+    if (!class_exists(InvalidRequestException::class, false)) {
+        class InvalidRequestException extends \RuntimeException {}
+    }
+}
+
+namespace Magento\Framework\App {
+    if (!interface_exists(CsrfAwareActionInterface::class, false)) {
+        interface CsrfAwareActionInterface
+        {
+            public function createCsrfValidationException(RequestInterface $request): ?\Magento\Framework\App\Request\InvalidRequestException;
+            public function validateForCsrf(RequestInterface $request): ?bool;
+        }
+    }
+
+    if (!interface_exists(CacheInterface::class, false)) {
+        interface CacheInterface
+        {
+            public function load($identifier);
+            public function save($data, $identifier, $tags = [], $lifeTime = null);
+        }
+    }
+}
+
+namespace Magento\Framework\App\Cache {
+    if (!interface_exists(TypeListInterface::class, false)) {
+        interface TypeListInterface
+        {
+            public function cleanType($typeCode);
+        }
+    }
 }
 
 namespace Magento\Framework\App\Config {
     interface ScopeConfigInterface
     {
+        public const SCOPE_TYPE_DEFAULT = 'default';
         public function getValue($path, $scopeType = null, $scopeCode = null);
         public function isSetFlag($path, $scopeType = null, $scopeCode = null);
     }
 }
 
+namespace Magento\Framework\App\Config\Storage {
+    if (!interface_exists(WriterInterface::class, false)) {
+        interface WriterInterface
+        {
+            public function save($path, $value, $scope = 'default', $scopeId = 0);
+            public function delete($path, $scope = 'default', $scopeId = 0);
+        }
+    }
+}
+
 namespace Magento\Framework\Encryption {
-    interface EncryptorInterface {}
+    interface EncryptorInterface
+    {
+        public function encrypt($data);
+        public function decrypt($data);
+    }
+}
+
+namespace Magento\Framework\HTTP\Client {
+    if (!class_exists(Curl::class, false)) {
+        class Curl
+        {
+            public function setTimeout($value): void {}
+            public function setOption($name, $value): void {}
+            public function addHeader($name, $value): void {}
+            public function post($uri, $params): void {}
+            public function get($uri): void {}
+            public function getStatus(): int { return 200; }
+            public function getBody(): string { return ''; }
+            public function getHeaders(): array { return []; }
+        }
+    }
+
+    if (!class_exists(CurlFactory::class, false)) {
+        class CurlFactory
+        {
+            public function create(array $data = []): Curl { return new Curl(); }
+        }
+    }
+}
+
+namespace Magento\Framework\Exception {
+    if (!class_exists(LocalizedException::class, false)) {
+        class LocalizedException extends \Exception
+        {
+            public function __construct($phrase = '', ?\Throwable $cause = null)
+            {
+                parent::__construct((string) $phrase, 0, $cause);
+            }
+        }
+    }
+    if (!class_exists(NoSuchEntityException::class, false)) {
+        class NoSuchEntityException extends LocalizedException {}
+    }
 }
 
 namespace Magento\Framework\Controller\Result {
+    if (!class_exists(Json::class, false)) {
+        class Json
+        {
+            public array $headers = [];
+            public int $status = 200;
+            public mixed $data = null;
+
+            public function setHeader($key, $value, $replace = false): self
+            {
+                $this->headers[$key] = $value;
+                return $this;
+            }
+
+            public function setHttpResponseCode($status): self
+            {
+                $this->status = (int) $status;
+                return $this;
+            }
+
+            public function setData($data, $cycleCheck = false, $options = []): self
+            {
+                $this->data = $data;
+                return $this;
+            }
+        }
+    }
+
+    if (!class_exists(JsonFactory::class, false)) {
+        class JsonFactory
+        {
+            public function create(): Json { return new Json(); }
+        }
+    }
+
     class RawFactory
     {
         public function create(): Raw

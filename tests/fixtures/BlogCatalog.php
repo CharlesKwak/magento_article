@@ -6,11 +6,15 @@ namespace Magento\Framework {
     class DataObject extends Model\AbstractModel {}
 }
 namespace Magento\Framework\Exception {
-    class LocalizedException extends \Exception
-    {
-        public function __construct($phrase, ?\Exception $cause = null) { parent::__construct((string) $phrase, 0, $cause); }
+    if (!class_exists(LocalizedException::class, false)) {
+        class LocalizedException extends \Exception
+        {
+            public function __construct($phrase, ?\Exception $cause = null) { parent::__construct((string) $phrase, 0, $cause); }
+        }
     }
-    class NoSuchEntityException extends LocalizedException {}
+    if (!class_exists(NoSuchEntityException::class, false)) {
+        class NoSuchEntityException extends LocalizedException {}
+    }
 }
 namespace Magento\Framework\App {
     class ResourceConnection
