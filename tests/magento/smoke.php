@@ -23,10 +23,10 @@ $check = static function ($ok, $message) {
 };
 $menu = $om->get(\Magento\Backend\Model\Menu\Config::class)->getMenu();
 $acl = $om->get(\Magento\Framework\Acl\Builder::class)->getAcl();
-foreach (['posts', 'health', 'analytics', 'assistant'] as $id) {
+foreach (['posts', 'health', 'analytics', 'assistant', 'mcp'] as $id) {
     $resource = 'ThirdParty_BlogArticle::' . $id;
     $check($acl->hasResource($resource), 'Missing ACL ' . $id);
-    if ($id !== 'assistant') {
+    if (!in_array($id, ['assistant', 'mcp'], true)) {
         $check($menu->get($resource), 'Missing menu ' . $id);
     }
 }
@@ -40,13 +40,27 @@ $health = $layout->createBlock(Health::class);
 $check(str_contains($health->setTemplate('ThirdParty_BlogArticle::health.phtml')->toHtml(), 'blog-audit'), 'Health template');
 $check($om->get(\Magento\Config\Model\Config\Structure::class)
     ->getElement('blogarticle/assistant/api_key')->getType() === 'obscure', 'API key configuration');
-$check($om->get(\Magento\Config\Model\Config\TypePool::class)
-    ->isPresent('blogarticle/assistant/api_key', 'sensitive'), 'Sensitive config export');
+$typePool = $om->get(\Magento\Config\Model\Config\TypePool::class);
+$check($typePool->isPresent('blogarticle/assistant/api_key', 'sensitive'), 'Sensitive API key config export');
+$check($typePool->isPresent('blogarticle/mcp/server_token', 'sensitive'), 'Sensitive MCP server token config export');
+$check($typePool->isPresent('blogarticle/mcp/external_servers', 'sensitive'), 'Sensitive MCP external servers config export');
+$mcpSettings = $om->get(\ThirdParty\BlogArticle\Model\Mcp\Settings::class);
+$check(!$mcpSettings->isServerEnabled(), 'Inbound MCP HTTP server must be off by default');
+$check(!$mcpSettings->isClientEnabled(), 'Outbound MCP client must be off by default');
+$mcpServer = $om->get(\ThirdParty\BlogArticle\Model\Mcp\Server::class);
+$mcpInit = json_decode((string) $mcpServer->handleJson('{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}'), true, 64, JSON_THROW_ON_ERROR);
+$check(($mcpInit['result']['serverInfo']['name'] ?? '') === 'forma-editorial-studio-magento', 'MCP initialize serverInfo');
+$studioStateRepo = $om->get(\ThirdParty\BlogArticle\Model\Editorial\Studio\StateRepository::class);
+$studioStateRepo->save(999999, ['brief' => ['overview' => 'Smoke'], 'design_preset' => 'warm-linen']);
+$loadedStudio = $studioStateRepo->load(999999);
+$check(($loadedStudio['design_preset'] ?? '') === 'warm-linen', 'Studio state DB persistence');
+$check($studioStateRepo->getDesignPreset(999999) === 'warm-linen', 'Studio design preset lookup');
+$studioStateRepo->delete(999999);
 $settings = new class extends Settings {
     public function __construct() {}
-    public function enabled(): bool { return true; }
-    public function model(): string { return 'test-model'; }
-    public function key(): string { return 'test-only'; }
+    public function enabled(?int $websiteId = null): bool { return true; }
+    public function model(?int $websiteId = null): string { return 'test-model'; }
+    public function key(?int $websiteId = null): string { return 'test-only'; }
 };
 $factory = new class extends CurlFactory {
     public function __construct() {}

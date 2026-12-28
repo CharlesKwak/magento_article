@@ -88,6 +88,18 @@
             <argument name="postFactory" xsi:type="object">ThirdParty\BlogArticle\Model\PostFactory</argument>
         </arguments>
     </type>
+    <type name="ThirdParty\BlogArticle\Controller\Adminhtml\Studio\Mcp">
+        <arguments>
+            <argument name="cacheTypeList" xsi:type="object">Magento\Framework\App\Cache\TypeListInterface</argument>
+            <argument name="reinitableConfig" xsi:type="object">Magento\Framework\App\Config\ReinitableConfigInterface</argument>
+            <argument name="storeManager" xsi:type="object">Magento\Store\Model\StoreManagerInterface</argument>
+        </arguments>
+    </type>
+    <type name="ThirdParty\BlogArticle\Controller\Mcp\Endpoint">
+        <arguments>
+            <argument name="storeManager" xsi:type="object">Magento\Store\Model\StoreManagerInterface</argument>
+        </arguments>
+    </type>
     <preference for="ThirdParty\BlogArticle\Api\PostRepositoryInterface"
                 type="ThirdParty\BlogArticle\Model\PostRepository"/>
     <preference for="ThirdParty\BlogArticle\Api\Data\PostInterface"
