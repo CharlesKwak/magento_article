@@ -1,6 +1,6 @@
 # Forma Editorial Studio for Magento 2 facts
 
-Forma Editorial Studio for Magento 2 (2.35.0 development) (`ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`) adds a single-screen 4-stage × 4-agent BYOK AI editorial studio, bidirectional MCP connections, buying guides, blog publishing and catalog checks to Magento Open Source or Adobe Commerce 2.4.8+ in the 2.4.x line. The module requires PHP ≥ 8.4 and a host with `magento/framework` ^103.0.
+Forma Editorial Studio for Magento 2 2.35.0 (`ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`) adds a single-screen 4-stage × 4-agent BYOK AI editorial studio, bidirectional MCP connections, buying guides, blog publishing and catalog checks to Magento Open Source or Adobe Commerce 2.4.8+ in the 2.4.x line. The module requires PHP ≥ 8.4 and a host with `magento/framework` ^103.0.
 
 ## Buying guides, discovery and analytics
 
@@ -34,7 +34,7 @@ Forma Editorial Studio for Magento 2 (2.35.0 development) (`ThirdParty_BlogArtic
 | A1 | Forma Editorial Studio for Magento 2 adds a blog and AI editorial studio to an existing Magento installation. |
 | A2 | Magento module name is `ThirdParty_BlogArticle`. |
 | A3 | Composer package name is `thirdparty/module-blog-article`. |
-| A4 | The development branch identifies itself as **2.35.0**. |
+| A4 | The current release is [**2.35.0**](https://github.com/forma-editorial/magento-editorial-studio/releases/tag/v2.35.0). |
 | A5 | License is **GPL-2.0-only**. |
 | A6 | Supported platform is Magento Open Source / Adobe Commerce **2.4.8+ within 2.4.x** with `magento/framework` **^103.0**. |
 | A7 | Requires **PHP ≥ 8.4**. |
@@ -124,6 +124,7 @@ Forma Editorial Studio for Magento 2 (2.35.0 development) (`ThirdParty_BlogArtic
 | A101 | Catalog search can show up to two relevant guides. This setting defaults to off. |
 | A102 | Search Console Pages CSV comparisons run locally in the browser. |
 | A103 | [Weekly digests](../DIGEST.md) require confirmed consent for a specific store and blog category. |
+| A104 | Version 2.35.0 raises the module's minimum PHP version from 8.1 to 8.4. |
 
 ## Scope
 

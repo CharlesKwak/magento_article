@@ -10,8 +10,8 @@ This inventory describes runtime services and development dependencies. Generate
 
 | Layer | What you need |
 |---|---|
-| Application host | Magento Open Source or Adobe Commerce **2.4.x** |
-| Language runtime | **PHP ≥ 8.4** (use the version pair Adobe documents for your Magento patch; Magento 2.4.8+ supports PHP 8.4) |
+| Application host | Magento Open Source or Adobe Commerce **2.4.8+ within 2.4.x** |
+| Language runtime | **PHP ≥ 8.4**. Choose a version that [Adobe supports for your exact Magento patch](https://experienceleague.adobe.com/en/docs/commerce-operations/installation-guide/system-requirements). The integration suite runs on PHP 8.4 with Magento Open Source 2.4.8. |
 | Database | A MySQL or MariaDB version supported by the host Magento patch |
 | Search / cache | Elasticsearch/OpenSearch + Redis as required by **Magento**, not by this module |
 | Module third-party PHP libs at runtime | **None** beyond Magento Framework |
@@ -46,7 +46,7 @@ The integration suite covers one Magento Open Source configuration. Test Adobe C
 
 | Component | Version / constraint | Supplier | License (as packaged) | Required |
 |---|---|---|---|---|
-| `ThirdParty_BlogArticle` source | 2.34.0 | This repository | GPL-2.0-only | Yes |
+| `ThirdParty_BlogArticle` source | 2.35.0 | This repository | GPL-2.0-only | Yes |
 | PHP | ≥ 8.4 | php.net / distro | PHP License | Yes |
 | `magento/framework` | ^103.0 | Adobe / Magento | OSL-3.0 / AFL-3.0 (Magento components) | Yes (peer via Magento) |
 
@@ -112,6 +112,10 @@ Run `setup:upgrade` to apply the module's declarative schema and patches. Each m
 | `post_tag`, `post_product` | Article relationships |
 | `comment` | Comment author, optional email, text, reply relationship and approval |
 | `analytics` | Impressions, clicks, cart additions and assisted orders by UTC day, store, post and product |
+| `studio_state`, `pattern` | Per-post Studio state and reusable store-view patterns |
+| `revision` | Proposed edits, scheduling information and article snapshots |
+| `search_daily` | Consented daily counts by native catalog search query ID |
+| `digest`, `digest_limit` | Store and topic consent, encrypted recipient addresses, delivery status and short-lived request limits |
 
 ---
 
@@ -119,7 +123,9 @@ Run `setup:upgrade` to apply the module's declarative schema and patches. Each m
 
 | Destination | Used by module at runtime? |
 |---|---|
-| [OpenAI Responses API](COMMERCE_GUIDES.md#how-can-an-editor-request-ai-suggestions) | Optional. Disabled by default. A confirmed editorial request sends selected text and task-specific context to OpenAI. |
+| [AI providers](AI_STUDIO.md) | Disabled by default. Confirmed requests send selected content and context to the configured OpenAI, Anthropic, Gemini or OpenAI-Compatible endpoint. |
+| [MCP](MCP_INTEGRATION.md) | Inbound HTTP and outbound connections to external tools are disabled by default. |
+| [Weekly digest](DIGEST.md) | Disabled by default. Magento mail handles email confirmation and delivery. |
 | Google reCAPTCHA | Optional. When enabled, the comment form uses Google resources and the server verifies tokens with Google. |
 | External images | Browsers may fetch media from configured hosts or URLs in articles. |
 | [Commerce analytics](ANALYTICS.md) | Disabled by default. Consented events use the store's own endpoint. Optional data layer events can be forwarded by merchant-configured tags. |
@@ -135,9 +141,9 @@ Run `setup:upgrade` to apply the module's declarative schema and patches. Each m
 |---|---|
 | Public access | Storefront search, articles, discovery endpoints, REST and GraphQL expose public content. Review store-level discovery and robots settings. |
 | Editor access | The storefront filters article HTML and image attributes. Limit Admin access and external editorial requests to authorized staff. |
-| Secrets | Optional reCAPTCHA and OpenAI integrations require credentials. The assistant key uses encrypted Magento configuration and is marked sensitive for export. |
+| Secrets | Exclude credentials and private digest links from logs and exports. |
 | License | Root `LICENSE` = GPL-2.0; `composer.json` = `GPL-2.0-only` (aligned from 1.1.0) |
-| Personal data | Comments include a name and may contain an email address. Review retention, analytics consent and content selected for external requests. |
+| Personal data | Comments include a name and may contain an email address. Digest subscriptions store encrypted email addresses and consent records. Review retention, analytics consent and content selected for external requests. |
 
 ---
 
@@ -201,7 +207,7 @@ GitHub Actions workflow (`.github/workflows/ci.yml`) currently:
 - `docs/`
 - `llms.txt`
 
-The default archive is `thirdparty-blog-article-2.34.0.zip`. The `--module-root` option creates `thirdparty-blog-article-module-2.34.0.zip` with module files, license and adjusted Composer autoload paths at the archive root. [Extract outside the store](INSTALLATION_GUIDE.md#method-c--manual-zip-package) to avoid overwriting Magento's root files.
+The default archive is `thirdparty-blog-article-2.35.0.zip`. The `--module-root` option creates `thirdparty-blog-article-module-2.35.0.zip` with module files, license and adjusted Composer autoload paths at the archive root. [Extract outside the store](INSTALLATION_GUIDE.md#method-c--manual-zip-package) to avoid overwriting Magento's root files.
 
 Both archives omit `vendor/`, `composer.lock` and Magento core. Install into an existing Magento environment.
 

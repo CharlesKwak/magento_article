@@ -1,42 +1,47 @@
 # Release Notes
 
-## 2.35.0 - Unreleased (develop)
+## 2.35.0 - 2026-12-28
 
-**Forma Editorial Studio for Magento 2** adds a four-stage editor, optional AI providers and bidirectional MCP connections. Editors can review changes to published guides and use catalog and search activity to decide what to update next.
+**Forma Editorial Studio for Magento 2** lets editors update a buying guide while the published article stays online. Shoppers can compare catalog details, choose what to add to their cart and follow a topic by email.
 
-`thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · GPL-2.0-only · Magento Open Source or Adobe Commerce 2.4.8+ (2.4.x) · `magento/framework` ^103.0 · PHP ≥ 8.4
+`thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · GPL-2.0-only · Magento Open Source or Adobe Commerce 2.4.8+ within 2.4.x · `magento/framework` ^103.0 · **PHP ≥ 8.4**
 
-### Publishing, shopping and retention
+> **Upgrade requirement.** The minimum PHP version has increased from 8.1 to 8.4. Verify the web, CLI and cron runtimes against your Magento patch before upgrading.
 
-- [Revisions](REVISIONS.md) preserve the live post while editors compare proposed changes. Reviewers can approve or schedule publication and restore an archived version as a new draft. A changed post or catalog can require a fresh review. Direct publishing remains available to roles with post write access.
-- [Studio patterns](PATTERNS_AND_INSIGHTS.md) support starter templates, copies and linked blocks with explicit updates. Batch proposals create a separate revision draft per selected article. The action skips an article if its live HTML differs from its stored wireframe. Editors can preview search metadata and check catalog warnings before publication.
-- [Shopping guides](SHOPPING.md) compare public attributes and support difference filtering and selected-item cart additions by default. Each product is validated separately. Earlier successful additions stay in the cart if a later one fails. Up-sells and cross-sells require merchant opt-in.
-- [Discovery and reports](PATTERNS_AND_INSIGHTS.md) can show guides alongside catalog results, flag repeated searches and compare article activity. Search recommendations and analytics default to off. Search Console comparison uses two local Pages CSV exports.
-- [Weekly digests](DIGEST.md) require store-level enablement and a confirmed topic subscription. Delivery rechecks publication, store and product availability. Recipients can unsubscribe while delivery is disabled.
+### Added in Phases 6–11
 
-### Added
+| Phase | What changes for merchants and readers |
+|---|---|
+| [6 · Revision review](https://github.com/forma-editorial/magento-editorial-studio/blob/v2.35.0/docs/REVISIONS.md) | Compare content, product links and Studio data. Approve immediately or schedule in UTC. Publication keeps the URL, comments and counters. Restore an archived version as a new draft. A changed post or catalog can require a new review. |
+| [7 · Product comparison](https://github.com/forma-editorial/magento-editorial-studio/blob/v2.35.0/docs/SHOPPING.md) | Choose up to five public catalog attributes per category, with optional unit labels and use cases. Readers can hide matching rows and compare two products at a time on mobile. |
+| [8 · Reusable layouts](https://github.com/forma-editorial/magento-editorial-studio/blob/v2.35.0/docs/PATTERNS_AND_INSIGHTS.md) | Start from a comparison, first purchase or kit template. Copy a layout or link one block. Review affected articles and propose revisions for up to 20 at once. A mismatched live article requires individual review. Preview search text and check product warnings before publication. |
+| [9 · Shopping from guides](https://github.com/forma-editorial/magento-editorial-studio/blob/v2.35.0/docs/SHOPPING.md) | Offer merchant-selected up-sells when a product is unavailable and cross-sells as extras. Shoppers choose eligible simple products. Each cart addition is checked independently, so successful additions remain if another fails. |
+| [10 · Search and reports](https://github.com/forma-editorial/magento-editorial-studio/blob/v2.35.0/docs/PATTERNS_AND_INSIGHTS.md) | Show up to two public guides in catalog search. Review terms with at least five consented views and compare article activity over 7, 30 or 90 days. Compare two Search Console Pages CSV exports in the browser without uploading them. |
+| [11 · Weekly email](https://github.com/forma-editorial/magento-editorial-studio/blob/v2.35.0/docs/DIGEST.md) | Readers confirm a subscription for one store and category. A weekly digest includes up to three eligible articles from the previous UTC week. It checks visibility and availability before sending. Readers can unsubscribe even when delivery is disabled. |
 
-- **Single-screen 4-stage × 4-agent AI Editorial Studio.** Mounted alongside the Classic Magento editor with bidirectional form sync and URL hash routing (`#mode=brief|sitemap|wireframe|design&breakpoint=desktop|tablet|mobile&agent=strategist|md|copywriter|designer`). Existing HTML posts are reverse-parsed into blocks on read via `WireframeParser`, and deterministic `WireframeCompiler` outputs strict allow-list HTML plus at most one `<p>[blog-products]</p>` marker. [AI Studio guide](AI_STUDIO.md)
-- **Customer-supplied BYOK multi-provider tokens.** Supports OpenAI (Responses API), Anthropic Claude (Messages API), Google Gemini (GenerateContent API) and OpenAI-Compatible custom HTTPS endpoints with SSRF protection (`EndpointGuard`), Default + Website scope inheritance, inline Studio configuration with live connection testing, `bin/magento blogarticle:ai:configure`, daily request limits and per-run token usage reporting.
-- **Bidirectional MCP connections.** Exposes an inbound JSON-RPC 2.0 MCP server over CLI stdio (`bin/magento blogarticle:mcp:serve`) and opt-in authenticated Streamable HTTP (`POST /blog/mcp/endpoint`, Bearer token verified via `hash_equals`, disabled by default), plus an outbound HTTPS MCP client so AI Studio agents can discover and invoke allow-listed read-only external MCP tools. Draft-only writes (`blog_save_draft`) default to off and never publish live posts. [MCP guide](MCP_INTEGRATION.md)
-- **Forma live preview and optional CSS presets.** Sandboxed `Design` stage renders storefront Forma CSS across desktop/tablet/mobile viewports with optional `data-blog-theme` presets (`forma`, `warm-linen`, `crisp-commerce`, `minimal-mono`). Default storefront rendering stays unchanged.
-- **Day-2 editorial deep links.** **Blog Content Health** and **Blog Commerce Analytics** rows link straight into AI Studio (`#mode=wireframe&agent=md`) for catalog refresh workflows.
-- **Sidecar persistence.** Added declarative schema table `thirdparty_blogarticle_studio_state` (`etc/db_schema.xml`, `Setup/Patch/Schema/AddStudioState.php`) without modifying existing post tables, REST or GraphQL contracts.
+### Studio and integrations
 
-### Changed
+- [Editorial Studio](https://github.com/forma-editorial/magento-editorial-studio/blob/v2.35.0/docs/AI_STUDIO.md) adds Brief, Sitemap, Wireframe and Design alongside the Classic Form. Manual editing and responsive previews work without an AI key. Merchants can configure their own OpenAI, Anthropic, Gemini or compatible HTTPS provider for optional drafting assistance.
+- [Model Context Protocol](https://github.com/forma-editorial/magento-editorial-studio/blob/v2.35.0/docs/MCP_INTEGRATION.md) adds a CLI server, an optional authenticated HTTP endpoint and an outbound client for approved tools. Draft writes require separate permission. Storefront WebMCP remains read-only.
 
-- Adopted the Forma Editorial Studio name while preserving the Magento module and Composer package identifiers.
-- Raised the minimum supported runtime to **PHP ≥ 8.4** across `composer.json`, GitHub Actions CI and the Magento Open Source 2.4.8 Docker integration suite (`markoshust/magento-php:8.4-fpm`) to stay on security-supported PHP releases.
-- Registered `blogarticle/mcp/server_token` and `blogarticle/mcp/external_servers` alongside `blogarticle/assistant/api_key` in `Magento\Config\Model\Config\TypePool` (`sensitive`).
-- Extended `etc/acl.xml` with `ThirdParty_BlogArticle::mcp`.
+### Changed and default settings
+
+- The Magento Blog Article Module now uses the Forma Editorial Studio name. Composer and Magento identifiers stay the same.
+- Attribute comparison and selected-item cart controls start enabled for eligible products. Substitutes, extras, guide results in catalog search, analytics and weekly email start disabled. Analytics also requires consent.
+- AI provider requests, inbound HTTP MCP and outbound MCP connections require explicit configuration. Direct post publishing remains available to roles with Blog Posts permission.
 
 ### Installation and upgrade
 
-1. Test the `develop` branch on staging and record the exact commit. Back up the database, media, configuration and code first.
-2. Run `php bin/magento setup:upgrade` for Studio, revision, pattern, search and digest tables. Compile DI, deploy assets and refresh caches. Review revision, approval and pattern permissions. Check Magento cron and the mail sender before enabling scheduled work.
-3. BYOK AI agents, inbound HTTP MCP and outbound external MCP servers start **disabled**. Configure encrypted tokens via **AI Studio → API Token / MCP**, **Stores → Configuration → Third Party → Blog Article**, or `php bin/magento blogarticle:ai:configure`.
+1. Back up the database, configuration, code and media. Follow the [installation guide](https://github.com/forma-editorial/magento-editorial-studio/blob/v2.35.0/docs/INSTALLATION_GUIDE.md) on staging. Pin Composer to `thirdparty/module-blog-article:2.35.0` through GitHub VCS or use one ZIP below.
+2. Verify the download against `SHA256SUMS`. For a manual installation, extract `thirdparty-blog-article-2.35.0.zip` outside Magento and copy only `app/code/ThirdParty/BlogArticle/`. The alternative `thirdparty-blog-article-module-2.35.0.zip` has the module manifest at the archive root.
+3. Enable `ThirdParty_BlogArticle` on a fresh installation. Run `php bin/magento setup:upgrade` for Studio state, revisions, patterns, search counters, subscriptions and rate limits. Compile DI, deploy static assets for your locales and refresh caches.
+4. Check role permissions, cron and store URLs. Test scheduled changes and mail with a staging inbox before enabling delivery. Verify catalog links and guest cart behavior with your theme.
 
-[Installation guide](INSTALLATION_GUIDE.md) · [Full comparison](https://github.com/forma-editorial/magento-editorial-studio/compare/v2.34.0...develop)
+### Verification
+
+The Docker integration suite uses Magento Open Source 2.4.8, PHP 8.4, MariaDB 11.4 and OpenSearch 3.1. It covers upgrade, DI compilation, revision conflicts and restoration, linked proposals, product selection, consent, catalog search and weekly digest delivery through a fake mail transport.
+
+[User guide](https://github.com/forma-editorial/magento-editorial-studio/blob/v2.35.0/docs/USER_GUIDE.md) · [Full comparison](https://github.com/forma-editorial/magento-editorial-studio/compare/v2.34.0...v2.35.0)
 
 ---
 

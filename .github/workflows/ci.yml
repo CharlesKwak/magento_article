@@ -109,7 +109,7 @@ jobs:
           test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/master" --jq '.object.sha')" = "$GITHUB_SHA"
           gh release create v2.35.0 *.zip SHA256SUMS \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest \
-            --title 'v2.35.0 · Forma AI Editorial Studio, BYOK & MCP' --notes-file notes.md
+            --title 'v2.35.0 · Forma Editorial Studio — Revisions, buying guides and weekly digests' --notes-file notes.md
 
   deploy:
     needs: [build, magento]

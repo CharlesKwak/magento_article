@@ -2,7 +2,11 @@
 
 ## What is Forma Editorial Studio for Magento 2?
 
-Forma Editorial Studio for Magento 2 (2.35.0 development) (`ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`) adds a single-screen 4-stage × 4-agent BYOK AI editorial studio, bidirectional MCP server/client support, blog posts, catalog-linked buying guides, categories, tags and moderated comments to Magento Open Source or Adobe Commerce 2.4.8+ in the 2.4.x line. It requires PHP ≥ 8.4 and a compatible Magento host with `magento/framework` ^103.0.
+Forma Editorial Studio for Magento 2 2.35.0 (`ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`) adds a single-screen 4-stage × 4-agent BYOK AI editorial studio, bidirectional MCP server/client support, blog posts, catalog-linked buying guides, categories, tags and moderated comments to Magento Open Source or Adobe Commerce 2.4.8+ in the 2.4.x line. It requires PHP ≥ 8.4 and a compatible Magento host with `magento/framework` ^103.0.
+
+## What changes when upgrading from 2.34.0?
+
+The PHP minimum rises from 8.1 to 8.4. Check your exact Magento patch against PHP 8.4, back up the store and test the [schema upgrade](../INSTALLATION_GUIDE.md#5-enable-and-upgrade) in staging. Review the new Admin permissions and check Magento cron before scheduling revisions or enabling the weekly digest.
 
 ## Can editors revise a live article without taking it offline?
 
@@ -66,7 +70,7 @@ The module targets **Magento Open Source and Adobe Commerce 2.4.8+ in the 2.4.x 
 
 ## How do I install ThirdParty_BlogArticle?
 
-Copy only `app/code/ThirdParty/BlogArticle/` from the `develop` checkout into the corresponding Magento directory or use the [GitHub VCS development instructions](../../README.md#installation). Run the following commands from the Magento root.
+Copy only `app/code/ThirdParty/BlogArticle/` from the [v2.35.0 release](https://github.com/forma-editorial/magento-editorial-studio/releases/tag/v2.35.0) into the matching Magento directory or follow the [GitHub VCS instructions](../INSTALLATION_GUIDE.md#method-b--composer-via-github-vcs) to install `thirdparty/module-blog-article:2.35.0`. Run the following commands from the Magento root.
 
 ```bash
 php bin/magento module:enable ThirdParty_BlogArticle

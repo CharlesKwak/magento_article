@@ -2,11 +2,11 @@
 
 Link products in the [post editor](COMMERCE_GUIDES.md) and use **Stores → Configuration → Third Party → Blog Article → Buying Guide Shopping** to choose comparison criteria and optional offers for a store view. Readers can compare catalog values, review alternative items and add just the products they select.
 
-Forma Editorial Studio for Magento 2 · `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · 2.35.0 development branch · Magento Open Source or Adobe Commerce 2.4.8+ in the 2.4.x line with `magento/framework` ^103.0 and PHP ≥ 8.4.
+Forma Editorial Studio for Magento 2 · `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · 2.35.0 · Magento Open Source or Adobe Commerce 2.4.8+ in the 2.4.x line with `magento/framework` ^103.0 and PHP ≥ 8.4.
 
 ## How do I choose the comparison attributes?
 
-Set **Compare Public Attributes** to Yes. Product attributes must have **Comparable on Storefront** and **Visible on Catalog Pages on Storefront** enabled. Supported inputs are text, dropdown, multiselect and boolean. Values come from the catalog for the selected store view. Leave **Category Comparison Profiles** empty to try the first five qualifying fields in catalog position order. This automatic selection skips rows with no values.
+Public attribute comparison and adding selected products to the cart are enabled by default. Substitute and accessory offers are disabled by default. Product attributes must have **Comparable on Storefront** and **Visible on Catalog Pages on Storefront** enabled. Supported inputs are text, dropdown, multiselect and boolean. Values come from the catalog for the selected store view. Leave **Category Comparison Profiles** empty to try the first five qualifying fields in catalog position order. This automatic selection skips rows with no values.
 
 For a more useful guide, choose three to five attributes that matter for the purchase. For example, use the following JSON if your catalog category 12 contains chairs and you store dimensions in centimeters.
 

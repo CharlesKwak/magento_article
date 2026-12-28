@@ -1,6 +1,6 @@
 # Composer installation and package publication
 
-Install **Forma Editorial Studio for Magento 2** 2.35.0 (`thirdparty/module-blog-article`, `ThirdParty_BlogArticle`) into an existing Magento Open Source or Adobe Commerce 2.4.x installation with PHP ≥ 8.4. Pin the release through a GitHub VCS repository. This route works independently of public Packagist availability.
+Install **Forma Editorial Studio for Magento 2** 2.35.0 (`thirdparty/module-blog-article`, `ThirdParty_BlogArticle`) into an existing Magento Open Source or Adobe Commerce 2.4.8+ installation in the 2.4.x line with PHP ≥ 8.4. Pin the release through a GitHub VCS repository. This route works independently of public Packagist availability.
 
 The host supplies `magento/framework` ^103.0. The module's [composer.json](../composer.json) records the framework expectation in `suggest` and `extra.magento` and requires PHP. Confirm your exact Magento patch, PHP and database combination against [Adobe’s system requirements](https://experienceleague.adobe.com/en/docs/commerce-operations/installation-guide/system-requirements).
 

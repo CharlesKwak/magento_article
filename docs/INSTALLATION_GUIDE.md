@@ -4,6 +4,8 @@ Install **Forma Editorial Studio for Magento 2** 2.35.0 (`thirdparty/module-blog
 
 Use [release v2.35.0](https://github.com/forma-editorial/magento-editorial-studio/releases/tag/v2.35.0) for the code and ZIP packages described here. Back up existing installations before upgrading. Review the [release notes](RELEASE_NOTES.md) for changes to AI Studio, MCP connections, product links, sample posts and optional services.
 
+**Upgrading from 2.34.0** raises the minimum PHP version from 8.1 to 8.4. Check both CLI and web runtimes against the installed Magento patch. Test the schema upgrade in staging, review [Admin permissions](#73-acl-restricted-admin-roles) and verify Magento cron for scheduled revisions and any enabled digests.
+
 ---
 
 ## 1. What this module does
@@ -45,7 +47,11 @@ After a successful install, the module:
 | Monthly archive URLs + sidebar | **Supported** |
 | Related posts by category/tags | **Supported** |
 | [Product cards, comparison and content health](COMMERCE_GUIDES.md) | Select products in Admin and review guides affected by catalog changes. Eligible simple products support direct cart additions. |
-| [Commerce analytics](ANALYTICS.md) and [editorial assistant](COMMERCE_GUIDES.md#how-can-an-editor-request-ai-suggestions) | Both disabled by default. Review consent and external processing before activation. |
+| [Commerce analytics](ANALYTICS.md) and [AI providers](AI_STUDIO.md) | Both disabled by default. Review consent and external processing before activation. |
+| [Revisions](REVISIONS.md) and [Studio patterns](PATTERNS_AND_INSIGHTS.md) | Propose updates without replacing live posts. Direct saves can still update live posts. Catalog search reporting is disabled by default. |
+| [Shopping](SHOPPING.md) | Comparison and selected-item cart actions start enabled. Substitute and accessory offers start disabled. |
+| [Weekly digest](DIGEST.md) | Disabled by default. Requires store and category consent, email confirmation, Magento mail and cron. |
+| [MCP](MCP_INTEGRATION.md) | Inbound HTTP and outbound connections are disabled by default. |
 | [Discovery feeds and read-only WebMCP](AI_DISCOVERY.md) | Enabled by default for eligible public articles. Review settings per store. |
 
 For dependency and runtime inventory (PHP, MySQL, Magento, SBOM-style notes), see [DEPENDENCIES_AND_SBOM.md](./DEPENDENCIES_AND_SBOM.md).
@@ -60,7 +66,7 @@ Use a staging copy of the target Magento store to verify the exact release, them
 
 | Component | Requirement | Notes |
 |---|---|---|
-| Magento Open Source / Adobe Commerce | **2.4.x** with host-provided `magento/framework` ^103.0 | The root `composer.json` records this expectation under `suggest` and `extra.magento`. Its only runtime `require` entry is PHP. |
+| Magento Open Source / Adobe Commerce | **2.4.8+ within 2.4.x** with host-provided `magento/framework` ^103.0 | The root `composer.json` records this expectation under `suggest` and `extra.magento`. Its only runtime `require` entry is PHP. |
 | PHP | **≥ 8.4** | Match your Magento patch version’s supported PHP list (Magento 2.4.8+ officially supports PHP 8.4) |
 | Database | MySQL or MariaDB version appropriate for your Magento patch | Check the host requirements before deployment. |
 | Search engine | Elasticsearch / OpenSearch as required by Magento | Not used by this module, but required by Magento itself |
@@ -158,7 +164,7 @@ bash scripts/package_module.sh --module-root
 
 ## 5. Enable and upgrade
 
-Run these commands from **`$MAGENTO_ROOT`** as the Magento file owner. Run `setup:upgrade` to apply schema and data patches, including the analytics table introduced in 2.34.0. Follow the host's maintenance and deployment procedure.
+Run these commands from **`$MAGENTO_ROOT`** as the Magento file owner. Run `setup:upgrade` to apply schema and data patches, including tables for Studio state, revisions, reusable patterns, daily search counts, digest subscriptions and request limits. Follow the host's maintenance and deployment procedure.
 
 ```bash
 cd "$MAGENTO_ROOT"
@@ -222,7 +228,7 @@ Expected columns:
 
 ## 6. Sample data
 
-In 2.34.0 the first application of `AddSampleBlogPosts` inserts two **disabled** posts when the post table is empty. A populated table is left alone. Magento records successful data patches, so rerunning `setup:upgrade` on a store that already applied this patch does not create new examples or change their publishing status.
+Since 2.34.0 the first application of `AddSampleBlogPosts` inserts two **disabled** posts when the post table is empty. A populated table is left alone. Magento records successful data patches, so rerunning `setup:upgrade` on a store that already applied this patch does not create new examples or change their publishing status.
 
 The earlier `v2.33.0` tag inserts enabled examples in an empty table. Check **Content → Blog Posts** after upgrading and review any public sample content before launch.
 
@@ -257,6 +263,9 @@ Open **System → Permissions → User Roles → [Role] → Role Resources** and
 |---|---|
 | Edit posts | **Blog Posts** (`ThirdParty_BlogArticle::posts`). Product search also requires catalog product access. |
 | Review catalog warnings | **Blog Content Health** (`ThirdParty_BlogArticle::health`) and catalog product access |
+| Propose revisions | **Edit Blog Revisions** (`ThirdParty_BlogArticle::revisions`) and catalog product access |
+| Approve or schedule revisions | Revision permissions plus **Approve Blog Revisions** (`ThirdParty_BlogArticle::approve_revisions`) |
+| Manage patterns | **Manage Studio Pattern Library** (`ThirdParty_BlogArticle::patterns`). Batch proposals also require Blog Posts, Edit Blog Revisions and catalog product access. |
 | View interaction counts | **Blog Commerce Analytics** (`ThirdParty_BlogArticle::analytics`) |
 | Request editorial suggestions | **Use Blog Editorial Assistant** (`ThirdParty_BlogArticle::assistant`), Blog Posts and catalog product access |
 

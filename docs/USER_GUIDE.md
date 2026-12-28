@@ -2,7 +2,7 @@
 
 Use **Content → Blog Posts** to publish articles, connect products and preview buying guides. Review the links in **Blog Content Health** after catalog changes.
 
-**Forma Editorial Studio for Magento 2** · `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · 2.35.0 development · Magento Open Source or Adobe Commerce 2.4.8+ within 2.4.x · `magento/framework` ^103.0 · PHP ≥ 8.4
+**Forma Editorial Studio for Magento 2** · `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · 2.35.0 · Magento Open Source or Adobe Commerce 2.4.8+ within 2.4.x · `magento/framework` ^103.0 · PHP ≥ 8.4
 
 For install steps, see [INSTALLATION_GUIDE.md](./INSTALLATION_GUIDE.md).  
 For runtime dependencies and SBOM-style inventory, see [DEPENDENCIES_AND_SBOM.md](./DEPENDENCIES_AND_SBOM.md).
@@ -95,7 +95,7 @@ This module provides a **database-backed blog post list** with Admin management:
 | GraphQL | `/graphql` (`blogPosts`, `blogPost`) | Public read + search |
 | Widget | **Content → Widgets** | “Blog Article — Recent Posts” |
 
-### What you can do in 2.35.0 development
+### What you can do in 2.35.0
 
 - Search and page through the storefront blog list; open clean post/category/tag URLs.
 - Post detail: breadcrumbs, reading time, share/copy link, prev/next, clickable tags/category.
@@ -343,7 +343,7 @@ Use Admin or the module's CLI commands for edits so the module can validate prod
 
 ## 6. Multi-store / localization notes
 
-| Topic | Behavior in 2.35.0 development |
+| Topic | Behavior in 2.35.0 |
 |---|---|
 | Multi-website / store view | Posts may target a store via `store_id` (0/NULL = all views) |
 | Translation of post content | Each post has one title and body. Review optional AI translations before saving separate posts with distinct URL keys for each store view. |

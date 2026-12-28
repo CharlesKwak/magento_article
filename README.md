@@ -2,28 +2,43 @@
 
 # Forma Editorial Studio for Magento 2
 
-**Forma Editorial Studio for Magento 2** (2.35.0 development) lets editors build buying guides, review changes without interrupting a live article and see where shoppers need more help. Readers can compare products, choose items for their cart and follow a topic by email.
+**Forma Editorial Studio 2.35.0** turns a Magento blog post into a buying guide. Editors can revise a published article without taking it offline. Readers can compare catalog details, add selected products to the cart and subscribe to a weekly digest by topic.
 
-The [v2.34.0 tag](https://github.com/forma-editorial/magento-editorial-studio/tree/v2.34.0) preserves the previous release. This development branch targets Magento Open Source and Adobe Commerce 2.4.8+ in the 2.4.x line. The four-stage editor works without an API key. Merchants can connect their own AI providers and MCP tools.
+[![CI/CD](https://github.com/forma-editorial/magento-editorial-studio/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/forma-editorial/magento-editorial-studio/actions/workflows/ci.yml)
+[**Download v2.35.0**](https://github.com/forma-editorial/magento-editorial-studio/releases/tag/v2.35.0) · [Release notes](docs/RELEASE_NOTES.md) · [Installation](#installation) · [Upgrade](#upgrading-to-2350) · [Storefront preview](#storefront-preview)
 
-[![CI/CD](https://github.com/forma-editorial/magento-editorial-studio/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/forma-editorial/magento-editorial-studio/actions/workflows/ci.yml)
-**[2.35.0 development](https://github.com/forma-editorial/magento-editorial-studio/tree/develop)** · `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · PHP ≥ 8.4 · `magento/framework` ^103.0 · [GPL-2.0-only](LICENSE)
-
-[AI Studio](#single-screen-4-stage--4-agent-ai-studio) · [BYOK Tokens](#customer-supplied-byok-tokens) · [MCP Integration](#bidirectional-mcp-connections) · [Storefront Preview](#storefront-preview) · [Installation](#installation) · [Upgrade](#upgrading-to-2350) · [Testing](#development-and-testing)
-
----
-
-## From a draft to a returning reader
-
-| Task | Where to start |
+| Requirement | Details |
 |---|---|
-| Change a published guide | [Compare, approve, schedule or restore a revision](docs/REVISIONS.md) while keeping its public URL. |
-| Reuse a successful layout | [Insert a template or linked block](docs/PATTERNS_AND_INSIGHTS.md) and propose updates as separate drafts for selected articles. |
-| Help shoppers choose | [Compare public attributes, show differences and add selected items](docs/SHOPPING.md). Review catalog links before enabling alternatives and accessories. |
-| Find the next article to improve | [Review product trends, unresolved searches and Search Console exports](docs/PATTERNS_AND_INSIGHTS.md). CSV comparisons run in the browser. |
-| Invite readers back | [Enable weekly topic email](docs/DIGEST.md) with a separate confirmation and unsubscribe link per store and category. |
+| Host | Existing Magento Open Source or Adobe Commerce 2.4.8+ store in the 2.4.x line |
+| Runtime | **PHP ≥ 8.4** and `magento/framework` ^103.0. Use a PHP version supported by your Magento patch. |
+| Composer package | `thirdparty/module-blog-article` |
+| Magento module | `ThirdParty_BlogArticle` (Magento Blog Article Module) |
+| License | [GPL-2.0-only](LICENSE) |
 
-Catalog search suggestions for guides, commerce analytics and the weekly digest default to off. Public attribute comparison and selected-item cart controls default to on.
+> **Upgrading from 2.34.0?** The minimum PHP version rises from 8.1 to 8.4. Verify the web, CLI and cron runtimes before updating. The package and module names stay the same.
+
+## What’s new in 2.35.0
+
+A chair guide can now show which models fit a narrow room. Choose width and seat height from the catalog, show only the differences, and offer a merchant-selected alternative when a chair becomes unavailable. The editor can review a replacement recommendation before it goes live at the original URL.
+
+| Workflow | What you can do |
+|---|---|
+| [6 · Revisions](docs/REVISIONS.md) | Compare the live article with a draft, including product links and Studio blocks. Approve now, schedule in UTC or restore an earlier version for review. |
+| [7 · Product comparison](docs/SHOPPING.md) | Choose up to five public attributes by catalog category. Readers can filter for differences and compare two products at a time on mobile. |
+| [8 · Templates and shared blocks](docs/PATTERNS_AND_INSIGHTS.md) | Start with a comparison, a first purchase or a kit. Preview search metadata, check catalog warnings and propose a separate revision for each selected article that uses a linked block. |
+| [9 · Shopping from a guide](docs/SHOPPING.md) | Use catalog up-sells as alternatives and cross-sells as extras. Shoppers select eligible simple products and see a result for each cart addition. |
+| [10 · Search and editorial reports](docs/PATTERNS_AND_INSIGHTS.md) | Show up to two guides in catalog search. Review repeated searches with no products or clicks, compare article trends and check two Search Console CSV exports locally. |
+| [11 · Weekly digest](docs/DIGEST.md) | Let readers confirm a subscription for one store and topic. Each digest checks that its articles are still eligible and includes an unsubscribe link. |
+
+**Default settings.** Attribute comparisons and selected-item cart controls are enabled where eligible. Alternative products, extras, catalog search integration, analytics and weekly email each require configuration. Analytics also requires consent.
+
+### Publish your first guide
+
+1. Open **Content → Blog Posts** and create a draft. Choose the store view and link two catalog products.
+2. In **Wireframe**, insert a template, edit the copy and run **Check before publishing**. Apply the wireframe to the article and preview it in **Design**.
+3. Save and publish the guide. For later updates, submit a revision and compare it in **Content → Blog Revisions**. Review [role permissions](docs/REVISIONS.md) if contributors should only propose changes.
+
+The four-stage editor works without an API key. Optional [AI providers](#customer-supplied-byok-tokens) and [MCP connections](#bidirectional-mcp-connections) can assist with drafting and catalog checks.
 
 ## Architecture overview
 
@@ -59,10 +74,16 @@ flowchart LR
 
     Agents -->|"Server-side proxy (BYOK)"| LLM
     Agents <-->|"Allow-listed read-only tools"| OutMCP
-    Studio -->|"Deterministic WireframeCompiler"| Writer
+    Studio -->|"Submit draft"| Review["Blog Revisions"]
+    Review -->|"Approve or schedule"| Writer
+    Studio -->|"Direct save with permission"| Writer
+    Studio <--> Patterns["Store-scoped pattern library"]
+    Catalog --> Compare["Attribute comparison and offers"]
+    Compare --> Forma
+    Forma --> Digest["Weekly digest for confirmed subscribers"]
     Studio <--> State
     Catalog --> Studio
-    Health -->|"Day-2 deep links"| Studio
+    Health -->|"Review article"| Studio
     Writer --> Forma
     InMCP <--> Core
     Forma --> WebMCP
@@ -92,11 +113,11 @@ Open **Content → Blog Posts** to create or edit an article. **AI Studio** moun
 | **Copywriter** | Brand-consistent product descriptions, excerpts, localization | Draft full wireframe, Rewrite selected block, Write excerpt (≤200 chars), Translate while locking SKUs & numbers |
 | **Designer** | Visual rhythm, scannability, responsive polish | Audit reading rhythm & mobile layout, Recommend Forma theme preset |
 
-> **Assembled, not raw-generated:** Agents return structured JSON patches rather than raw HTML, treat all article text, catalog values, and MCP responses as untrusted source data, require explicit review and apply (with Undo), and **never auto-publish a post**. Existing HTML posts open cleanly in AI Studio via `WireframeParser`.
+Agents propose structured edits. Review a proposal before applying it or use **Undo** to revert it. They cannot publish an article. Studio can also parse existing HTML into editable blocks.
 
-**Day-2 operations loop:** **Content → Blog Content Health** flags out-of-stock/disabled SKUs or price mismatches with a direct **Fix with MD Agent** link (`#mode=wireframe&agent=md`), and **Content → Blog Commerce Analytics** links directly to **Optimize with AI Team**.
+**Content → Blog Content Health** links availability and price warnings to the merchandising tools. **Content → Blog Commerce Analytics** opens the corresponding article in Studio.
 
-Full walkthrough: [AI Studio & BYOK Guide](docs/AI_STUDIO.md)
+[AI Studio and provider setup](docs/AI_STUDIO.md)
 
 ---
 
@@ -162,7 +183,7 @@ Full protocol & security reference: [MCP Integration Guide](docs/MCP_INTEGRATION
 
 ## Storefront preview
 
-The storefront keeps the clean **Forma** editorial design system untouched by default. Optional `data-blog-theme` CSS variable presets (`warm-linen`, `crisp-commerce`, `minimal-mono`) can be previewed and applied per article from the Studio **Design** stage without altering default theme styling.
+The screenshots show the English journal and article layouts. In **Design**, preview desktop, tablet and mobile widths and choose a theme preset for the article.
 
 ### Desktop · 1440px
 
@@ -197,14 +218,16 @@ Choose **one** installation method on a staging store first and run Magento comm
 ```bash
 cd "$MAGENTO_ROOT"
 composer config repositories.blogarticle vcs https://github.com/forma-editorial/magento-editorial-studio
-composer require thirdparty/module-blog-article:dev-develop
+composer require thirdparty/module-blog-article:2.35.0
 ```
 
 Review the source commit in the host project's `composer.lock` and keep the lockfile for reproducible builds.
 
 ### Option B — Copy the module
 
-Check out the [develop branch](https://github.com/forma-editorial/magento-editorial-studio/tree/develop) outside your Magento root. Copy only `app/code/ThirdParty/BlogArticle/` to the matching directory. Keep Magento's root `composer.json` intact. Use one installation method per store.
+Download the [app/code ZIP](https://github.com/forma-editorial/magento-editorial-studio/releases/download/v2.35.0/thirdparty-blog-article-2.35.0.zip) and [SHA256SUMS](https://github.com/forma-editorial/magento-editorial-studio/releases/download/v2.35.0/SHA256SUMS). Verify the archive, extract it **outside the Magento root**, then copy only `app/code/ThirdParty/BlogArticle/` into the matching path. Preserve the host's `composer.json`.
+
+The [module-root ZIP](https://github.com/forma-editorial/magento-editorial-studio/releases/download/v2.35.0/thirdparty-blog-article-module-2.35.0.zip) contains `registration.php` and the module's own `composer.json` at the archive root. It is an alternative layout for packaging tools. Install only one copy of the module.
 
 ### Enable and verify
 
@@ -221,7 +244,7 @@ An empty fresh installation seeds two disabled draft examples. Manage articles a
 
 ### Upgrading to 2.35.0
 
-1. Verify PHP ≥ 8.4 and the supported environment for your Magento patch. Back up code, configuration, media and database on staging.
+1. Confirm your Magento patch supports PHP ≥ 8.4. Back up the database, media, configuration and code. Test the upgrade on staging first.
 2. Update the module and run `php bin/magento setup:upgrade` for Studio state, revisions, patterns, daily search counts, subscriptions and rate limits.
 3. Compile DI, redeploy assets for active locales and clean caches. Check Magento cron for scheduled revisions and email. Test outgoing mail with a staging sink.
 4. Review role permissions. **Save Post** can still publish directly. Give revision-only contributors the revision editor and catalog permissions and withhold direct write access.
@@ -268,7 +291,7 @@ bash scripts/package_module.sh
 bash scripts/package_module.sh --module-root
 ```
 
-The [Docker integration suite](tests/magento/README.md) provisions a disposable **Magento Open Source 2.4.8** store with **PHP 8.4 (`markoshust/magento-php:8.4-fpm`)**, **MariaDB 11.4** and **OpenSearch 3.1** to test installation, `setup:upgrade`, `setup:di:compile`, catalog visibility, CSV migration, 301 redirects, analytics, ACLs, MCP initialization, Studio DB persistence, and guest storefront HTTP flows.
+The [Docker integration suite](tests/magento/README.md) provisions a disposable **Magento Open Source 2.4.8** store with **PHP 8.4 (`markoshust/magento-php:8.4-fpm`)**, **MariaDB 11.4** and **OpenSearch 3.1** to test installation, `setup:upgrade`, `setup:di:compile`, catalog visibility, CSV migration, 301 redirects, analytics, ACLs, MCP initialization, Studio DB persistence, revision conflicts and restoration, linked template updates, guest cart selections, catalog search and confirmed digest delivery with a fake mail transport.
 
 [CI workflow runs](https://github.com/forma-editorial/magento-editorial-studio/actions/workflows/ci.yml) execute on pull requests and pushes to `develop`, `master` and `main`.
 

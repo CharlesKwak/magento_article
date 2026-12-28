@@ -2,7 +2,7 @@
 
 In **Content → Blog Posts**, open **Wireframe → Templates, linked blocks and publication checks**. Start with a guide template, reuse a block, or check a recommendation. In **Content → Blog Commerce Analytics**, look for unanswered catalog searches and articles with falling product clicks.
 
-Forma Editorial Studio for Magento 2 (Magento Blog Article Module) · `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · 2.35.0 development · Magento Open Source or Adobe Commerce 2.4.8+ within 2.4.x, Magento Framework ^103.0 and PHP ≥ 8.4. Apply the schema upgrade and run Magento cron. These features require no AI provider.
+Forma Editorial Studio for Magento 2 (Magento Blog Article Module) · `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · 2.35.0 · Magento Open Source or Adobe Commerce 2.4.8+ within 2.4.x, Magento Framework ^103.0 and PHP ≥ 8.4. Apply the schema upgrade and run Magento cron. These features require no AI provider.
 
 ## How do I create and reuse a pattern?
 
