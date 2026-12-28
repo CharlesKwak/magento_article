@@ -11,19 +11,46 @@ permissions:
 
 jobs:
   magento:
+    name: Magento ${{ matrix.magento }} / PHP ${{ matrix.php }} / MariaDB ${{ matrix.db }}
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - magento: '2.4.8-p5'
+            php: '8.3'
+            db: '11.4'
+          - magento: '2.4.8-p5'
+            php: '8.4'
+            db: '11.4'
+          - magento: '2.4.9'
+            php: '8.5'
+            db: '11.8'
     env:
       COMPOSE_FILE: tests/magento/compose.yaml
+      BLOG_MAGENTO_VERSION: ${{ matrix.magento }}
+      BLOG_PHP_VERSION: ${{ matrix.php }}
+      BLOG_DB_VERSION: ${{ matrix.db }}
+      BLOG_INSTALL_METHOD: zip
+      BLOG_VCL_PATH: /tmp/forma-blog.vcl
     steps:
       - uses: actions/checkout@v5
       - name: Start disposable services
         run: docker compose up -d --wait --wait-timeout 240
-      - name: Install, compile and test Magento Open Source
+      - name: Install the module ZIP with Composer and run storefront and integration tests
         run: docker compose exec -T shop bash /checks/run.sh
+      - name: Compile in production mode, deploy both locales and generate Varnish configuration
+        run: docker compose exec -T shop bash /checks/production.sh
+      - name: Verify storefront cache hits and visibility through Varnish
+        run: |
+          docker compose exec -T -d shop php -d memory_limit=2G -d zlib.output_compression=0 -S 0.0.0.0:8080 -t pub /checks/router.php
+          docker compose cp shop:/tmp/default.vcl "$BLOG_VCL_PATH"
+          docker compose --profile production up -d --no-deps cache
+          docker compose exec -T shop bash /checks/varnish.sh
       - name: Remove test services and anonymous volumes
         if: always()
-        run: docker compose down -v
+        run: docker compose --profile production down -v
   build:
     runs-on: ubuntu-latest
     outputs:
@@ -37,13 +64,15 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
-          extensions: mbstring, intl, dom
+          extensions: mbstring, intl, dom, zip
       - name: Install dependencies
         run: composer install --no-interaction --no-progress
       - name: PHP tests and syntax
         run: |
           ./vendor/bin/phpunit --configuration tests/phpunit.xml
-          find app tests scripts/preview -type f \( -name '*.php' -o -name '*.phtml' \) -print0 | xargs -0 -n1 php -l
+          find app tests scripts -type f \( -name '*.php' -o -name '*.phtml' \) -print0 | xargs -0 -n1 php -l
+      - name: Check Magento coding standards
+        run: bash scripts/check_magento_cs.sh
       - name: JavaScript behavior and preview build
         run: |
           for test in tests/js/*.test.js; do node --unhandled-rejections=strict "$test"; done

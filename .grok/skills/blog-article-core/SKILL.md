@@ -17,10 +17,10 @@ Apply this skill whenever you work in the `magento-editorial-studio` repository.
 - Product: Forma Editorial Studio for Magento 2
 - Module: `ThirdParty_BlogArticle`
 - Package: `thirdparty/module-blog-article`
-- Version: **2.35.0** (confirm in `composer.json` / `etc/module.xml` if stale)
+- Version: **2.35.1** (unreleased) (confirm in `composer.json` / `etc/module.xml` if stale)
 - Code root: `app/code/ThirdParty/BlogArticle/`
 - License: GPL-2.0-only
-- Platform: Magento 2.4.8+ (2.4.x), PHP ≥ 8.4, `magento/framework` ^103.0
+- Platform: Magento 2.4.8+ (2.4.x), PHP ≥ 8.3, `magento/framework` ^103.0.8
 
 ## Always do
 
@@ -40,7 +40,7 @@ Apply this skill whenever you work in the `magento-editorial-studio` repository.
 | GraphQL | `etc/schema.graphqls` + `Model/Resolver/` |
 | REST | `etc/webapi.xml` + repositories |
 | CLI | `Console/Command/` |
-| DB schema changes | `Setup/Patch/Schema/` |
+| DB schema changes | `etc/db_schema.xml`, `etc/db_schema_whitelist.json`, `Setup/Patch/Schema/` |
 | Seed data | `Setup/Patch/Data/` |
 | Templates | `view/frontend/`, `view/adminhtml/` |
 | Tests | `tests/` |

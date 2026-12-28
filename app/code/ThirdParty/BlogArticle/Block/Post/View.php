@@ -839,8 +839,8 @@ class View extends Template implements IdentityInterface
     private function slugifyHeading(string $text): string
     {
         $text = strtolower($text);
-        if (function_exists('iconv')) {
-            $trans = @iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $text);
+        if (function_exists('iconv') && mb_check_encoding($text, 'UTF-8')) {
+            $trans = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $text);
             if (is_string($trans) && $trans !== '') {
                 $text = $trans;
             }

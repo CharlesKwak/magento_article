@@ -7,7 +7,7 @@ namespace ThirdParty\BlogArticle\Model\Analytics;
  * A fixed 30-minute window per store, article and catalog product.
  * Keep the bounded history only in the existing storefront session.
  */
-final class Window
+class Window
 {
     public const TTL = 1800;
     private const MAX_PAIRS = 100;

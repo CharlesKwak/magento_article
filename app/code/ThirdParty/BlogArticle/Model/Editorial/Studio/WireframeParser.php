@@ -6,7 +6,7 @@ namespace ThirdParty\BlogArticle\Model\Editorial\Studio;
 /**
  * Parses existing storefront/WYSIWYG post HTML into Studio sitemap nodes and wireframe blocks.
  */
-final class WireframeParser
+class WireframeParser
 {
     private const IGNORED_TAGS = [
         'script', 'style', 'iframe', 'object', 'embed', 'svg', 'math',

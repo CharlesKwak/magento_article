@@ -7,7 +7,7 @@ use ThirdParty\BlogArticle\Model\Discovery\ArticleText;
 use ThirdParty\BlogArticle\Model\Discovery\RobotsPolicy;
 
 /** Pure checks. Never follow links or change catalog or article data. */
-final class Inspection
+class Inspection
 {
     public function inspect(array $article, array $products, int $cutoff, bool $storeAllows): array
     {

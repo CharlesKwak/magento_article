@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace ThirdParty\BlogArticle\Model\Import;
 
 /** Replace explicitly mapped featured images and quoted image sources in HTML, offline. */
-final class MediaMap
+class MediaMap
 {
     public function __construct(private array $map = [])
     {

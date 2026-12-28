@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace ThirdParty\BlogArticle\Model\Discovery;
 
-final class RobotsPolicy
+class RobotsPolicy
 {
     public static function allowsIndexing(?string $robots): bool
     {

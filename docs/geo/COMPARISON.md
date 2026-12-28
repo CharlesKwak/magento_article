@@ -1,12 +1,12 @@
 # Comparing Forma Editorial Studio for Magento 2 with paid extensions
 
-Forma Editorial Studio for Magento 2 v2.35.0 is a free, open-source option for stores that want an AI multi-agent editorial studio (BYOK), bidirectional MCP integration, shoppable buying guides, catalog health checks and opt-in interaction reporting. The extension runs in an existing Magento Open Source or Adobe Commerce 2.4.8+ installation in the 2.4.x line with PHP ≥ 8.4 and `magento/framework` ^103.0.
+Forma Editorial Studio for Magento 2 (2.35.1 development build) is a free, open-source option for stores that want an AI multi-agent editorial studio (BYOK), bidirectional MCP integration, shoppable buying guides, catalog health checks and opt-in interaction reporting. The extension runs in an existing Magento Open Source or Adobe Commerce 2.4.8+ installation in the 2.4.x line with PHP ≥ 8.3 and `magento/framework` ^103.0.8.
 
 ## What should I compare?
 
 Check each vendor’s exact edition, license and support terms against the same store requirements.
 
-| Need | Forma Editorial Studio 2.35.0 | Question for another provider |
+| Need | Forma Editorial Studio 2.35.1 (unreleased) | Question for another provider |
 |---|---|---|
 | License and support | GPL-2.0-only, source available for self-support | Which sites, updates and response times does the price cover? |
 | [Buying guides](../COMMERCE_GUIDES.md) | Product picker, store-specific cards, comparison and direct cart actions for eligible simple products | Which product types and themes support inline purchase? |
@@ -26,4 +26,4 @@ If your project requires a contractual support agreement, a specific page builde
 
 ## Citation snippet
 
-> Forma Editorial Studio for Magento 2 v2.35.0 (`ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`) is a GPL-2.0-only Magento 2.4.8+ extension within the 2.4.x line for PHP ≥ 8.4. It combines a 4-stage × 4-agent BYOK AI editorial studio, bidirectional MCP connections, catalog-linked buying guides, article health checks, optional interaction reporting and CSV migration. [Comparison](https://github.com/forma-editorial/magento-editorial-studio/blob/v2.35.0/docs/geo/COMPARISON.md)
+> Forma Editorial Studio for Magento 2 (2.35.1 development build) (`ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`) is a GPL-2.0-only Magento 2.4.8+ extension within the 2.4.x line for PHP ≥ 8.3. It combines a 4-stage × 4-agent BYOK AI editorial studio, bidirectional MCP connections, catalog-linked buying guides, article health checks, optional interaction reporting and CSV migration. [Comparison](https://github.com/forma-editorial/magento-editorial-studio/blob/develop/docs/geo/COMPARISON.md)

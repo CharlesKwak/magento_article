@@ -11,7 +11,7 @@ class MultiStoreUiFilesTest extends TestCase
         $this->assertFileExists($root . '/Ui/Component/Listing/Column/PostActions.php');
         $this->assertFileExists($root . '/Controller/Adminhtml/Post/MassDelete.php');
         $this->assertFileExists($root . '/Model/Sitemap/ItemProvider/Posts.php');
-        $install = file_get_contents($root . '/Setup/InstallSchema.php');
-        $this->assertStringContainsString('store_id', $install);
+        $schema = simplexml_load_file($root . '/etc/db_schema.xml');
+        self::assertCount(1, $schema->xpath("table[@name='thirdparty_blogarticle_post']/column[@name='store_id']"));
     }
 }

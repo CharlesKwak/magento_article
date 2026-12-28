@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace ThirdParty\BlogArticle\Model\Digest;
 
 /** UTC boundaries are shared by all workers, regardless of the store's locale. */
-final class Policy
+class Policy
 {
     public const CONFIRM_SECONDS = 86400;
     public const WEEK_SECONDS = 604800;

@@ -35,12 +35,23 @@ class AdminCrudFilesTest extends TestCase
         }
     }
 
-    public function testInstallSchemaDefinesUrlKeyAndStatus(): void
+    public function testDeclarativeSchemaDefinesLegacyTablesAndKeys(): void
     {
-        $path = dirname(__DIR__, 2) . '/app/code/ThirdParty/BlogArticle/Setup/InstallSchema.php';
-        $content = file_get_contents($path);
-        $this->assertNotFalse($content);
-        $this->assertStringContainsString("'url_key'", $content);
-        $this->assertStringContainsString("'is_active'", $content);
+        $path = dirname(__DIR__, 2) . '/app/code/ThirdParty/BlogArticle/etc/db_schema.xml';
+        $schema = simplexml_load_file($path);
+        self::assertNotFalse($schema);
+        foreach (['category', 'tag', 'post', 'post_tag', 'comment'] as $name) {
+            $tables = $schema->xpath("table[@name='thirdparty_blogarticle_$name']");
+            self::assertCount(1, $tables, $name);
+            $table = $tables[0];
+            $keys = $name === 'post_tag' ? ['post_id', 'tag_id'] : [$name . '_id'];
+            $columns = $table->xpath("constraint[@referenceId='PRIMARY']/column/@name");
+            self::assertSame($keys, array_map('strval', $columns), $name);
+            if (in_array($name, ['category', 'tag', 'post'], true)) {
+                self::assertCount(1, $table->xpath("column[@name='is_active' and @default='1']"));
+                self::assertCount(1, $table->xpath("column[@name='url_key']"));
+                self::assertCount(1, $table->xpath("constraint[@xsi:type='unique']/column[@name='url_key']"));
+            }
+        }
     }
 }

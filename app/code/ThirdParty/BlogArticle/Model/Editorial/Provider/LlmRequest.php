@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace ThirdParty\BlogArticle\Model\Editorial\Provider;
 
-final class LlmRequest
+class LlmRequest
 {
     /**
      * @param array<string, mixed>|null $jsonSchema

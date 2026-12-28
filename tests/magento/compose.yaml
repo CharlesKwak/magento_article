@@ -1,7 +1,7 @@
 # Disposable integration project. No host ports, no production credentials or Magento mounts.
 services:
   db:
-    image: mariadb:11.4
+    image: mariadb:${BLOG_DB_VERSION:-11.4}
     environment:
       MARIADB_RANDOM_ROOT_PASSWORD: "yes"
       MARIADB_DATABASE: blogtest
@@ -25,11 +25,23 @@ services:
       timeout: 5s
       retries: 50
   shop:
-    image: markoshust/magento-php:8.4-fpm
+    image: markoshust/magento-php:${BLOG_PHP_VERSION:-8.4}-fpm
     entrypoint: ["sleep", "infinity"]
     working_dir: /var/www/html
     environment:
       BLOG_INTEGRATION_FIXTURE: "yes"
+      BLOG_INSTALL_METHOD: ${BLOG_INSTALL_METHOD:-source}
+      BLOG_MAGENTO_VERSION: ${BLOG_MAGENTO_VERSION:-2.4.8-p5}
     volumes:
       - ../../app/code/ThirdParty/BlogArticle:/module:ro
       - .:/checks:ro
+      - ../../scripts/package_module.php:/fixture/scripts/package_module.php:ro
+      - ../../composer.json:/fixture/composer.json:ro
+      - ../../LICENSE:/fixture/LICENSE:ro
+  cache:
+    image: varnish:7.7
+    profiles: ["production"]
+    environment:
+      VARNISH_SIZE: 128M
+    volumes:
+      - ${BLOG_VCL_PATH:-./default.vcl}:/etc/varnish/default.vcl:ro

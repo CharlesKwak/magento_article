@@ -2,11 +2,15 @@
 
 ## What is Forma Editorial Studio for Magento 2?
 
-Forma Editorial Studio for Magento 2 2.35.0 (`ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`) adds a single-screen 4-stage × 4-agent BYOK AI editorial studio, bidirectional MCP server/client support, blog posts, catalog-linked buying guides, categories, tags and moderated comments to Magento Open Source or Adobe Commerce 2.4.8+ in the 2.4.x line. It requires PHP ≥ 8.4 and a compatible Magento host with `magento/framework` ^103.0.
+Forma Editorial Studio for Magento 2 (2.35.1 development build) (`ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`) adds a single-screen 4-stage × 4-agent BYOK AI editorial studio, bidirectional MCP server/client support, blog posts, catalog-linked buying guides, categories, tags and moderated comments to Magento Open Source or Adobe Commerce 2.4.8+ in the 2.4.x line. It requires PHP ≥ 8.3 and a compatible Magento host with `magento/framework` ^103.0.8.
 
-## What changes when upgrading from 2.34.0?
+## Can I install the development build on PHP 8.3?
 
-The PHP minimum rises from 8.1 to 8.4. Check your exact Magento patch against PHP 8.4, back up the store and test the [schema upgrade](../INSTALLATION_GUIDE.md#5-enable-and-upgrade) in staging. Review the new Admin permissions and check Magento cron before scheduling revisions or enabling the weekly digest.
+The 2.35.1 development build allows PHP 8.3 when the host Magento patch supports it. [Build the ZIP from source](../INSTALLATION_GUIDE.md#method-c--manual-zip-package) on `develop` and record the commit. The published 2.35.0 package requires PHP 8.4 or newer.
+
+## What changed when upgrading from 2.34.0 to 2.35.0?
+
+The PHP minimum rose from 8.1 to 8.4. Check your exact Magento patch against PHP 8.4, back up the store and test the [schema upgrade](../INSTALLATION_GUIDE.md#5-enable-and-upgrade) in staging. Review the new Admin permissions and check Magento cron before scheduling revisions or enabling the weekly digest.
 
 ## Can editors revise a live article without taking it offline?
 
@@ -66,11 +70,11 @@ Yes. It is licensed under **GPL-2.0-only**. You can use, study, modify, and redi
 
 ## Which Magento versions are supported?
 
-The module targets **Magento Open Source and Adobe Commerce 2.4.8+ in the 2.4.x line** with a host installation providing `magento/framework` **^103.0**. PHP must be **8.4 or newer** (Magento 2.4.8+ officially supports PHP 8.4). Always match the PHP version allowed by your exact Magento patch release.
+The module targets **Magento Open Source and Adobe Commerce 2.4.8+ in the 2.4.x line** with a host installation providing `magento/framework` **^103.0.8**. The integration targets are Magento Open Source 2.4.8-p5 with PHP 8.3 or 8.4 and Magento Open Source 2.4.9 with PHP 8.5. Verify the results for your commit. Always match the PHP version allowed by your exact Magento patch release.
 
 ## How do I install ThirdParty_BlogArticle?
 
-Copy only `app/code/ThirdParty/BlogArticle/` from the [v2.35.0 release](https://github.com/forma-editorial/magento-editorial-studio/releases/tag/v2.35.0) into the matching Magento directory or follow the [GitHub VCS instructions](../INSTALLATION_GUIDE.md#method-b--composer-via-github-vcs) to install `thirdparty/module-blog-article:2.35.0`. Run the following commands from the Magento root.
+For the latest published version, copy only `app/code/ThirdParty/BlogArticle/` from the [v2.35.0 release](https://github.com/forma-editorial/magento-editorial-studio/releases/tag/v2.35.0) into the matching Magento directory or follow the [GitHub VCS instructions](../INSTALLATION_GUIDE.md#method-b--composer-via-github-vcs) to install `thirdparty/module-blog-article:2.35.0`. Run the following commands from the Magento root.
 
 ```bash
 php bin/magento module:enable ThirdParty_BlogArticle

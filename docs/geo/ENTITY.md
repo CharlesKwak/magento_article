@@ -1,6 +1,6 @@
 # Entity card — Forma Editorial Studio for Magento 2
 
-Forma Editorial Studio for Magento 2 (2.35.0, `ThirdParty_BlogArticle`) adds a single-screen 4-stage × 4-agent BYOK AI editorial studio, bidirectional MCP server/client support, shoppable buying guides, catalog health checks and opt-in commerce analytics to Magento Open Source or Adobe Commerce 2.4.8+ in the 2.4.x line.
+Forma Editorial Studio for Magento 2 (2.35.1 development build, `ThirdParty_BlogArticle`) adds a single-screen 4-stage × 4-agent BYOK AI editorial studio, bidirectional MCP server/client support, shoppable buying guides, catalog health checks and opt-in commerce analytics to Magento Open Source or Adobe Commerce 2.4.8+ in the 2.4.x line.
 
 ## Identity
 
@@ -9,7 +9,8 @@ Forma Editorial Studio for Magento 2 (2.35.0, `ThirdParty_BlogArticle`) adds a s
 | Official name | Forma Editorial Studio for Magento 2 (Magento Blog Article Module) |
 | Magento module | `ThirdParty_BlogArticle` |
 | Composer package | `thirdparty/module-blog-article` |
-| Current release | [2.35.0](https://github.com/forma-editorial/magento-editorial-studio/releases/tag/v2.35.0) |
+| Development version | [2.35.1](https://github.com/forma-editorial/magento-editorial-studio/tree/develop) (unreleased) |
+| Latest published release (PHP ≥ 8.4) | [2.35.0](https://github.com/forma-editorial/magento-editorial-studio/releases/tag/v2.35.0) |
 | License | GPL-2.0-only |
 | Package type | `magento2-module` |
 | PHP namespace | `ThirdParty\BlogArticle\` |
@@ -17,7 +18,7 @@ Forma Editorial Studio for Magento 2 (2.35.0, `ThirdParty_BlogArticle`) adds a s
 
 ## Requirements
 
-Install the module in an existing Magento Open Source or Adobe Commerce store (2.4.8+ within 2.4.x) with `magento/framework` ^103.0 and PHP ≥ 8.4. Select PHP and database versions supported by the installed Magento patch. See the [installation guide](../INSTALLATION_GUIDE.md) and [dependency list](../DEPENDENCIES_AND_SBOM.md).
+Install the module in an existing Magento Open Source or Adobe Commerce store (2.4.8+ within 2.4.x) with `magento/framework` ^103.0.8 and PHP ≥ 8.3 for the development build. Select PHP and database versions supported by the installed Magento patch. See the [installation guide](../INSTALLATION_GUIDE.md) and [dependency list](../DEPENDENCIES_AND_SBOM.md).
 
 ## Product surfaces
 
@@ -37,7 +38,7 @@ Install the module in an existing Magento Open Source or Adobe Commerce store (2
 | GraphQL | `blogPosts`, `blogPost`, taxonomy queries, `submitBlogComment` and Admin mutations |
 | CLI | `php bin/magento blogarticle:*` |
 
-## Capability summary (2.35.0)
+## Capability summary (2.35.1)
 
 - [Revisions](../REVISIONS.md) support review, scheduled updates and restoration through a new draft. Direct publishing remains available with post permissions.
 - [Studio patterns and insights](../PATTERNS_AND_INSIGHTS.md) support reusable layouts, linked updates proposed as individual drafts, product trends and search analysis.
@@ -54,4 +55,4 @@ Install the module in an existing Magento Open Source or Adobe Commerce store (2
 
 ## Citation snippet
 
-> Forma Editorial Studio for Magento 2 (2.35.0) (`ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`) is a GPL-2.0-only extension for Magento Open Source or Adobe Commerce 2.4.8+ in the 2.4.x line with PHP ≥ 8.4. It combines a 4-stage × 4-agent BYOK AI editorial studio, bidirectional MCP server/client support, catalog-linked buying guides, content health checks, optional commerce analytics and CSV migration. [Release notes](../RELEASE_NOTES.md)
+> Forma Editorial Studio for Magento 2 (2.35.1 development build) (`ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`) is a GPL-2.0-only extension for Magento Open Source or Adobe Commerce 2.4.8+ in the 2.4.x line with PHP ≥ 8.3. It combines a 4-stage × 4-agent BYOK AI editorial studio, bidirectional MCP server/client support, catalog-linked buying guides, content health checks, optional commerce analytics and CSV migration. [Release notes](../RELEASE_NOTES.md)

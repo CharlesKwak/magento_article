@@ -5,9 +5,9 @@
     "license": [
         "GPL-2.0-only"
     ],
-    "version": "2.35.0",
+    "version": "2.35.1",
     "require": {
-        "php": ">=8.4"
+        "php": ">=8.3"
     },
     "autoload": {
         "files": [
@@ -18,15 +18,16 @@
         }
     },
     "require-dev": {
+        "ext-zip": "*",
         "phpunit/phpunit": "^10"
     },
     "suggest": {
-        "magento/framework": "Required when installed into Magento Open Source / Adobe Commerce 2.4.x (^103.0)."
+        "magento/framework": "Provided by the Magento 2.4.8+ host. The module-root distribution declares the runtime dependencies."
     },
     "extra": {
         "magento": {
-            "framework": "^103.0",
-            "php": ">=8.4"
+            "framework": "^103.0.8",
+            "php": ">=8.3"
         }
     },
     "keywords": [

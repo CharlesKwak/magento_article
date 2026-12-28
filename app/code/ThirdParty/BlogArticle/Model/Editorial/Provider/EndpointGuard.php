@@ -6,7 +6,7 @@ namespace ThirdParty\BlogArticle\Model\Editorial\Provider;
 /**
  * Strict SSRF guard for custom HTTPS LLM endpoints.
  */
-final class EndpointGuard
+class EndpointGuard
 {
     private const BLOCKED_HOSTS = [
         'localhost',
@@ -139,7 +139,7 @@ final class EndpointGuard
             return false;
         }
 
-        $packed = @inet_pton($ip);
+        $packed = inet_pton($ip);
         if ($packed === false) {
             return false;
         }
@@ -286,7 +286,11 @@ final class EndpointGuard
     private static function resolveHostIps(string $host): array
     {
         $ips = [];
-        $records = @dns_get_record($host, DNS_A | DNS_AAAA);
+        try {
+            $records = dns_get_record($host, DNS_A | DNS_AAAA);
+        } catch (\Exception $error) {
+            throw new \InvalidArgumentException('Endpoint host could not be resolved.', 0, $error);
+        }
         if (is_array($records)) {
             foreach ($records as $record) {
                 if (isset($record['ip']) && is_string($record['ip'])) {
@@ -298,7 +302,7 @@ final class EndpointGuard
             }
         }
         if ($ips === []) {
-            $fallback = @gethostbynamel($host);
+            $fallback = gethostbynamel($host);
             if (is_array($fallback)) {
                 foreach ($fallback as $ip) {
                     if (is_string($ip)) {

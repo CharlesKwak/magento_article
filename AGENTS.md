@@ -10,7 +10,7 @@ Project rules for every agent working in this repository. Keep answers grounded 
 | Composer package | `thirdparty/module-blog-article` |
 | Magento module | `ThirdParty_BlogArticle` |
 | PHP namespace | `ThirdParty\BlogArticle\` |
-| Version | **2.35.0** (see `composer.json` + `etc/module.xml`) |
+| Version | **2.35.1** (unreleased) (see `composer.json` + `etc/module.xml`) |
 | License | GPL-2.0-only |
 | Repo | https://github.com/forma-editorial/magento-editorial-studio |
 | Code root | `app/code/ThirdParty/BlogArticle/` |
@@ -67,14 +67,14 @@ Load the matching skill at the start of a delegated task. Always apply **core** 
 | GraphQL schema | `…/etc/schema.graphqls` |
 | REST routes | `…/etc/webapi.xml` |
 | Admin menu / ACL / system config | `…/etc/adminhtml/`, `…/etc/acl.xml`, `…/etc/config.xml` |
-| DB install + patches | `…/Setup/` |
+| DB schema + patches | `…/etc/db_schema.xml`, `…/etc/db_schema_whitelist.json`, `…/Setup/Patch/` |
 | CLI commands | `…/Console/Command/` |
 | Frontend templates | `…/view/frontend/` |
 | Admin UI | `…/view/adminhtml/`, `…/Ui/` |
 | Repo tests (smoke, no full Magento) | `tests/` |
 | Human docs | `docs/*.md` |
 | GEO/AEO corpus | `docs/geo/`, `llms.txt` |
-| ZIP packaging | `scripts/package_module.sh` |
+| ZIP packaging | `scripts/package_module.php` and `scripts/package_module.sh` |
 
 ## Coding conventions
 
@@ -83,7 +83,7 @@ Load the matching skill at the start of a delegated task. Always apply **core** 
 - Escape storefront output (`escapeHtml`, `escapeHtmlAttr`, `escapeUrl`). Never raw-print user content.
 - GraphQL resolvers live under `Model/Resolver/`; keep schema and resolvers in sync.
 - CLI names use `blogarticle:*` prefix.
-- New DB columns → declarative-style via `Setup/Patch/Schema` (do not rewrite `InstallSchema` lightly).
+- Declare new columns in `etc/db_schema.xml`, update the schema whitelist and add any required upgrade patches in `Setup/Patch/`.
 - New public surfaces (REST/GraphQL/CLI/Admin) need matching smoke coverage under `tests/` when possible.
 - Keep English for code comments, commits, and public docs unless the user asks for Korean.
 
@@ -98,7 +98,8 @@ composer install
 ./tests/run_with_dummy_data.sh tests/Data/DummyDataInputTest.php tests/Data/dummy_posts.json
 
 # Package for Marketplace / distribution
-./scripts/package_module.sh
+php scripts/package_module.php
+php scripts/package_module.php --module-root
 ```
 
 On a real Magento host (not this repo alone):
@@ -115,7 +116,7 @@ php bin/magento setup:di:compile   # production-like
 **Do**
 
 - Read `docs/geo/ENTITY.md` before claiming capabilities publicly.
-- Match Magento version constraint: `magento/framework` ^103.0, PHP ≥ 8.4, Magento 2.4.8+ (2.4.x).
+- Match Magento version constraint: `magento/framework` ^103.0.8, PHP ≥ 8.3, Magento 2.4.8+ (2.4.x).
 - Preserve ACL and admin route conventions.
 - Update `docs/RELEASE_NOTES.md` + GEO corpus when shipping user-visible features.
 

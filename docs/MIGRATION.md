@@ -2,7 +2,7 @@
 
 Validate a trusted UTF-8 post CSV with `--dry-run`, review product links and source URLs, then import it. Redirects require a second, explicit command after the destination posts are public.
 
-**Forma Editorial Studio for Magento 2** · `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · 2.35.0 · Magento Open Source or Adobe Commerce 2.4.x · `magento/framework` ^103.0 · PHP ≥ 8.4
+**Forma Editorial Studio for Magento 2** · `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · 2.35.1 (unreleased) · Magento Open Source or Adobe Commerce 2.4.x · `magento/framework` ^103.0.8 · PHP ≥ 8.3
 
 ## What should I prepare?
 

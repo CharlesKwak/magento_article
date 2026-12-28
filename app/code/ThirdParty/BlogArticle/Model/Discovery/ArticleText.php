@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace ThirdParty\BlogArticle\Model\Discovery;
 
-final class ArticleText
+class ArticleText
 {
     /** Single-line labels and excerpts. No CMS template processor or shortcodes are executed. */
     public static function plainText(string $html, int $limit = 280): string

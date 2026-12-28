@@ -5,7 +5,7 @@ test "${BLOG_INTEGRATION_FIXTURE:-}" = yes
 test "$PWD" = /var/www/html
 test -r /module/registration.php
 if [[ ! -f app/bootstrap.php ]]; then
-    git clone --depth 1 --branch 2.4.8 https://github.com/magento/magento2.git .
+    git clone --depth 1 --branch "${BLOG_MAGENTO_VERSION:-2.4.8-p5}" https://github.com/magento/magento2.git .
 fi
 if [[ ! -f vendor/autoload.php ]]; then
     composer install --no-dev --no-scripts --no-plugins --prefer-dist --no-interaction --no-progress
@@ -17,8 +17,16 @@ if [[ ! -f app/etc/env.php ]]; then
         --search-engine=opensearch --opensearch-host=search --opensearch-port=9200 \
         --language=en_US --currency=USD --timezone=UTC --use-rewrites=1
 fi
-mkdir -p app/code/ThirdParty/BlogArticle
-cp -R /module/. app/code/ThirdParty/BlogArticle/
+case "${BLOG_INSTALL_METHOD:-source}" in
+    source)
+        mkdir -p app/code/ThirdParty/BlogArticle
+        cp -R /module/. app/code/ThirdParty/BlogArticle/
+        ;;
+    zip)
+        bash /checks/install-zip.sh
+        ;;
+    *) echo 'Choose source or zip installation.' >&2; exit 1 ;;
+esac
 php bin/magento module:enable ThirdParty_BlogArticle
 php -d memory_limit=2G bin/magento setup:upgrade
 php bin/magento module:status ThirdParty_BlogArticle

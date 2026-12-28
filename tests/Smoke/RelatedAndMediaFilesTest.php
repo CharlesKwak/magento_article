@@ -19,11 +19,9 @@ class RelatedAndMediaFilesTest extends TestCase
         $schema = file_get_contents($root . '/etc/schema.graphqls');
         $this->assertStringContainsString('related_posts', $schema);
         $this->assertStringContainsString('featured_image', $schema);
-        $install = file_get_contents($root . '/Setup/InstallSchema.php');
-        $this->assertStringContainsString('featured_image', $install);
-        $this->assertStringContainsString('meta_title', $install);
-        $this->assertStringContainsString('thirdparty_blogarticle_post', $install);
-        // Featured image is defined on the post table (InstallSchema creates full baseline).
-        $this->assertNotFalse(strpos($install, 'featured_image'));
+        $install = simplexml_load_file($root . '/etc/db_schema.xml');
+        $post = $install->xpath("table[@name='thirdparty_blogarticle_post']")[0];
+        self::assertCount(1, $post->xpath("column[@name='featured_image']"));
+        self::assertCount(1, $post->xpath("column[@name='meta_title']"));
     }
 }

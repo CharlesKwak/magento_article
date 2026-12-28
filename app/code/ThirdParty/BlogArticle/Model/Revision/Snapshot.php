@@ -7,7 +7,7 @@ use Magento\Framework\Exception\LocalizedException;
 use ThirdParty\BlogArticle\Model\PublicationDate;
 
 /** Only editorial fields are replaceable. Identity, publication scope and counters stay on the post. */
-final class Snapshot
+class Snapshot
 {
     public const FIELDS = [
         'title' => 255, 'author' => 255, 'content' => 65535, 'excerpt' => 1024,

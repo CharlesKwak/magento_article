@@ -6,7 +6,7 @@ namespace ThirdParty\BlogArticle\Model\Mcp;
 /**
  * JSON-RPC 2.0 and Model Context Protocol (MCP) framing helpers.
  */
-final class Protocol
+class Protocol
 {
     public const PROTOCOL_VERSION = '2025-03-26';
     public const SUPPORTED_VERSIONS = ['2025-03-26', '2024-11-05'];

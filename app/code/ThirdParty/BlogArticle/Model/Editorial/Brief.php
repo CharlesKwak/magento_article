@@ -5,7 +5,7 @@ namespace ThirdParty\BlogArticle\Model\Editorial;
 
 use ThirdParty\BlogArticle\Model\Discovery\ArticleText;
 
-final class Brief
+class Brief
 {
     private const TASKS = [
         'guide' => 'Draft a concise buying guide. Explain who each product suits, trade-offs and selection criteria.',

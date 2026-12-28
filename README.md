@@ -2,22 +2,24 @@
 
 # Forma Editorial Studio for Magento 2
 
-**Forma Editorial Studio 2.35.0** turns a Magento blog post into a buying guide. Editors can revise a published article without taking it offline. Readers can compare catalog details, add selected products to the cart and subscribe to a weekly digest by topic.
+**Forma Editorial Studio 2.35.1 (unreleased)** turns a Magento blog post into a buying guide. Editors can revise a published article without taking it offline. Readers can compare catalog details, add selected products to the cart and subscribe to a weekly digest by topic.
 
-[![CI/CD](https://github.com/forma-editorial/magento-editorial-studio/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/forma-editorial/magento-editorial-studio/actions/workflows/ci.yml)
-[**Download v2.35.0**](https://github.com/forma-editorial/magento-editorial-studio/releases/tag/v2.35.0) · [Release notes](docs/RELEASE_NOTES.md) · [Installation](#installation) · [Upgrade](#upgrading-to-2350) · [Storefront preview](#storefront-preview)
+[![CI/CD](https://github.com/forma-editorial/magento-editorial-studio/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/forma-editorial/magento-editorial-studio/actions/workflows/ci.yml)
+[**Stable release v2.35.0 · PHP ≥ 8.4**](https://github.com/forma-editorial/magento-editorial-studio/releases/tag/v2.35.0) · [Release notes](docs/RELEASE_NOTES.md) · [Installation](#installation) · [Upgrade](#upgrading) · [Storefront preview](#storefront-preview)
 
 | Requirement | Details |
 |---|---|
 | Host | Existing Magento Open Source or Adobe Commerce 2.4.8+ store in the 2.4.x line |
-| Runtime | **PHP ≥ 8.4** and `magento/framework` ^103.0. Use a PHP version supported by your Magento patch. |
+| Runtime | **PHP ≥ 8.3** for `develop` and `magento/framework` ^103.0.8. Use a PHP version supported by your Magento patch. |
 | Composer package | `thirdparty/module-blog-article` |
 | Magento module | `ThirdParty_BlogArticle` (Magento Blog Article Module) |
 | License | [GPL-2.0-only](LICENSE) |
 
-> **Upgrading from 2.34.0?** The minimum PHP version rises from 8.1 to 8.4. Verify the web, CLI and cron runtimes before updating. The package and module names stay the same.
+### Phase 12 · Compatibility and packaging
 
-## What’s new in 2.35.0
+The [development branch](https://github.com/forma-editorial/magento-editorial-studio/tree/develop) lowers the module’s PHP minimum to 8.3. The module-root ZIP declares the Magento dependencies in its own Composer manifest. The integration targets are Magento Open Source 2.4.8-p5 with PHP 8.3 or 8.4 and Magento Open Source 2.4.9 with PHP 8.5. See [test instructions](tests/magento/README.md) and the [Marketplace preparation guide](docs/MARKETPLACE.md) for the checks to run before distribution.
+
+## Buying guide workflows introduced in 2.35.0
 
 A chair guide can now show which models fit a narrow room. Choose width and seat height from the catalog, show only the differences, and offer a merchant-selected alternative when a chair becomes unavailable. The editor can review a replacement recommendation before it goes live at the original URL.
 
@@ -199,7 +201,7 @@ The screenshots show the English journal and article layouts. In **Design**, pre
 
 ### Try the offline bilingual preview
 
-Build the **English and Korean** storefront previews directly from the module templates with PHP 8.4+ and SimpleXML (no Magento install or database required):
+Build the **English and Korean** storefront previews directly from the module templates with PHP 8.3+ and SimpleXML (no Magento install or database required):
 
 ```bash
 php scripts/preview/build.php
@@ -211,9 +213,22 @@ Open `dist/preview/index.html` or `dist/preview/ko.html` locally. See [preview n
 
 ## Installation
 
-Choose **one** installation method on a staging store first and run Magento commands as the file owner. Requires Magento Open Source or Adobe Commerce 2.4.8+ (2.4.x) with `magento/framework` ^103.0 and **PHP ≥ 8.4**.
+Choose one installation method and test on staging. Run Magento commands as the file owner. Use the PHP version supported by your exact Magento patch.
 
-### Option A — Composer via GitHub VCS
+### Evaluate 2.35.1 from source
+
+Use PHP CLI with SimpleXML and ZIP enabled. Run these commands **outside the Magento root**. Record the commit because `develop` changes over time.
+
+```bash
+git clone --branch develop --single-branch https://github.com/forma-editorial/magento-editorial-studio.git
+cd magento-editorial-studio
+git rev-parse HEAD
+php scripts/package_module.php
+```
+
+Extract `dist/thirdparty-blog-article-2.35.1.zip` outside Magento. Copy only `app/code/ThirdParty/BlogArticle/` into the corresponding Magento directory, then [enable and verify](#enable-and-verify). The published 2.35.0 packages below require PHP ≥ 8.4.
+
+### Stable 2.35.0 via Composer and GitHub VCS
 
 ```bash
 cd "$MAGENTO_ROOT"
@@ -223,7 +238,7 @@ composer require thirdparty/module-blog-article:2.35.0
 
 Review the source commit in the host project's `composer.lock` and keep the lockfile for reproducible builds.
 
-### Option B — Copy the module
+### Stable 2.35.0 via ZIP
 
 Download the [app/code ZIP](https://github.com/forma-editorial/magento-editorial-studio/releases/download/v2.35.0/thirdparty-blog-article-2.35.0.zip) and [SHA256SUMS](https://github.com/forma-editorial/magento-editorial-studio/releases/download/v2.35.0/SHA256SUMS). Verify the archive, extract it **outside the Magento root**, then copy only `app/code/ThirdParty/BlogArticle/` into the matching path. Preserve the host's `composer.json`.
 
@@ -242,9 +257,9 @@ php bin/magento module:status ThirdParty_BlogArticle
 
 An empty fresh installation seeds two disabled draft examples. Manage articles and the AI Studio under **Content → Blog Posts**, configure BYOK tokens and MCP under **Stores → Configuration → Third Party → Blog Article**, and open `/blog/`.
 
-### Upgrading to 2.35.0
+### Upgrading
 
-1. Confirm your Magento patch supports PHP ≥ 8.4. Back up the database, media, configuration and code. Test the upgrade on staging first.
+1. Check web, CLI and cron runtimes against both the Magento patch and the selected module version. Back up the database, media, configuration and code. Test the upgrade on staging first.
 2. Update the module and run `php bin/magento setup:upgrade` for Studio state, revisions, patterns, daily search counts, subscriptions and rate limits.
 3. Compile DI, redeploy assets for active locales and clean caches. Check Magento cron for scheduled revisions and email. Test outgoing mail with a staging sink.
 4. Review role permissions. **Save Post** can still publish directly. Give revision-only contributors the revision editor and catalog permissions and withhold direct write access.
@@ -280,18 +295,18 @@ php bin/magento blogarticle:post:export --file=var/export/posts.csv
 
 ## Development and testing
 
-Run the PHP 8.4 unit/smoke suite and Node.js behavior tests locally without a full Magento installation:
+Run the PHP unit and smoke tests and Node.js behavior tests locally without a full Magento installation:
 
 ```bash
 composer install
 DUMMY_DATA_FILE=tests/Data/dummy_posts.json ./vendor/bin/phpunit --configuration tests/phpunit.xml --display-deprecations
 for test in tests/js/*.test.js; do node --unhandled-rejections=strict "$test"; done
 php scripts/preview/build.php
-bash scripts/package_module.sh
-bash scripts/package_module.sh --module-root
+php scripts/package_module.php
+php scripts/package_module.php --module-root
 ```
 
-The [Docker integration suite](tests/magento/README.md) provisions a disposable **Magento Open Source 2.4.8** store with **PHP 8.4 (`markoshust/magento-php:8.4-fpm`)**, **MariaDB 11.4** and **OpenSearch 3.1** to test installation, `setup:upgrade`, `setup:di:compile`, catalog visibility, CSV migration, 301 redirects, analytics, ACLs, MCP initialization, Studio DB persistence, revision conflicts and restoration, linked template updates, guest cart selections, catalog search and confirmed digest delivery with a fake mail transport.
+The [Docker integration suite](tests/magento/README.md) uses a disposable Magento Open Source store to test installation, `setup:upgrade`, `setup:di:compile`, catalog visibility, CSV migration, 301 redirects, analytics, ACLs, MCP initialization, Studio DB persistence, revision conflicts and restoration, linked template updates, guest cart selections, catalog search and confirmed digest delivery with a fake mail transport.
 
 [CI workflow runs](https://github.com/forma-editorial/magento-editorial-studio/actions/workflows/ci.yml) execute on pull requests and pushes to `develop`, `master` and `main`.
 

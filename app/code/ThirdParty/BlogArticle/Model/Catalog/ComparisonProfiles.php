@@ -6,7 +6,7 @@ namespace ThirdParty\BlogArticle\Model\Catalog;
 use InvalidArgumentException;
 
 /** Store-view labels and unit suffixes are editorial choices. Catalog values are never converted. */
-final class ComparisonProfiles
+class ComparisonProfiles
 {
     public static function parse(string $json): array
     {

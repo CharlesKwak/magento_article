@@ -5,7 +5,7 @@ namespace ThirdParty\BlogArticle\Model\Editorial\Provider;
 
 use ThirdParty\BlogArticle\Model\Editorial\Settings;
 
-final class ProviderCredentials
+class ProviderCredentials
 {
     public function __construct(
         public readonly string $provider,

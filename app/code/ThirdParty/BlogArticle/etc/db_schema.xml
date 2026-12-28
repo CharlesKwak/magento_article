@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!--
   Declarative schema for ThirdParty_BlogArticle (Magento 2.4+).
-  Mirrors InstallSchema + cumulative Schema patches (including view_count, post_product, comment parent_id).
+  Defines fresh installations and includes the columns introduced by legacy upgrade patches.
 -->
 <schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">

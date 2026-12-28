@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace ThirdParty\BlogArticle\Model;
 
 use Magento\Framework\App\Filesystem\DirectoryList;
+use Magento\Framework\App\Request\Http;
 use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\File\UploaderFactory;
 use Magento\Framework\Filesystem;
@@ -26,7 +27,8 @@ class FeaturedImageUploader
         UploaderFactory $uploaderFactory,
         Filesystem $filesystem,
         StoreManagerInterface $storeManager,
-        Config $config
+        Config $config,
+        private Http $request
     ) {
         $this->uploaderFactory = $uploaderFactory;
         $this->filesystem = $filesystem;
@@ -41,12 +43,13 @@ class FeaturedImageUploader
      */
     public function upload(string $fileId = 'featured_image_file'): ?string
     {
-        if (empty($_FILES[$fileId]['name'])) {
+        $file = $this->request->getFiles($fileId);
+        if (empty($file['name'])) {
             return null;
         }
 
         $maxBytes = $this->config->getMaxUploadKb() * 1024;
-        if (!empty($_FILES[$fileId]['size']) && (int) $_FILES[$fileId]['size'] > $maxBytes) {
+        if ((int) ($file['size'] ?? 0) > $maxBytes) {
             throw new LocalizedException(
                 __('Image is too large. Maximum size is %1 KB.', $this->config->getMaxUploadKb())
             );
@@ -123,7 +126,12 @@ class FeaturedImageUploader
         if ($path === '') {
             return ['width' => null, 'height' => null];
         }
-        $size = @getimagesize($path);
+        try {
+            $size = is_readable($path) ? getimagesize($path) : false;
+        } catch (\Exception) {
+            // The Magento error handler converts a corrupt image warning into an exception.
+            $size = false;
+        }
         if (!is_array($size) || empty($size[0]) || empty($size[1])) {
             return ['width' => null, 'height' => null];
         }

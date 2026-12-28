@@ -79,8 +79,8 @@ $route = 'blogarticle/revision/index';
                 <form class="revision-controls" method="post"
                       action="<?= $block->escapeUrl($block->getUrl('blogarticle/revision/decision')) ?>">
                     <input type="hidden" name="form_key" value="<?= $block->escapeHtmlAttr($block->getFormKey()) ?>">
-                    <input type="hidden" name="post_id" value="<?= $postId ?>">
-                    <input type="hidden" name="revision_id" value="<?= $id ?>">
+                    <input type="hidden" name="post_id" value="<?= (int) $postId ?>">
+                    <input type="hidden" name="revision_id" value="<?= (int) $id ?>">
                     <?php if ($status === 'draft' && !$stale): ?>
                         <label>
                             <?= $block->escapeHtml(__('Publish at (UTC) · blank publishes now')) ?>
@@ -104,8 +104,8 @@ $route = 'blogarticle/revision/index';
             <form method="post" class="revision-draft"
                   action="<?= $block->escapeUrl($block->getUrl('blogarticle/revision/draft')) ?>">
                 <input type="hidden" name="form_key" value="<?= $block->escapeHtmlAttr($block->getFormKey()) ?>">
-                <input type="hidden" name="post_id" value="<?= $postId ?>">
-                <input type="hidden" name="source_revision" value="<?= $id ?>">
+                <input type="hidden" name="post_id" value="<?= (int) $postId ?>">
+                <input type="hidden" name="source_revision" value="<?= (int) $id ?>">
                 <input type="hidden" name="base_hash" value="<?= $block->escapeHtmlAttr($live['hash']) ?>">
                 <?php foreach ([
                     'title' => __('Title'), 'author' => __('Author'), 'content' => __('Article HTML'),

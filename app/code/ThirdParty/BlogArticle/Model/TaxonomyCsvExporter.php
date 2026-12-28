@@ -6,7 +6,6 @@ namespace ThirdParty\BlogArticle\Model;
 use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\File\Csv;
 use Magento\Framework\Filesystem;
-use Magento\Framework\App\Filesystem\DirectoryList;
 use Magento\Framework\Model\ResourceModel\Db\Collection\AbstractCollection;
 
 /**
@@ -75,27 +74,11 @@ class TaxonomyCsvExporter
             ];
         }
 
-        $path = $this->resolvePath($absolutePath, $filePrefix);
+        $path = CsvExportPath::resolve($this->filesystem, $absolutePath, $filePrefix);
         $this->csv->setDelimiter(',');
         $this->csv->setEnclosure('"');
         $this->csv->appendData($path, $rows);
 
         return ['path' => $path, 'count' => count($rows) - 1];
-    }
-
-    private function resolvePath(?string $absolutePath, string $prefix): string
-    {
-        if ($absolutePath !== null && trim($absolutePath) !== '') {
-            $path = trim($absolutePath);
-            $dir = dirname($path);
-            if (!is_dir($dir) && !@mkdir($dir, 0775, true) && !is_dir($dir)) {
-                throw new LocalizedException(__('Cannot create export directory: %1', $dir));
-            }
-            return $path;
-        }
-        $var = $this->filesystem->getDirectoryWrite(DirectoryList::VAR_DIR);
-        $relative = 'export/' . $prefix . '_' . date('Ymd_His') . '.csv';
-        $var->create('export');
-        return $var->getAbsolutePath($relative);
     }
 }

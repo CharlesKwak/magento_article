@@ -6,7 +6,7 @@ namespace ThirdParty\BlogArticle\Model\Editorial\Studio;
 /**
  * Curated Forma editorial design presets aligned with blogarticle-base.css custom properties.
  */
-final class DesignPresets
+class DesignPresets
 {
     public const DEFAULT_PRESET = 'forma';
 

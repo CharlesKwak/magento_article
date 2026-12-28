@@ -6,7 +6,7 @@ namespace ThirdParty\BlogArticle\Model\Import;
 use ThirdParty\BlogArticle\Model\PostCsvImporter;
 
 /** CSV snapshots of published source schemas. The importer never opens a source database. */
-final class PostCsvProfile
+class PostCsvProfile
 {
     private const ALIASES = [
         'magefan' => [

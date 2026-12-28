@@ -27,7 +27,8 @@ $data = $block->report();
                             <?php endif; ?>
                         </td>
                         <?php foreach (['impressions', 'clicks', 'carts', 'orders'] as $metric): ?>
-                            <td><?= (int) $row['prior_' . $metric] ?> → <?= (int) $row[$metric] ?></td>
+                            <td><?= $block->escapeHtml((int) $row['prior_' . $metric]) ?>
+                                → <?= $block->escapeHtml((int) $row[$metric]) ?></td>
                         <?php endforeach; ?>
                         <td><?= $block->escapeHtml($row['review']) ?></td>
                     </tr>

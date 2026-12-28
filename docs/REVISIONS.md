@@ -2,7 +2,7 @@
 
 Save a revision, compare its content and linked products against the live article, then approve it for immediate or scheduled publication. Readers keep the same post ID, URL, comments, views and commerce history. The previous content becomes a restorable snapshot.
 
-Forma Editorial Studio for Magento 2 (Magento Blog Article Module) · `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · 2.35.0 · Magento Open Source or Adobe Commerce 2.4.8+ within 2.4.x · PHP ≥ 8.4 · Magento Framework ^103.0.
+Forma Editorial Studio for Magento 2 (Magento Blog Article Module) · `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · 2.35.1 (unreleased) · Magento Open Source or Adobe Commerce 2.4.8+ within 2.4.x · PHP ≥ 8.3 · Magento Framework ^103.0.8.
 
 ## Which permissions should I grant?
 

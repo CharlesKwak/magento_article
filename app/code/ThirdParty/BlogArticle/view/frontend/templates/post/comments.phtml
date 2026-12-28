@@ -12,7 +12,7 @@ $rootComments = $block->getRootComments();
                 $commentId = (int) $comment->getCommentId();
                 $replies = $block->getReplyComments($commentId);
                 ?>
-                <li class="blog-comment" id="comment-<?= $commentId ?>">
+                <li class="blog-comment" id="comment-<?= (int) $commentId ?>">
                     <strong><?= $block->escapeHtml($comment->getAuthorName()) ?></strong>
                     <?php if ($comment->getCreationTime()): ?>
                         <span class="blog-comment-date">
@@ -23,7 +23,7 @@ $rootComments = $block->getRootComments();
                         <?= $block->escapeHtml($comment->getContent()) ?>
                     </div>
                     <button type="button" class="action blog-comment-reply" hidden
-                            aria-controls="blog-comment-form" data-parent-id="<?= $commentId ?>"
+                            aria-controls="blog-comment-form" data-parent-id="<?= (int) $commentId ?>"
                             data-author="<?= $block->escapeHtmlAttr((string) $comment->getAuthorName()) ?>">
                         <?= $block->escapeHtml(__('Reply')) ?>
                     </button>

@@ -1,10 +1,10 @@
 # Installation Guide
 
-Install **Forma Editorial Studio for Magento 2** 2.35.0 (`thirdparty/module-blog-article`, `ThirdParty_BlogArticle`) into an existing Magento Open Source or Adobe Commerce 2.4.8+ (2.4.x) installation with PHP 8.4 or later. First choose the code revision, then install by **one** method and complete the [upgrade and verification steps](#5-enable-and-upgrade).
+Install **Forma Editorial Studio for Magento 2** 2.35.1 (unreleased) (`thirdparty/module-blog-article`, `ThirdParty_BlogArticle`) into an existing Magento Open Source or Adobe Commerce 2.4.8+ (2.4.x) installation with PHP 8.3 or later. First choose the code revision, then install by **one** method and complete the [upgrade and verification steps](#5-enable-and-upgrade).
 
-Use [release v2.35.0](https://github.com/forma-editorial/magento-editorial-studio/releases/tag/v2.35.0) for the code and ZIP packages described here. Back up existing installations before upgrading. Review the [release notes](RELEASE_NOTES.md) for changes to AI Studio, MCP connections, product links, sample posts and optional services.
+Use [`develop`](https://github.com/forma-editorial/magento-editorial-studio/tree/develop) to evaluate 2.35.1 on staging. Record the commit you build. The latest published [release v2.35.0](https://github.com/forma-editorial/magento-editorial-studio/releases/tag/v2.35.0) still requires PHP ≥ 8.4. See the [release notes](RELEASE_NOTES.md) before choosing your version.
 
-**Upgrading from 2.34.0** raises the minimum PHP version from 8.1 to 8.4. Check both CLI and web runtimes against the installed Magento patch. Test the schema upgrade in staging, review [Admin permissions](#73-acl-restricted-admin-roles) and verify Magento cron for scheduled revisions and any enabled digests.
+**Before upgrading**, check the CLI, web and cron runtimes against the installed Magento patch. Test the schema upgrade in staging, review [Admin permissions](#73-acl-restricted-admin-roles) and verify Magento cron for scheduled revisions and any enabled digests.
 
 ---
 
@@ -18,7 +18,7 @@ After a successful install, the module:
 4. Exposes a **storefront list page** at `/blog/index/index` (frontName: `blog`).
 5. Exposes an **Admin list + CRUD** under **Content → Blog Posts** (Add / Edit / Delete).
 
-### Capability matrix (v2.35.0)
+### Capability matrix (2.35.1 development build)
 
 | Capability | Status |
 |---|---|
@@ -66,12 +66,14 @@ Use a staging copy of the target Magento store to verify the exact release, them
 
 | Component | Requirement | Notes |
 |---|---|---|
-| Magento Open Source / Adobe Commerce | **2.4.8+ within 2.4.x** with host-provided `magento/framework` ^103.0 | The root `composer.json` records this expectation under `suggest` and `extra.magento`. Its only runtime `require` entry is PHP. |
-| PHP | **≥ 8.4** | Match your Magento patch version’s supported PHP list (Magento 2.4.8+ officially supports PHP 8.4) |
+| Magento Open Source / Adobe Commerce | **2.4.8+ within 2.4.x** with host-provided `magento/framework` ^103.0.8 | The root `composer.json` records this expectation under `suggest` and `extra.magento`. Its only runtime `require` entry is PHP. The module-root package declares Magento dependencies explicitly. |
+| PHP | **≥ 8.3** on `develop` | The published 2.35.0 release requires PHP ≥ 8.4. Check the host patch before choosing a runtime. |
 | Database | MySQL or MariaDB version appropriate for your Magento patch | Check the host requirements before deployment. |
 | Search engine | Elasticsearch / OpenSearch as required by Magento | Not used by this module, but required by Magento itself |
 | Web server | Nginx or Apache as required by Magento | Standard Magento vhost |
 | Composer | 2.x recommended | For Magento and optional package-based install |
+
+The [integration targets](../tests/magento/README.md) are Magento Open Source 2.4.8-p5 with PHP 8.3 or 8.4 and Magento Open Source 2.4.9 with PHP 8.5. Verify the results for the commit you plan to deploy.
 
 Always follow the [official Magento system requirements](https://experienceleague.adobe.com/en/docs/commerce-operations/installation-guide/system-requirements) for your exact Magento patch version. That document is authoritative for MySQL, Elasticsearch, and PHP pairings.
 
@@ -92,7 +94,7 @@ Use `composer check-platform-reqs` in the Magento root to check the dependencies
 ## 3. Pre-install checklist
 
 - [ ] Magento store boots successfully (storefront and Admin login work).
-- [ ] PHP version is ≥ 8.4 and matches Magento’s support matrix.
+- [ ] PHP meets both the selected module version and Magento patch requirements.
 - [ ] Database version matches the Magento patch.
 - [ ] You can run `php bin/magento --version`.
 - [ ] Deployment mode is known (`developer` or `production`).
@@ -127,13 +129,13 @@ Expected path after copy:
 $MAGENTO_ROOT/app/code/ThirdParty/BlogArticle/
   registration.php
   etc/module.xml
-  Setup/InstallSchema.php
+  etc/db_schema.xml
   ...
 ```
 
 ### Method B — Composer via GitHub VCS
 
-From the Magento root, add the source repository once and pin the tagged version.
+From the Magento root, add the source repository once. This example pins the published version for PHP ≥ 8.4.
 
 ```bash
 cd "$MAGENTO_ROOT"
@@ -142,23 +144,28 @@ composer require thirdparty/module-blog-article:2.35.0
 composer show thirdparty/module-blog-article
 ```
 
-The same `composer require` command switches a previous branch constraint to the release. Check the resolved version and review changes to `composer.lock` on staging. Retain the tested lockfile for subsequent builds. See [Composer setup](PACKAGIST.md) for revision and path details.
+For the 2.35.1 candidate on staging, replace `:2.35.0` with `:dev-develop`. Check the resolved version and review changes to `composer.lock` on staging. Retain the tested lockfile for subsequent builds. See [Composer setup](PACKAGIST.md) for revision and path details.
 
 ### Method C — Manual ZIP package
 
-Download one ZIP from the [v2.35.0 release](https://github.com/forma-editorial/magento-editorial-studio/releases/tag/v2.35.0). **Extract it outside the Magento root** to protect the store's `composer.json` and other project files.
-
-| Archive | What to install |
-|---|---|
-| `thirdparty-blog-article-2.35.0.zip` | Copy only the `app/code/ThirdParty/BlogArticle/` subtree as in Method A. |
-| `thirdparty-blog-article-module-2.35.0.zip` | Copy the extracted contents directly into `$MAGENTO_ROOT/app/code/ThirdParty/BlogArticle/`. This archive has `registration.php` at its root. |
-
-Check that `$MAGENTO_ROOT/app/code/ThirdParty/BlogArticle/registration.php` exists before continuing. To build both packages locally, run these commands from a checkout of the release tag.
+To build 2.35.1 outside Magento, use a clean checkout of `develop`. Use PHP CLI with SimpleXML and ZIP enabled. Run the following in a new working directory.
 
 ```bash
-bash scripts/package_module.sh
-bash scripts/package_module.sh --module-root
+git clone --branch develop --single-branch https://github.com/forma-editorial/magento-editorial-studio.git
+cd magento-editorial-studio
+git rev-parse HEAD
+php scripts/package_module.php
+php scripts/package_module.php --module-root
 ```
+
+Choose **one** locally built ZIP from `dist/`. For the published [v2.35.0 release](https://github.com/forma-editorial/magento-editorial-studio/releases/tag/v2.35.0), download the matching 2.35.0 archive and verify it against `SHA256SUMS`. **Extract outside the Magento root** to protect the store’s `composer.json` and other files.
+
+| Archive built from develop | What to install |
+|---|---|
+| `thirdparty-blog-article-2.35.1.zip` | Copy only the `app/code/ThirdParty/BlogArticle/` subtree as in Method A. |
+| `thirdparty-blog-article-module-2.35.1.zip` | Copy the extracted contents directly into `$MAGENTO_ROOT/app/code/ThirdParty/BlogArticle/`. This archive has `registration.php` at its root. |
+
+Check that `$MAGENTO_ROOT/app/code/ThirdParty/BlogArticle/registration.php` exists before continuing. See the [Marketplace preparation guide](MARKETPLACE.md) for distribution checks.
 
 ---
 

@@ -2,7 +2,7 @@
 
 Link products in the [post editor](COMMERCE_GUIDES.md) and use **Stores → Configuration → Third Party → Blog Article → Buying Guide Shopping** to choose comparison criteria and optional offers for a store view. Readers can compare catalog values, review alternative items and add just the products they select.
 
-Forma Editorial Studio for Magento 2 · `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · 2.35.0 · Magento Open Source or Adobe Commerce 2.4.8+ in the 2.4.x line with `magento/framework` ^103.0 and PHP ≥ 8.4.
+Forma Editorial Studio for Magento 2 · `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · 2.35.1 (unreleased) · Magento Open Source or Adobe Commerce 2.4.8+ in the 2.4.x line with `magento/framework` ^103.0.8 and PHP ≥ 8.3.
 
 ## How do I choose the comparison attributes?
 

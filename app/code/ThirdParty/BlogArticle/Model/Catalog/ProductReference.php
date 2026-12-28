@@ -5,7 +5,7 @@ namespace ThirdParty\BlogArticle\Model\Catalog;
 
 use Magento\Framework\Exception\LocalizedException;
 
-final class ProductReference
+class ProductReference
 {
     /** Reject malformed IDs before coercion can make them refer to other products. */
     public static function id(mixed $value): int

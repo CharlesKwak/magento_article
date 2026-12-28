@@ -990,7 +990,7 @@
                 for (var p = 0; p < subParts.length; p++) {
                     var textSeg = subParts[p].trim();
                     if (textSeg) {
-                        htmlParts.push('<p>' + escapeHtml(textSeg).replace(/\n/g, '<br/>') + '</p>');
+                        htmlParts.push('<p>' + escapeHtml(textSeg).replace(/\n/g, '<br>') + '</p>');
                     }
                     if (p < subParts.length - 1 && !slotState.emitted) {
                         htmlParts.push('<p>' + PRODUCT_TOKEN + '</p>');
@@ -1003,12 +1003,12 @@
             if (chunk.charAt(0) === '>') {
                 var quoteText = lines.map(function (l) { return l.replace(/^>\s?/, ''); }).join('\n').trim();
                 if (quoteText) {
-                    htmlParts.push('<blockquote><p>' + escapeHtml(quoteText).replace(/\n/g, '<br/>') + '</p></blockquote>');
+                    htmlParts.push('<blockquote><p>' + escapeHtml(quoteText).replace(/\n/g, '<br>') + '</p></blockquote>');
                 }
                 continue;
             }
 
-            htmlParts.push('<p>' + escapeHtml(chunk).replace(/\n/g, '<br/>') + '</p>');
+            htmlParts.push('<p>' + escapeHtml(chunk).replace(/\n/g, '<br>') + '</p>');
         }
 
         return htmlParts;
@@ -1095,7 +1095,7 @@
             .map(sanitizeUrl)
             .filter(Boolean)
             .map(function (href) {
-                return '<link rel="stylesheet" href="' + escapeAttr(href) + '"/>';
+                return '<link rel="stylesheet" href="' + escapeAttr(href) + '">';
             })
             .join('\n');
 
@@ -1160,7 +1160,7 @@
 
         var safeImage = sanitizeUrl(s.seo.featured_image);
         var featuredHtml = safeImage
-            ? '<p class="blog-featured-image"><img src="' + escapeAttr(safeImage) + '" alt="' + escapeAttr(s.seo.title || '') + '"/></p>'
+            ? '<p class="blog-featured-image"><img src="' + escapeAttr(safeImage) + '" alt="' + escapeAttr(s.seo.title || '') + '"></p>'
             : '';
 
         var titleText = asString(s.seo.title).trim() || 'Untitled Blog Article';
@@ -1186,9 +1186,9 @@
         }
 
         return '<!DOCTYPE html>' +
-            '<html lang="en"><head><meta charset="utf-8"/>' +
-            '<meta name="viewport" content="width=device-width, initial-scale=1"/>' +
-            '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'self\' \'unsafe-inline\' https: http:; img-src \'self\' data: https: http:; font-src \'self\' https: http: data:;"/>' +
+            '<html lang="en"><head><meta charset="utf-8">' +
+            '<meta name="viewport" content="width=device-width, initial-scale=1">' +
+            '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'self\' \'unsafe-inline\' https: http:; img-src \'self\' data: https: http:; font-src \'self\' https: http: data:;">' +
             cssLinks +
             '<style>body{margin:0;padding:24px 20px 48px;background:var(--blog-paper,#faf9f9);}' + tokenCss + '</style>' +
             '</head><body class="blogarticle-page">' +

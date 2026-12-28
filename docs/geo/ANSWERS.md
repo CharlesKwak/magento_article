@@ -1,6 +1,6 @@
 # Forma Editorial Studio for Magento 2 facts
 
-Forma Editorial Studio for Magento 2 2.35.0 (`ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`) adds a single-screen 4-stage × 4-agent BYOK AI editorial studio, bidirectional MCP connections, buying guides, blog publishing and catalog checks to Magento Open Source or Adobe Commerce 2.4.8+ in the 2.4.x line. The module requires PHP ≥ 8.4 and a host with `magento/framework` ^103.0.
+Forma Editorial Studio for Magento 2 (2.35.1 development build) (`ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`) adds a single-screen 4-stage × 4-agent BYOK AI editorial studio, bidirectional MCP connections, buying guides, blog publishing and catalog checks to Magento Open Source or Adobe Commerce 2.4.8+ in the 2.4.x line. The development build requires PHP ≥ 8.3 and a host with `magento/framework` ^103.0.8.
 
 ## Buying guides, discovery and analytics
 
@@ -36,8 +36,8 @@ Forma Editorial Studio for Magento 2 2.35.0 (`ThirdParty_BlogArticle`, Composer 
 | A3 | Composer package name is `thirdparty/module-blog-article`. |
 | A4 | The current release is [**2.35.0**](https://github.com/forma-editorial/magento-editorial-studio/releases/tag/v2.35.0). |
 | A5 | License is **GPL-2.0-only**. |
-| A6 | Supported platform is Magento Open Source / Adobe Commerce **2.4.8+ within 2.4.x** with `magento/framework` **^103.0**. |
-| A7 | Requires **PHP ≥ 8.4**. |
+| A6 | The target platform is Magento Open Source / Adobe Commerce **2.4.8+ within 2.4.x** with `magento/framework` **^103.0.8**. |
+| A7 | The 2.35.1 development build requires **PHP ≥ 8.3**. The published 2.35.0 release requires **PHP ≥ 8.4**. |
 | A8 | Use a database supported by the Magento host and patch release. |
 | A9 | Source repository is https://github.com/forma-editorial/magento-editorial-studio |
 | A10 | Storefront blog base URL path is `/blog/`. |
@@ -61,7 +61,7 @@ Forma Editorial Studio for Magento 2 2.35.0 (`ThirdParty_BlogArticle`, Composer 
 | A23 | Post pages include Open Graph, Twitter cards and JSON-LD `Article` and `BlogPosting` markup. |
 | A24 | Admin editing supports Magento WYSIWYG and Media Gallery for featured images. |
 | A25 | `AddSampleBlogPosts` creates two disabled posts on a new installation with an empty post table. |
-| A26 | PHPUnit suites run without a full Magento installation. Separate Docker checks use Magento Open Source 2.4.8. |
+| A26 | PHPUnit suites run without a full Magento installation. [Docker checks](../../tests/magento/README.md) target Magento Open Source 2.4.8-p5 with PHP 8.3 or 8.4 and Magento Open Source 2.4.9 with PHP 8.5. |
 | A27 | Distribution ZIP is built with `./scripts/package_module.sh`. |
 | A28 | PHP namespace for module code is `ThirdParty\BlogArticle\`. |
 | A29 | GraphQL schema path is `app/code/ThirdParty/BlogArticle/etc/schema.graphqls`. |
@@ -124,7 +124,7 @@ Forma Editorial Studio for Magento 2 2.35.0 (`ThirdParty_BlogArticle`, Composer 
 | A101 | Catalog search can show up to two relevant guides. This setting defaults to off. |
 | A102 | Search Console Pages CSV comparisons run locally in the browser. |
 | A103 | [Weekly digests](../DIGEST.md) require confirmed consent for a specific store and blog category. |
-| A104 | Version 2.35.0 raises the module's minimum PHP version from 8.1 to 8.4. |
+| A104 | Version 2.35.0 raised the module's minimum PHP version from 8.1 to 8.4. |
 
 ## Scope
 

@@ -14,7 +14,7 @@ metadata:
 
 1. Apply `/blog-article-core`.
 2. Working tree clean enough to reason about version (warn if dirty).
-3. Confirm target version (semver). Example current: **2.9.0**.
+3. Confirm the target version in `composer.json` and `etc/module.xml`. Distinguish an unreleased branch from a published tag.
 
 ## Version bump targets
 
@@ -33,11 +33,14 @@ Update **all** of:
 ```bash
 composer install
 ./vendor/bin/phpunit --configuration tests/phpunit.xml
-./scripts/package_module.sh
-# expect dist/thirdparty-blog-article-X.Y.Z.zip
+php scripts/package_module.php
+php scripts/package_module.php --module-root
+# expect dist/thirdparty-blog-article-X.Y.Z.zip and dist/thirdparty-blog-article-module-X.Y.Z.zip
 ```
 
 ## Marketplace packaging (if requested)
+
+Review `docs/MARKETPLACE.md` before preparing a submission.
 
 ```bash
 pandoc docs/INSTALLATION_GUIDE.md -o docs/INSTALLATION_GUIDE.pdf

@@ -1,5 +1,23 @@
 # Release Notes
 
+## 2.35.1 - Unreleased
+
+**Forma Editorial Studio for Magento 2** lowers the module’s PHP minimum from 8.4 to 8.3 on [`develop`](https://github.com/forma-editorial/magento-editorial-studio/tree/develop). The [published 2.35.0 release](https://github.com/forma-editorial/magento-editorial-studio/releases/tag/v2.35.0) still requires PHP ≥ 8.4.
+
+`thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · GPL-2.0-only · Magento Open Source or Adobe Commerce 2.4.8+ within 2.4.x · `magento/framework` ^103.0.8
+
+### Phase 12 · Compatibility and packaging
+
+- The module-root ZIP passed [Docker integration tests](../tests/magento/README.md) on Magento Open Source 2.4.8-p5 with PHP 8.3 or 8.4 and Magento Open Source 2.4.9 with PHP 8.5. Verify results for the specific commit and test Adobe Commerce separately.
+- Fresh installs use the declarative `etc/db_schema.xml` and setup patches. The legacy `InstallSchema.php` has been removed.
+- The PHP archive builder checks the module version and normalizes ZIP entries. The module-root ZIP declares its Magento runtime dependencies in its Composer manifest. The repository still supports standalone tests without a Magento installation.
+- The Docker checks compile production code, deploy static files for en_US and ko_KR, reindex and verify Varnish cache hits and preview rejection. The coding standard check reports all warnings and fails on errors or severity 10 findings.
+- The [Marketplace preparation guide](MARKETPLACE.md) covers package checks and submission prerequisites.
+
+### Testing an upgrade
+
+[Build from source](INSTALLATION_GUIDE.md#method-c--manual-zip-package) and record the commit. Confirm the PHP version used by the web server, CLI and cron against your Magento patch. Back up the store, run `bin/magento setup:upgrade` on staging and verify compilation, storefront and Admin access.
+
 ## 2.35.0 - 2026-12-28
 
 **Forma Editorial Studio for Magento 2** lets editors update a buying guide while the published article stays online. Shoppers can compare catalog details, choose what to add to their cart and follow a topic by email.

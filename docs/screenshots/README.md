@@ -1,6 +1,6 @@
 # Storefront preview
 
-Run `php scripts/preview/build.php` from a source checkout with PHP 8.4 or newer and SimpleXML. This builds English and Korean examples of the journal layout for Forma Editorial Studio for Magento 2 (`thirdparty/module-blog-article`, `ThirdParty_BlogArticle`, v2.35.0 for Magento 2.4.x with PHP ≥ 8.4). The preview reads the actual storefront templates, CSS, translated labels and local WebP files. It requires no database, Composer installation or network access.
+Run `php scripts/preview/build.php` from a source checkout with PHP 8.3 or newer and SimpleXML. This builds English and Korean examples of the journal layout for Forma Editorial Studio for Magento 2 (`thirdparty/module-blog-article`, `ThirdParty_BlogArticle`, 2.35.1 development build for Magento 2.4.8+ within 2.4.x with `magento/framework` ^103.0.8 and PHP ≥ 8.3). The preview reads the actual storefront templates, CSS, translated labels and local WebP files. It requires no database, Composer installation or network access.
 
 | Open locally | Contents |
 |---|---|

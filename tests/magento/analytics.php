@@ -5,7 +5,7 @@ use Magento\Catalog\Api\ProductRepositoryInterface;
 use Magento\Checkout\Model\Session;
 use Magento\Framework\App\Area;
 use Magento\Framework\App\Bootstrap;
-use Magento\Framework\App\MutableScopeConfig;
+use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\App\Request\Http;
 use Magento\Framework\App\ResourceConnection;
 use Magento\Framework\App\State;
@@ -18,7 +18,6 @@ use Magento\Framework\ObjectManager\ConfigLoaderInterface;
 use Magento\Framework\Stdlib\CookieManagerInterface;
 use Magento\Sales\Model\Order;
 use Magento\Sales\Model\Order\Item;
-use Magento\Store\Model\ScopeInterface;
 use Magento\Store\Model\StoreManagerInterface;
 use ThirdParty\BlogArticle\Controller\Analytics\Track;
 use ThirdParty\BlogArticle\Model\Analytics\{Attribution, Consent, Counters};
@@ -74,9 +73,11 @@ $report = static function (int $days = 7) use ($counters, $storeId, $postId, $pr
 };
 
 // Enable only this process. Leave the store's persisted settings and checkout records untouched.
-$config = $om->create(MutableScopeConfig::class);
-$config->setValue('blogarticle/analytics/enabled', 1, ScopeInterface::SCOPE_STORE);
-$config->setValue('web/cookie/cookie_restriction', 1, ScopeInterface::SCOPE_STORE);
+require_once __DIR__ . '/EnabledStoreFlags.php';
+$config = new EnabledStoreFlags($om->get(ScopeConfigInterface::class), [
+    'blogarticle/analytics/enabled',
+    'web/cookie/cookie_restriction',
+]);
 $request = $om->get(Http::class);
 $consent = new Consent($config, $stores, $om->get(CookieManagerInterface::class), $request);
 $session = $om->get(Session::class);

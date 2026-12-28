@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace ThirdParty\BlogArticle\Model\Editorial\Provider;
 
-final class ConnectionTestResult
+class ConnectionTestResult
 {
     public function __construct(
         public readonly bool $ok,

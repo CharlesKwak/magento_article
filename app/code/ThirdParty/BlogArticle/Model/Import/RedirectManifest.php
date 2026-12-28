@@ -6,7 +6,7 @@ namespace ThirdParty\BlogArticle\Model\Import;
 use ThirdParty\BlogArticle\Model\UrlKeyGenerator;
 
 /** Only local, unambiguous paths can enter a 301 manifest. Paths omit the store base. */
-final class RedirectManifest
+class RedirectManifest
 {
     public const HEADER = ['request_path', 'target_path', 'redirect_type', 'store_id'];
 
@@ -48,9 +48,15 @@ final class RedirectManifest
         if (!stream_is_local($path) || !str_ends_with(strtolower($path), '.csv') || str_contains($path, '://')) {
             throw new \InvalidArgumentException('Choose a local .csv file for the redirect map.');
         }
-        $handle = @fopen($path, 'xb');
+        $message = 'Cannot create the redirect map. Choose a new, writable CSV path.';
+        try {
+            // Exclusive creation still prevents overwrites if another process wins the race.
+            $handle = file_exists($path) ? false : fopen($path, 'xb');
+        } catch (\Exception $error) {
+            throw new \RuntimeException($message, 0, $error);
+        }
         if (!$handle) {
-            throw new \RuntimeException('Cannot create the redirect map. Choose a new, writable CSV path.');
+            throw new \RuntimeException($message);
         }
         try {
             foreach ([self::HEADER, ...$records] as $row) {

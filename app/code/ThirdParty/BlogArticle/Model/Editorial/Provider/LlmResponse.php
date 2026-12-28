@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace ThirdParty\BlogArticle\Model\Editorial\Provider;
 
-final class LlmResponse
+class LlmResponse
 {
     /**
      * @param array<string, mixed> $data

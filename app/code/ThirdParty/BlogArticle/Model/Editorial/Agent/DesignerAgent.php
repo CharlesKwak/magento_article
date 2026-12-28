@@ -6,7 +6,7 @@ namespace ThirdParty\BlogArticle\Model\Editorial\Agent;
 use ThirdParty\BlogArticle\Model\Editorial\Studio\DesignPresets;
 use ThirdParty\BlogArticle\Model\Editorial\Studio\WireframeCompiler;
 
-final class DesignerAgent implements AgentInterface
+class DesignerAgent implements AgentInterface
 {
     public function id(): string
     {

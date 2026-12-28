@@ -9,7 +9,7 @@ namespace ThirdParty\BlogArticle\Model\Editorial\Studio;
  * Emits ONLY: h2, h3, h4, p, ul, li, blockquote, strong, em, a (safe href), figure, figcaption, img (safe src),
  * and at most one <p>[blog-products]</p> placeholder. Zero raw HTML passthrough.
  */
-final class WireframeCompiler
+class WireframeCompiler
 {
     public const BLOCK_TYPES = [
         'hero_lead',

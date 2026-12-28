@@ -5,7 +5,7 @@ namespace ThirdParty\BlogArticle\Model\Editorial\Agent;
 
 use ThirdParty\BlogArticle\Model\Editorial\Studio\WireframeCompiler;
 
-final class StrategistAgent implements AgentInterface
+class StrategistAgent implements AgentInterface
 {
     public function id(): string
     {

@@ -3,13 +3,12 @@ declare(strict_types=1);
 
 use Magento\Checkout\Model\Session;
 use Magento\Framework\App\Bootstrap;
-use Magento\Framework\App\MutableScopeConfig;
+use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\App\Request\Http;
 use Magento\Framework\App\ResourceConnection;
 use Magento\Framework\App\State;
 use Magento\Framework\ObjectManager\ConfigLoaderInterface;
 use Magento\Framework\Stdlib\CookieManagerInterface;
-use Magento\Store\Model\ScopeInterface;
 use Magento\Store\Model\StoreManagerInterface;
 use ThirdParty\BlogArticle\Model\Analytics\Consent;
 use ThirdParty\BlogArticle\Model\Analytics\SearchActivity;
@@ -30,9 +29,11 @@ $check = static function ($ok, string $why) {
         throw new RuntimeException($why);
     }
 };
-$config = $om->create(MutableScopeConfig::class);
-$config->setValue('blogarticle/analytics/enabled', 1, ScopeInterface::SCOPE_STORE);
-$config->setValue(SearchActivity::ENABLED, 1, ScopeInterface::SCOPE_STORE);
+require_once __DIR__ . '/EnabledStoreFlags.php';
+$config = new EnabledStoreFlags($om->get(ScopeConfigInterface::class), [
+    'blogarticle/analytics/enabled',
+    SearchActivity::ENABLED,
+]);
 $request = $om->get(Http::class);
 $session = $om->get(Session::class);
 $resource = $om->get(ResourceConnection::class);
