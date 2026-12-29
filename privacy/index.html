@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <link rel="canonical" href="https://forma-editorial.github.io/magento-editorial-studio/privacy/">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <title>Privacy policy · Shoppable Blog | Forma Editorial Studio</title>
+  <meta name="description" content="How the Shoppable Blog publisher and the stores using the extension handle information, and how to make a private request.">
+  <style>
+    :root {
+      --paper: #faf9f5; --ink: #202c22; --forest: #263b2a; --muted: #4f6051;
+      --accent: #215837; --line: #c9d1c4; --sun: #ffdf86; --wash: #e9eee4;
+      --small: .875rem; --body: 1.0625rem; --lead: 1.25rem; --heading: 1.875rem;
+      --title: clamp(2.85rem, 6.2vw, 5rem);
+    }
+    * { box-sizing: border-box }
+    html { scroll-padding-top: 1.5rem }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: var(--body)/1.64 system-ui, sans-serif }
+    h1, h2, p, ol { margin: 0 }
+    h1, h2, .brand { font-family: Georgia, "Times New Roman", serif; font-weight: 400; text-wrap: balance }
+    h1 { font-size: var(--title); line-height: 1.04; letter-spacing: -.045em; margin: 1rem 0 1.5rem }
+    h2 { font-size: var(--heading); line-height: 1.18; letter-spacing: -.022em; margin-bottom: 1rem }
+    p + p, ol + p, p + ol { margin-top: 1rem }
+    a { color: var(--accent); text-underline-offset: .22em; text-decoration-thickness: 1px }
+    a:hover { text-decoration-thickness: 2px }
+    :focus-visible { outline: 3px solid #984508; outline-offset: 4px }
+    code { font: var(--small)/1.55 ui-monospace, Consolas, monospace; overflow-wrap: anywhere }
+    .wrap { width: min(100% - 3rem, 68rem); margin-inline: auto }
+    .skip { position: absolute; top: -10rem; left: 1rem; padding: .75rem 1rem; background: white }
+    .skip:focus { top: 1rem }
+    header { background: var(--forest); color: var(--paper) }
+    .mast, .brand, .foot { display: flex; align-items: center; gap: .75rem }
+    .mast, .foot { justify-content: space-between; padding-block: 1.25rem }
+    .brand { font-size: var(--lead); line-height: 1.2 }
+    .brand svg { width: 2.5rem; height: 2.5rem; flex: none }
+    .mast a { color: var(--sun); padding-block: .5rem; line-height: 1.35; text-align: right }
+    .meta, .mast a, nav, footer, .tag, .state { font-size: var(--small) }
+    .tag { color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .1em }
+    .intro { padding: clamp(2rem, 5vw, 4rem) 0 2.5rem; border-bottom: 1px solid var(--line) }
+    .intro .lead { font-size: var(--lead); max-width: 61ch; line-height: 1.55 }
+    .state { display: inline-block; margin-top: 1.5rem; background: var(--sun); color: var(--ink); padding: .25rem .75rem; font-weight: 650 }
+    .layout { display: grid; grid-template-columns: 15rem minmax(0, 1fr); column-gap: clamp(2.5rem, 7vw, 6rem); align-items: start }
+    nav { position: sticky; top: 1.5rem; margin-top: 2.5rem }
+    nav ol { list-style: none; padding: 0; counter-reset: item }
+    nav a { display: flex; gap: .75rem; align-items: baseline; text-decoration: none; border-bottom: 1px solid var(--line); padding-block: .75rem }
+    nav a::before { counter-increment: item; content: counter(item, decimal-leading-zero); color: var(--muted); font-variant-numeric: tabular-nums }
+    nav a:hover { text-decoration: underline }
+    section { padding-block: 2.5rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere }
+    section:target h2 { text-decoration: underline; text-decoration-color: #b2c5a7; text-underline-offset: .18em }
+    #contact { margin-block: 2.5rem; padding: clamp(1rem, 3vw, 2rem); background: var(--wash); border: 1px solid var(--line) }
+    #contact ol { padding-left: 1.5rem }
+    #contact li { padding-left: .25rem; margin-bottom: .75rem }
+    #contact li::marker { color: var(--accent); font-weight: 700 }
+    .action { display: inline-block; background: var(--forest); color: white; padding: .75rem 1.25rem; text-decoration: none; font-weight: 600; border-radius: .25rem; border: 1px solid var(--forest); box-shadow: 0 2px 0 #132718 }
+    .action:hover { background: #38573d; text-decoration: underline }
+    .meta { color: var(--muted) }
+    footer { border-top: 1px solid var(--line); color: var(--muted) }
+    footer a { flex-shrink: 0; padding-block: .75rem }
+    @media (max-width: 53rem) {
+      .wrap { width: min(100% - 2.5rem, 43rem) }
+      .layout { display: block }
+      nav { position: static; margin-top: 2rem }
+      nav ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem }
+      nav a { height: 100%; gap: .5rem }
+      .intro, section { padding-block: 2rem }
+      .mast, .foot { padding-block: 1rem }
+    }
+    @media (max-width: 29rem) {
+      .brand { max-width: 11rem }
+      nav ol { grid-template-columns: 1fr }
+      .foot { align-items: flex-start; flex-direction: column }
+      .action { width: 100%; text-align: center }
+    }
+    @media print {
+      @page { margin: 18mm }
+      body, header, .mast, a, .action, .state, .meta, .tag { background: white; color: black; font-size: 11pt; box-shadow: none }
+      .layout { display: block }
+      .wrap { width: 100% }
+      nav, .skip, .mast a, .brand svg, footer, .action { display: none }
+      .intro, section, #contact { padding: .75rem 0; margin: 0; border: 0; background: white }
+      h1 { font-size: 28pt }
+      h2 { font-size: 17pt; break-after: avoid }
+      p, li { orphans: 3; widows: 3 }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to policy</a>
+  <header>
+    <div class="wrap mast">
+      <div class="brand">
+        <svg viewBox="0 0 112 112" aria-hidden="true" focusable="false">
+          <path d="M40 38v-6a16 16 0 0 1 32 0v6" fill="none" stroke="#ffdf86" stroke-width="5"/>
+          <path d="M18 36q20-3 35 6v49q-16-9-35-6z" fill="#faf9f9"/>
+          <path d="M94 36q-20-3-35 6v49q16-9 35-6z" fill="#e1e5d8"/>
+          <path d="M26 49q9 0 18 4M26 58q9 0 18 4M26 67q9 0 18 4" fill="none" stroke="#374929" stroke-width="3"/>
+          <path d="M67 53q10-4 19-4v20q-9 0-19 4z" fill="#374929"/>
+          <circle cx="77" cy="59" r="5" fill="#ffdf86"/>
+        </svg>
+        Forma Editorial Studio
+      </div>
+      <a href="#contact">Privacy requests ↓</a>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <div class="intro">
+      <p class="tag">Shoppable Blog · 2.35.1</p>
+      <h1>Privacy policy</h1>
+      <p class="lead">Shoppable Blog runs on the store you visit. The store manages your comments, subscriptions and shopping activity. Installing the extension gives the publisher no automatic access to those records.</p>
+      <p class="state">Effective <time datetime="2026-12-29">29 December 2026</time></p>
+    </div>
+    <div class="layout">
+      <nav aria-label="Policy sections">
+        <p class="tag">On this page</p>
+        <ol>
+          <li><a href="#publisher">Publisher and support</a></li>
+          <li><a href="#store">Reading and shopping</a></li>
+          <li><a href="#comments">Comments</a></li>
+          <li><a href="#emails">Weekly emails</a></li>
+          <li><a href="#analytics">Analytics and cookies</a></li>
+          <li><a href="#editing">Editorial tools and AI</a></li>
+          <li><a href="#contact">Privacy requests</a></li>
+          <li><a href="#scope">Scope and updates</a></li>
+        </ol>
+      </nav>
+      <article aria-label="Shoppable Blog privacy policy">
+        <section id="publisher">
+          <h2>Who handles your information?</h2>
+          <p><strong>The store you visit</strong> decides which features and service providers to use. For a store purchase, comment or subscription, contact that store using its privacy notice. Its staff manage access to records, exports, logs, emails and backups.</p>
+          <p><strong>The independent developer behind forma-editorial</strong> (<a href="https://github.com/CharlesKwak">@CharlesKwak</a>) handles questions about the extension and information you send directly. I use your GitHub username, message, software versions and files you choose to share to investigate and reply. I delete copies of direct inquiries and attachments under my control <strong>within 30 days after the inquiry closes</strong>. You control the original in your own repository.</p>
+          <p><strong>Adobe Commerce Marketplace</strong> may provide your account username, the extension acquired and transaction details through a <a href="https://developer.adobe.com/commerce/marketplace/guides/sellers/sales">seller report or notification</a>. I use these records to manage the listing, address transaction questions and meet applicable recordkeeping requirements. Adobe manages its own records under the <a href="https://www.adobe.com/privacy/policy.html">Adobe Privacy Policy</a>.</p>
+          <p><strong>GitHub</strong> hosts this policy and the project. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages logs visitor IP addresses</a> for security. This page adds no analytics, cookies or third-party embeds. GitHub processes accounts, repository activity and notifications under its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a>. Keep personal information out of public issues.</p>
+        </section>
+        <section id="store">
+          <h2>What happens when you visit a store?</h2>
+          <p>Stores process page requests, searches and filters. Search suggestions are on by default. After you type two characters, the browser can send part of your search in a request URL before you press Enter. A store, proxy or hosting provider may log URLs, IP addresses, browser information and times. The extension also counts qualifying article views separately from optional commerce analytics.</p>
+          <p>Published articles, author names and approved comments can be public. Eligible articles may appear in feeds, search results, public APIs and browser tools such as WebMCP. Other services can keep copies. External media hosts receive browser requests when their media loads. Sharing a page can send its title or link to the service you choose.</p>
+          <p>Magento handles product selections, cart sessions and checkout. The merchant chooses its payment and fulfillment providers.</p>
+        </section>
+        <section id="comments">
+          <h2>What becomes public in a comment?</h2>
+          <p>Comments are enabled and moderated by default. You submit a display name, message and optional email address. The store keeps these with the article, reply reference, time and moderation status. The name, text and time can appear publicly after approval. Leave private details out of your name and message.</p>
+          <p>Version 2.35.1 omits or masks the email field with a null value in public REST and GraphQL comment lists and submission responses. Authorized staff and integrations can access the stored email, including through comment exports. Notifications are on by default. The store’s mail provider and designated mailbox, or its general contact mailbox, can receive your name, email, comment and review status even while approval is pending.</p>
+          <p>Spam checks may use your IP address, form timing, hidden fields and links. If the store enables Google reCAPTCHA, the browser loads Google code and the store sends a verification token and IP address to Google. See <a href="https://developers.google.com/recaptcha/docs/faq">reCAPTCHA cookies</a> and <a href="https://policies.google.com/privacy">Google’s privacy policy</a>.</p>
+        </section>
+        <section id="emails">
+          <h2>How do you stop weekly emails?</h2>
+          <p>Use the unsubscribe link in a topic email and confirm removal. This removes your subscription to that topic, even if delivery has paused. Other topics stay active. Keep confirmation and unsubscribe links private.</p>
+          <p>Weekly emails are off by default. When available, you select a topic, enter your email address, consent and confirm by email within 24 hours. The store’s email service delivers messages separately from the general newsletter.</p>
+          <p>The store keeps an encrypted email address and unsubscribe token, hashed identifiers, store and topic IDs, consent times and delivery week. Temporary hashes derived from IP and email limit repeated requests. Scheduled jobs remove expired pending records and rate limits. Pausing delivery preserves confirmed subscriptions.</p>
+        </section>
+        <section id="analytics">
+          <h2>Which analytics are optional?</h2>
+          <p>Commerce analytics and data layer events are off by default. When enabled, tracking checks the website’s consent settings using Magento’s <code>user_allowed_save_cookie</code> or a store-managed <code>blog_analytics_consent</code> preference. The module sets no separate analytics cookie and checks Global Privacy Control and Do Not Track signals where available. Use the store’s consent controls to change your choice.</p>
+          <p>With consent, a checkout session can link article and product IDs, times and a cart reference for 30 minutes of attribution. Session lifetime is separate. Daily totals count product views, clicks, cart additions and qualifying checkout successes by store, article, product and date. They exclude customer, cart and order identifiers. Switching collection off preserves those totals. Store tags may forward product events to other providers.</p>
+          <p>Optional catalog search reports use session history and daily counts linked to Magento search query IDs. Staff can see qualifying search terms, which may identify someone. Scheduled cleanup keeps 90 UTC days of daily search counts. Magento’s own search records follow the store’s retention settings.</p>
+        </section>
+        <section id="editing">
+          <h2>What can editors share with other services?</h2>
+          <p>Magento can store author details, drafts, images, revisions, editor and reviewer IDs, timestamps and recent AI activity. Anyone with a valid preview link may see its draft until the link expires, by default after 48 hours. Keep preview links private. Search Console CSV comparisons run in the editor’s browser.</p>
+          <p>Manual editing works without AI. When staff use AI Studio, their chosen service can receive instructions, author names, article text, layouts, product information, related articles, 30-day product activity totals and tool results. Options include OpenAI, Anthropic, Google Gemini and compatible endpoints. The separate classic assistant uses OpenAI. Magento encrypts saved provider keys and integration credentials. The selected service receives credentials needed for its requests and applies its own retention terms.</p>
+          <p>External Model Context Protocol (MCP) connections and the HTTP server are off by default. Authorized clients can access drafts, reports, catalog data and editorial work through local or enabled HTTP connections. Depending on permissions, clients may run AI actions or save drafts. External tools can receive calls and their arguments. Restrict access and remove personal information from prompts and tool inputs.</p>
+        </section>
+        <section id="contact">
+          <h2>How can you make a privacy request?</h2>
+          <p><strong>For store records, contact the store.</strong> For information you shared with me, you can ask about access, correction or deletion. I may need to confirm your identity. This GitHub route requires a GitHub account.</p>
+          <ol>
+            <li>Create a new, empty repository under your personal account. Confirm the visibility is <strong>Private</strong>. Use a neutral name. Never invite anyone to an existing project or store repository.</li>
+            <li>Open an issue in that private repository with a brief request. Exclude passwords, keys, ID numbers, payment details and customer records.</li>
+            <li>In <strong>Settings → Collaborators → Add people</strong>, invite only <a href="https://github.com/CharlesKwak">@CharlesKwak</a>. This gives me collaborator access, including write access, to this repository when I accept. I can then reply in the issue.</li>
+            <li>After the request closes, remove my access. You control deletion of the repository and its contents. GitHub manages its own copies and notifications.</li>
+          </ol>
+          <p><a class="action" href="https://github.com/new?owner=%40me&amp;name=forma-request&amp;visibility=private">Start a private request on GitHub ↗</a></p>
+          <p class="meta">The link opens GitHub’s new repository form. Nothing is sent to the developer until you invite the account. See <a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/inviting-collaborators-to-a-personal-repository">GitHub’s invitation instructions</a>.</p>
+        </section>
+        <section id="scope">
+          <h2>Which version does this cover?</h2>
+          <p>This policy covers Shoppable Blog 2.35.1, the Adobe Commerce Marketplace package of <a href="https://github.com/forma-editorial/magento-editorial-studio">Forma Editorial Studio for Magento 2</a>. I will post changes and update the effective date on this page.</p>
+          <p class="meta">Marketplace package <code>forma-editorial/module-blog-article</code><br>
+          Source package <code>thirdparty/module-blog-article</code><br>
+          Magento module <code>ThirdParty_BlogArticle</code><br>
+          Magento Open Source or Adobe Commerce 2.4.8+ within 2.4.x · PHP 8.3 or later · <code>magento/framework ^103.0.8</code></p>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer><div class="wrap foot"><span>Forma Editorial Studio · Shoppable Blog</span><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>

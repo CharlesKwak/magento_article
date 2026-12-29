@@ -1,4 +1,0 @@
-description = "Code reviewer role for Magento Blog Article"
-default_capability_mode = "all"
-reasoning_effort = "high"
-default_fork_context = true
