@@ -1,6 +1,6 @@
 # Disposable Magento integration checks
 
-Use Docker Compose to test Forma Editorial Studio for Magento 2 **2.35.1** (`thirdparty/module-blog-article`, `ThirdParty_BlogArticle`) in a fresh Magento Open Source store. The development build requires PHP ≥ 8.3 and `magento/framework` ^103.0.8. The [CI matrix](../../.github/workflows/ci.yml) targets these combinations.
+Use Docker Compose to test Forma Editorial Studio for Magento 2 **2.36.0** (`thirdparty/module-blog-article`, `ThirdParty_BlogArticle`) in a fresh Magento Open Source store. The development build requires PHP ≥ 8.3 and `magento/framework` ^103.0.8. The [CI matrix](../../.github/workflows/ci.yml) targets these combinations.
 
 | Magento Open Source | PHP | MariaDB |
 |---|---|---|

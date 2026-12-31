@@ -110,6 +110,33 @@ jobs:
           retention-days: 3
           overwrite: true
 
+  tag-alpha:
+    needs: [build, magento]
+    if: >-
+      github.event_name == 'push' && github.ref == 'refs/heads/develop' &&
+      github.repository == 'forma-editorial/magento-editorial-studio' &&
+      github.event.head_commit.message == 'chore(prerelease): tag v2.36.0-alpha.1'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Mark the tested develop snapshot without publishing a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          tag=v2.36.0-alpha.1
+          version=$(gh api "$repo/contents/composer.json?ref=$GITHUB_SHA" --jq .content | base64 -d | jq -r .version)
+          test "$version" = '2.36.0'
+          existing=$(gh api "$repo/git/matching-refs/tags/$tag" --jq '.[] | select(.ref == "refs/tags/v2.36.0-alpha.1") | .object.sha')
+          if [[ -n "$existing" ]]; then
+            test "$existing" = "$GITHUB_SHA"
+            exit 0
+          fi
+          test "$(gh api "$repo/git/ref/heads/develop" --jq .object.sha)" = "$GITHUB_SHA"
+          gh api --method POST "$repo/git/refs" -f ref="refs/tags/$tag" -f sha="$GITHUB_SHA"
+
   publish:
     needs: [build, magento]
     if: >-

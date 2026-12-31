@@ -1,6 +1,6 @@
 # Dependencies & SBOM-oriented inventory
 
-**Forma Editorial Studio for Magento 2** 2.35.1 (unreleased) (`thirdparty/module-blog-article`, `ThirdParty_BlogArticle`) runs inside Magento Open Source or Adobe Commerce 2.4.8+ (2.4.x) with PHP ≥ 8.3 and `magento/framework` ^103.0.8.
+**Forma Editorial Studio for Magento 2** 2.36.0 (unreleased) (`thirdparty/module-blog-article`, `ThirdParty_BlogArticle`) runs inside Magento Open Source or Adobe Commerce 2.4.8+ (2.4.x) with PHP ≥ 8.3 and `magento/framework` ^103.0.8.
 
 This inventory describes runtime services and development dependencies. Generate a formal SBOM from your Magento root if compliance tooling requires it (see [§6](#6-generating-a-machine-readable-sbom)).
 
@@ -46,7 +46,7 @@ Check the test results for the source commit you built. Test Adobe Commerce, oth
 
 | Component | Version / constraint | Supplier | License (as packaged) | Required |
 |---|---|---|---|---|
-| `ThirdParty_BlogArticle` source | 2.35.1 | This repository | GPL-2.0-only | Yes |
+| `ThirdParty_BlogArticle` source | 2.36.0 | This repository | GPL-2.0-only | Yes |
 | PHP | ≥ 8.3 | php.net / distro | PHP License | Yes |
 | `magento/framework` | ^103.0.8 | Adobe / Magento | OSL-3.0 / AFL-3.0 (Magento components) | Yes (peer via Magento) |
 
@@ -209,7 +209,7 @@ Run `php scripts/package_module.php` with SimpleXML and ZIP enabled. The shell w
 - `docs/`
 - `llms.txt`
 
-Build from `develop` and record the source commit. The default archive is `thirdparty-blog-article-2.35.1.zip`. The `--module-root` option creates `thirdparty-blog-article-module-2.35.1.zip` with module files, a license and a Composer manifest at the archive root. The manifest lists explicit Magento dependencies and adjusts autoload paths for this layout. [Extract outside the store](INSTALLATION_GUIDE.md#method-c--manual-zip-package) to avoid overwriting Magento's root files.
+Build from `develop` and record the source commit. The default archive is `thirdparty-blog-article-2.36.0.zip`. The `--module-root` option creates `thirdparty-blog-article-module-2.36.0.zip` with module files, a license and a Composer manifest at the archive root. The manifest lists explicit Magento dependencies and adjusts autoload paths for this layout. [Extract outside the store](INSTALLATION_GUIDE.md#method-c--manual-zip-package) to avoid overwriting Magento's root files.
 
 See [Marketplace preparation](MARKETPLACE.md) for distribution checks. Both archives omit `vendor/`, `composer.lock` and Magento core. Install into an existing Magento environment.
 

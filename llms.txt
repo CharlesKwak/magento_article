@@ -1,20 +1,21 @@
 # Forma Editorial Studio for Magento 2
 
-> Forma Editorial Studio for Magento 2 (2.35.1 development build, `ThirdParty_BlogArticle`) adds a single-screen 4-stage × 4-agent BYOK AI editorial studio, bidirectional MCP server/client support, shoppable buying guides, catalog health checks and opt-in commerce analytics to an existing Magento Open Source or Adobe Commerce store (2.4.8+ within 2.4.x).
+> Forma Editorial Studio for Magento 2 (2.36.0 development build, `ThirdParty_BlogArticle`) adds a single-screen 4-stage × 4-agent BYOK AI editorial studio, bidirectional MCP server/client support, shoppable buying guides, catalog health checks and opt-in commerce analytics to an existing Magento Open Source or Adobe Commerce store (2.4.8+ within 2.4.x).
 
-Version: 2.35.1 (unreleased, develop)
+Version: 2.36.0 (unreleased, develop)
 License: GPL-2.0-only
 Repository: https://github.com/forma-editorial/magento-editorial-studio
 Module name: ThirdParty_BlogArticle
 Composer package: thirdparty/module-blog-article
 Requires: Magento Open Source or Adobe Commerce 2.4.8+ within 2.4.x, PHP >= 8.3, magento/framework ^103.0.8
 
-- [Development source](https://github.com/forma-editorial/magento-editorial-studio/tree/develop) for 2.35.1. Build from source and record the revision.
+- [Development source](https://github.com/forma-editorial/magento-editorial-studio/tree/develop) for 2.36.0. Build from source and record the revision.
+- [Phase 13 Git snapshot](https://github.com/forma-editorial/magento-editorial-studio/tree/v2.36.0-alpha.1) identifies a fixed 2.36.0 development commit for staging.
 - [Latest published release v2.35.0](https://github.com/forma-editorial/magento-editorial-studio/releases/tag/v2.35.0) requires PHP >= 8.4.
 - [Marketplace preparation](https://github.com/forma-editorial/magento-editorial-studio/blob/develop/docs/MARKETPLACE.md) covers distribution checks.
 - [Revisions](https://github.com/forma-editorial/magento-editorial-studio/blob/develop/docs/REVISIONS.md) explains approval, scheduled updates and restoration of published articles.
-- [Patterns and insights](https://github.com/forma-editorial/magento-editorial-studio/blob/develop/docs/PATTERNS_AND_INSIGHTS.md) covers reusable blocks, draft proposals for selected articles, catalog search and browser-local comparison of Search Console exports.
-- [Shopping](https://github.com/forma-editorial/magento-editorial-studio/blob/develop/docs/SHOPPING.md) explains attribute comparison, optional offers and separate cart additions.
+- [Patterns and insights](https://github.com/forma-editorial/magento-editorial-studio/blob/develop/docs/PATTERNS_AND_INSIGHTS.md) covers editorial priorities for declining guides, reusable blocks, revision proposals, catalog search and local comparison of Search Console exports.
+- [Shopping](https://github.com/forma-editorial/magento-editorial-studio/blob/develop/docs/SHOPPING.md) explains the product finder, public attribute comparison, optional offers and separate cart additions.
 - [Weekly digest](https://github.com/forma-editorial/magento-editorial-studio/blob/develop/docs/DIGEST.md) covers double opt-in by store and topic. Delivery defaults to off.
 
 ## Product and installation

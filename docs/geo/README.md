@@ -1,6 +1,6 @@
 # GEO & AEO corpus
 
-These pages document Forma Editorial Studio for Magento 2 2.35.1 (unreleased) (`ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`) for Magento Open Source and Adobe Commerce 2.4.8+ within 2.4.x with PHP ≥ 8.3 and `magento/framework` ^103.0.8. They provide verifiable product facts for generative engine optimization (GEO) and answer engine optimization (AEO).
+These pages document Forma Editorial Studio for Magento 2 2.36.0 (unreleased) (`ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`) for Magento Open Source and Adobe Commerce 2.4.8+ within 2.4.x with PHP ≥ 8.3 and `magento/framework` ^103.0.8. They provide verifiable product facts for generative engine optimization (GEO) and answer engine optimization (AEO).
 
 ## Goals
 

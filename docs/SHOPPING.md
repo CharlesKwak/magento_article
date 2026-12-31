@@ -2,7 +2,7 @@
 
 Link products in the [post editor](COMMERCE_GUIDES.md) and use **Stores → Configuration → Third Party → Blog Article → Buying Guide Shopping** to choose comparison criteria and optional offers for a store view. Readers can compare catalog values, review alternative items and add just the products they select.
 
-Forma Editorial Studio for Magento 2 · `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · 2.35.1 (unreleased) · Magento Open Source or Adobe Commerce 2.4.8+ in the 2.4.x line with `magento/framework` ^103.0.8 and PHP ≥ 8.3.
+Forma Editorial Studio for Magento 2 · `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · 2.36.0 (unreleased) · Magento Open Source or Adobe Commerce 2.4.8+ in the 2.4.x line with `magento/framework` ^103.0.8 and PHP ≥ 8.3.
 
 ## How do I choose the comparison attributes?
 
@@ -30,6 +30,14 @@ For a more useful guide, choose three to five attributes that matter for the pur
 - Public attributes with missing values show **Unknown** and cannot match a recommendation. Private fields stay hidden even if a profile names them.
 
 With two or more visible products, expand **Compare products** and select **Show differences only**. Product names and SKUs remain visible for identification. At widths up to 767 px, readers can choose a pair and compare values vertically by field. Without JavaScript, readers can scroll through the complete table.
+
+## How can shoppers narrow down a guide?
+
+With JavaScript enabled, **Find your match** uses the labels from the guide’s active comparison profile. It appears when at least two primary product cards are visible and a saleable product matches a rule for a public attribute. Give each shopping need a distinct label. Rules with the same label form one option, satisfied by any of those rules.
+
+In the chair example above, select **For narrow rooms** to find chairs at most 60 cm wide. Add **For an oak interior** to find chairs that also have the material **Oak**. With a filter active, the count includes only saleable primary products that meet **every** selected condition. A missing value cannot satisfy its rule. Clearing all filters restores every primary card, including unavailable products. Substitutes and accessories stay outside the count.
+
+If no product matches, uncheck one condition or choose **Clear filters**. Filtering affects the primary cards only. The comparison table, offers and purchase selections remain intact. The finder keeps its choices on the current page and sends no tracking events for those choices. The store’s existing [consent rules](ANALYTICS.md) still apply to product interactions.
 
 ## How do I approve substitutes and accessories?
 

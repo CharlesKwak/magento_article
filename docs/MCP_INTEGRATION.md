@@ -1,6 +1,6 @@
 # MCP Integration Guide (Inbound Server, Outbound Client & WebMCP)
 
-**Forma Editorial Studio for Magento 2** (`ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`, version **2.35.1 (unreleased)**) supports three complementary Model Context Protocol (MCP) surfaces directly inside Magento Core: an **Inbound MCP Server** (CLI stdio + authenticated Streamable HTTP), an **Outbound MCP Client** for AI Studio agents, and read-only storefront **WebMCP** browser tools.
+**Forma Editorial Studio for Magento 2** (`ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`, version **2.36.0 (unreleased)**) supports three complementary Model Context Protocol (MCP) surfaces directly inside Magento Core: an **Inbound MCP Server** (CLI stdio + authenticated Streamable HTTP), an **Outbound MCP Client** for AI Studio agents, and read-only storefront **WebMCP** browser tools.
 
 Requires Magento Open Source or Adobe Commerce 2.4.8+ within 2.4.x with `magento/framework` ^103.0.8 and PHP ≥ 8.3.
 

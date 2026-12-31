@@ -2,7 +2,7 @@
 
 Use **Content → Blog Posts** to publish articles, connect products and preview buying guides. Review the links in **Blog Content Health** after catalog changes.
 
-**Forma Editorial Studio for Magento 2** · `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · 2.35.1 (unreleased) · Magento Open Source or Adobe Commerce 2.4.8+ within 2.4.x · `magento/framework` ^103.0.8 · PHP ≥ 8.3
+**Forma Editorial Studio for Magento 2** · `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · 2.36.0 (unreleased) · Magento Open Source or Adobe Commerce 2.4.8+ within 2.4.x · `magento/framework` ^103.0.8 · PHP ≥ 8.3
 
 For install steps, see [INSTALLATION_GUIDE.md](./INSTALLATION_GUIDE.md).  
 For runtime dependencies and SBOM-style inventory, see [DEPENDENCIES_AND_SBOM.md](./DEPENDENCIES_AND_SBOM.md).
@@ -13,10 +13,10 @@ For runtime dependencies and SBOM-style inventory, see [DEPENDENCIES_AND_SBOM.md
 
 ### How do I improve a guide after publication?
 
-1. Open **Blog Commerce Analytics** and compare product activity with the preceding period. Use [search and article reports](PATTERNS_AND_INSIGHTS.md) to find possible gaps. Search Console CSV files stay in your browser.
+1. Open **Blog Commerce Analytics** and compare product activity with the preceding period. Use [Editorial priorities](PATTERNS_AND_INSIGHTS.md#which-guides-should-i-review-first) to investigate falling clicks alongside catalog warnings. Search Console CSV files stay in your browser.
 2. In Studio, choose a starter template or insert a saved pattern. Review linked block changes and search metadata, then apply the wireframe to the article before saving.
 3. Choose **Save revision for review** to leave the public article unchanged. Open **Content → Blog Revisions** to [compare or restore versions](REVISIONS.md). Approve immediately or choose a future UTC time. A conflict requires another review.
-4. Check the published page as a guest. [Compare public attributes](SHOPPING.md) and review any optional alternatives or accessories. Each selected item is added separately. Check the cart before retrying.
+4. Check the published page as a guest. [Compare public attributes](SHOPPING.md), combine [product finder criteria](SHOPPING.md#how-can-shoppers-narrow-down-a-guide) and review optional alternatives or accessories. Each selected item is added separately. Check the cart before retrying.
 5. To invite readers back, configure the store sender and cron, then enable the [weekly digest](DIGEST.md). A reader must confirm each topic by email. A guide with unavailable linked products is skipped.
 
 ### Can I update several articles from one pattern?
@@ -95,7 +95,7 @@ This module provides a **database-backed blog post list** with Admin management:
 | GraphQL | `/graphql` (`blogPosts`, `blogPost`) | Public read + search |
 | Widget | **Content → Widgets** | “Blog Article — Recent Posts” |
 
-### What you can do in 2.35.1
+### What you can do in 2.36.0
 
 - Search and page through the storefront blog list; open clean post/category/tag URLs.
 - Post detail: breadcrumbs, reading time, share/copy link, prev/next, clickable tags/category.
@@ -343,7 +343,7 @@ Use Admin or the module's CLI commands for edits so the module can validate prod
 
 ## 6. Multi-store / localization notes
 
-| Topic | Behavior in 2.35.1 |
+| Topic | Behavior in 2.36.0 |
 |---|---|
 | Multi-website / store view | Posts may target a store via `store_id` (0/NULL = all views) |
 | Translation of post content | Each post has one title and body. Review optional AI translations before saving separate posts with distinct URL keys for each store view. |

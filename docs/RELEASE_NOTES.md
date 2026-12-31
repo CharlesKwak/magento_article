@@ -1,8 +1,23 @@
 # Release Notes
 
-## 2.35.1 - Unreleased
+## 2.36.0 - Unreleased
 
-**Forma Editorial Studio for Magento 2** lowers the module’s PHP minimum from 8.4 to 8.3 on [`develop`](https://github.com/forma-editorial/magento-editorial-studio/tree/develop). The [published 2.35.0 release](https://github.com/forma-editorial/magento-editorial-studio/releases/tag/v2.35.0) still requires PHP ≥ 8.4.
+**Forma Editorial Studio for Magento 2** helps shoppers narrow down products in a guide and editors spot guides that need attention. The [Phase 13 Git tag](https://github.com/forma-editorial/magento-editorial-studio/tree/v2.36.0-alpha.1) identifies a development snapshot for staging. The latest stable GitHub release remains [v2.35.0](https://github.com/forma-editorial/magento-editorial-studio/releases/tag/v2.35.0).
+
+`thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · GPL-2.0-only · Magento Open Source or Adobe Commerce 2.4.8+ within 2.4.x · `magento/framework` ^103.0.8 · PHP ≥ 8.3
+
+### Added in Phase 13
+
+- [Product finder](SHOPPING.md#how-can-shoppers-narrow-down-a-guide) lets shoppers combine merchant-defined criteria and count saleable products that match every selection. The browser keeps these choices on the current page. Resetting the finder preserves purchase selections.
+- [Editorial priorities](PATTERNS_AND_INSIGHTS.md#which-guides-should-i-review-first) combines declining product clicks with current content health checks in **Blog Commerce Analytics**. Authorized editors can see which guides have issues with linked products before investigating other declines.
+
+### Installation and upgrade
+
+[Check out `v2.36.0-alpha.1`](PACKAGIST.md#how-do-i-reproduce-the-phase-13-snapshot) in a separate working directory. The module and Composer manifests use `2.36.0` for this development series. Record the commit with each ZIP. Run `bin/magento setup:upgrade`, refresh static assets and clean Magento caches on staging. Phase 13 adds no database tables, store tracking events or external service requirements.
+
+## 2.35.1 - Unreleased Marketplace candidate
+
+**Forma Editorial Studio for Magento 2** lowers the module’s PHP minimum from 8.4 to 8.3 at [commit `944eecb`](https://github.com/forma-editorial/magento-editorial-studio/tree/944eecb2d7e1dc8a9169c85eb711e01e8ebd6211). The [published 2.35.0 release](https://github.com/forma-editorial/magento-editorial-studio/releases/tag/v2.35.0) still requires PHP ≥ 8.4.
 
 `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · GPL-2.0-only · Magento Open Source or Adobe Commerce 2.4.8+ within 2.4.x · `magento/framework` ^103.0.8
 

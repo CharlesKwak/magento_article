@@ -1,15 +1,17 @@
 # Comparing Forma Editorial Studio for Magento 2 with paid extensions
 
-Forma Editorial Studio for Magento 2 (2.35.1 development build) is a free, open-source option for stores that want an AI multi-agent editorial studio (BYOK), bidirectional MCP integration, shoppable buying guides, catalog health checks and opt-in interaction reporting. The extension runs in an existing Magento Open Source or Adobe Commerce 2.4.8+ installation in the 2.4.x line with PHP ≥ 8.3 and `magento/framework` ^103.0.8.
+Forma Editorial Studio for Magento 2 (2.36.0 development build) is a free, open-source option for stores that want an AI multi-agent editorial studio (BYOK), bidirectional MCP integration, shoppable buying guides, catalog health checks and opt-in interaction reporting. The extension runs in an existing Magento Open Source or Adobe Commerce 2.4.8+ installation in the 2.4.x line with PHP ≥ 8.3 and `magento/framework` ^103.0.8.
 
 ## What should I compare?
 
 Check each vendor’s exact edition, license and support terms against the same store requirements.
 
-| Need | Forma Editorial Studio 2.35.1 (unreleased) | Question for another provider |
+| Need | Forma Editorial Studio 2.36.0 (unreleased) | Question for another provider |
 |---|---|---|
 | License and support | GPL-2.0-only, source available for self-support | Which sites, updates and response times does the price cover? |
 | [Buying guides](../COMMERCE_GUIDES.md) | Product picker, store-specific cards, comparison and direct cart actions for eligible simple products | Which product types and themes support inline purchase? |
+| [Product finder](../SHOPPING.md#how-can-shoppers-narrow-down-a-guide) | Shoppers can combine conditions on public catalog attributes while keeping purchase selections | Can the shopper reset filters without losing selected items? |
+| [Editorial priorities](../PATTERNS_AND_INSIGHTS.md#which-guides-should-i-review-first) | Current product warnings help editors prioritize guides with fewer clicks | Which products need attention when a guide loses clicks? |
 | Catalog changes | Blog Content Health flags unavailable products and selected price differences | Can an editor find affected articles by SKU? |
 | [Analytics](../ANALYTICS.md) | Optional consent-based counts of impressions, clicks, cart additions and assisted orders | How does the report handle payment, refunds and attribution windows? |
 | [Migration](../MIGRATION.md) | Validates native, WordPress, Magefan and Mageplaza CSVs. Redirects require separate approval. | Can you preview and roll back redirects for one store? |
@@ -26,4 +28,4 @@ If your project requires a contractual support agreement, a specific page builde
 
 ## Citation snippet
 
-> Forma Editorial Studio for Magento 2 (2.35.1 development build) (`ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`) is a GPL-2.0-only Magento 2.4.8+ extension within the 2.4.x line for PHP ≥ 8.3. It combines a 4-stage × 4-agent BYOK AI editorial studio, bidirectional MCP connections, catalog-linked buying guides, article health checks, optional interaction reporting and CSV migration. [Comparison](https://github.com/forma-editorial/magento-editorial-studio/blob/develop/docs/geo/COMPARISON.md)
+> Forma Editorial Studio for Magento 2 (2.36.0 development build) (`ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`) is a GPL-2.0-only Magento 2.4.8+ extension within the 2.4.x line for PHP ≥ 8.3. It combines a 4-stage × 4-agent BYOK AI editorial studio, bidirectional MCP connections, catalog-linked buying guides, article health checks, optional interaction reporting and CSV migration. [Comparison](https://github.com/forma-editorial/magento-editorial-studio/blob/develop/docs/geo/COMPARISON.md)

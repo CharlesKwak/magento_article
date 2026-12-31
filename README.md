@@ -2,7 +2,7 @@
 
 # Forma Editorial Studio for Magento 2
 
-**Forma Editorial Studio 2.35.1 (unreleased)** turns a Magento blog post into a buying guide. Editors can revise a published article without taking it offline. Readers can compare catalog details, add selected products to the cart and subscribe to a weekly digest by topic.
+**Forma Editorial Studio 2.36.0 (unreleased)** turns a Magento blog post into a buying guide. Editors can revise a published article without taking it offline. Readers can compare catalog details, add selected products to the cart and subscribe to a weekly digest by topic.
 
 [![CI/CD](https://github.com/forma-editorial/magento-editorial-studio/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/forma-editorial/magento-editorial-studio/actions/workflows/ci.yml)
 [**Stable release v2.35.0 · PHP ≥ 8.4**](https://github.com/forma-editorial/magento-editorial-studio/releases/tag/v2.35.0) · [Release notes](docs/RELEASE_NOTES.md) · [Installation](#installation) · [Upgrade](#upgrading) · [Storefront preview](#storefront-preview)
@@ -14,6 +14,14 @@
 | Composer package | `thirdparty/module-blog-article` |
 | Magento module | `ThirdParty_BlogArticle` (Magento Blog Article Module) |
 | License | [GPL-2.0-only](LICENSE) |
+
+## Phase 13 · Find products and prioritize guide updates
+
+**Shoppers** can select “For narrow rooms” and “For an oak interior” in the [product finder](docs/SHOPPING.md#how-can-shoppers-narrow-down-a-guide). The guide counts saleable chairs that meet both conditions. Resetting the criteria leaves the shopper’s purchase selections intact.
+
+**Editors** can open [Editorial priorities](docs/PATTERNS_AND_INSIGHTS.md#which-guides-should-i-review-first) in **Content → Blog Commerce Analytics**. The report checks guides with falling product clicks for current catalog issues, so an editor can investigate a missing or unavailable chair before rewriting the article.
+
+**Version tracking.** [`v2.36.0-alpha.1`](https://github.com/forma-editorial/magento-editorial-studio/tree/v2.36.0-alpha.1) marks the first 2.36.0 development snapshot. [Check out the tag](docs/PACKAGIST.md#how-do-i-reproduce-the-phase-13-snapshot) to reproduce it. The [2.35.1 Marketplace candidate](https://github.com/forma-editorial/magento-editorial-studio/tree/944eecb2d7e1dc8a9169c85eb711e01e8ebd6211) remains separate.
 
 ### Phase 12 · Compatibility and packaging
 
@@ -215,7 +223,7 @@ Open `dist/preview/index.html` or `dist/preview/ko.html` locally. See [preview n
 
 Choose one installation method and test on staging. Run Magento commands as the file owner. Use the PHP version supported by your exact Magento patch.
 
-### Evaluate 2.35.1 from source
+### Evaluate 2.36.0 from source
 
 Use PHP CLI with SimpleXML and ZIP enabled. Run these commands **outside the Magento root**. Record the commit because `develop` changes over time.
 
@@ -226,7 +234,7 @@ git rev-parse HEAD
 php scripts/package_module.php
 ```
 
-Extract `dist/thirdparty-blog-article-2.35.1.zip` outside Magento. Copy only `app/code/ThirdParty/BlogArticle/` into the corresponding Magento directory, then [enable and verify](#enable-and-verify). The published 2.35.0 packages below require PHP ≥ 8.4.
+Extract `dist/thirdparty-blog-article-2.36.0.zip` outside Magento. Copy only `app/code/ThirdParty/BlogArticle/` into the corresponding Magento directory, then [enable and verify](#enable-and-verify). The published 2.35.0 packages below require PHP ≥ 8.4.
 
 ### Stable 2.35.0 via Composer and GitHub VCS
 

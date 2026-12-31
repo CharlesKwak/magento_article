@@ -10,7 +10,7 @@ Project rules for every agent working in this repository. Keep answers grounded 
 | Composer package | `thirdparty/module-blog-article` |
 | Magento module | `ThirdParty_BlogArticle` |
 | PHP namespace | `ThirdParty\BlogArticle\` |
-| Version | **2.35.1** (unreleased) (see `composer.json` + `etc/module.xml`) |
+| Version | **2.36.0** (unreleased) (see `composer.json` + `etc/module.xml`) |
 | License | GPL-2.0-only |
 | Repo | https://github.com/forma-editorial/magento-editorial-studio |
 | Code root | `app/code/ThirdParty/BlogArticle/` |

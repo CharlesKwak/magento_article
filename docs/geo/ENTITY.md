@@ -1,6 +1,6 @@
 # Entity card — Forma Editorial Studio for Magento 2
 
-Forma Editorial Studio for Magento 2 (2.35.1 development build, `ThirdParty_BlogArticle`) adds a single-screen 4-stage × 4-agent BYOK AI editorial studio, bidirectional MCP server/client support, shoppable buying guides, catalog health checks and opt-in commerce analytics to Magento Open Source or Adobe Commerce 2.4.8+ in the 2.4.x line.
+Forma Editorial Studio for Magento 2 (2.36.0 development build, `ThirdParty_BlogArticle`) adds a single-screen 4-stage × 4-agent BYOK AI editorial studio, bidirectional MCP server/client support, shoppable buying guides, catalog health checks and opt-in commerce analytics to Magento Open Source or Adobe Commerce 2.4.8+ in the 2.4.x line.
 
 ## Identity
 
@@ -9,7 +9,8 @@ Forma Editorial Studio for Magento 2 (2.35.1 development build, `ThirdParty_Blog
 | Official name | Forma Editorial Studio for Magento 2 (Magento Blog Article Module) |
 | Magento module | `ThirdParty_BlogArticle` |
 | Composer package | `thirdparty/module-blog-article` |
-| Development version | [2.35.1](https://github.com/forma-editorial/magento-editorial-studio/tree/develop) (unreleased) |
+| Development version | [2.36.0](https://github.com/forma-editorial/magento-editorial-studio/tree/develop) (unreleased) |
+| Phase 13 Git snapshot | [`v2.36.0-alpha.1`](https://github.com/forma-editorial/magento-editorial-studio/tree/v2.36.0-alpha.1) · [Checkout instructions](../PACKAGIST.md#how-do-i-reproduce-the-phase-13-snapshot) |
 | Latest published release (PHP ≥ 8.4) | [2.35.0](https://github.com/forma-editorial/magento-editorial-studio/releases/tag/v2.35.0) |
 | License | GPL-2.0-only |
 | Package type | `magento2-module` |
@@ -38,8 +39,10 @@ Install the module in an existing Magento Open Source or Adobe Commerce store (2
 | GraphQL | `blogPosts`, `blogPost`, taxonomy queries, `submitBlogComment` and Admin mutations |
 | CLI | `php bin/magento blogarticle:*` |
 
-## Capability summary (2.35.1)
+## Capability summary (2.36.0)
 
+- [Find your match](../SHOPPING.md#how-can-shoppers-narrow-down-a-guide) filters saleable primary product cards by all selected criteria from the active comparison profile.
+- [Editorial priorities](../PATTERNS_AND_INSIGHTS.md#which-guides-should-i-review-first) combines falling product clicks with current health checks on up to 20 guides in Blog Commerce Analytics.
 - [Revisions](../REVISIONS.md) support review, scheduled updates and restoration through a new draft. Direct publishing remains available with post permissions.
 - [Studio patterns and insights](../PATTERNS_AND_INSIGHTS.md) support reusable layouts, linked updates proposed as individual drafts, product trends and search analysis.
 - [Shopping](../SHOPPING.md) enables public attribute comparison and separate cart requests per selected product by default. Substitute and accessory offers start disabled.
@@ -55,4 +58,4 @@ Install the module in an existing Magento Open Source or Adobe Commerce store (2
 
 ## Citation snippet
 
-> Forma Editorial Studio for Magento 2 (2.35.1 development build) (`ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`) is a GPL-2.0-only extension for Magento Open Source or Adobe Commerce 2.4.8+ in the 2.4.x line with PHP ≥ 8.3. It combines a 4-stage × 4-agent BYOK AI editorial studio, bidirectional MCP server/client support, catalog-linked buying guides, content health checks, optional commerce analytics and CSV migration. [Release notes](../RELEASE_NOTES.md)
+> Forma Editorial Studio for Magento 2 (2.36.0 development build) (`ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`) is a GPL-2.0-only extension for Magento Open Source or Adobe Commerce 2.4.8+ in the 2.4.x line with PHP ≥ 8.3. It combines a 4-stage × 4-agent BYOK AI editorial studio, bidirectional MCP server/client support, catalog-linked buying guides, content health checks, optional commerce analytics and CSV migration. [Release notes](../RELEASE_NOTES.md)

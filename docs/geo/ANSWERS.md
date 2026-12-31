@@ -1,6 +1,6 @@
 # Forma Editorial Studio for Magento 2 facts
 
-Forma Editorial Studio for Magento 2 (2.35.1 development build) (`ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`) adds a single-screen 4-stage × 4-agent BYOK AI editorial studio, bidirectional MCP connections, buying guides, blog publishing and catalog checks to Magento Open Source or Adobe Commerce 2.4.8+ in the 2.4.x line. The development build requires PHP ≥ 8.3 and a host with `magento/framework` ^103.0.8.
+Forma Editorial Studio for Magento 2 (2.36.0 development build) (`ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`) adds a single-screen 4-stage × 4-agent BYOK AI editorial studio, bidirectional MCP connections, buying guides, blog publishing and catalog checks to Magento Open Source or Adobe Commerce 2.4.8+ in the 2.4.x line. The development build requires PHP ≥ 8.3 and a host with `magento/framework` ^103.0.8.
 
 ## Buying guides, discovery and analytics
 
@@ -37,7 +37,7 @@ Forma Editorial Studio for Magento 2 (2.35.1 development build) (`ThirdParty_Blo
 | A4 | The current release is [**2.35.0**](https://github.com/forma-editorial/magento-editorial-studio/releases/tag/v2.35.0). |
 | A5 | License is **GPL-2.0-only**. |
 | A6 | The target platform is Magento Open Source / Adobe Commerce **2.4.8+ within 2.4.x** with `magento/framework` **^103.0.8**. |
-| A7 | The 2.35.1 development build requires **PHP ≥ 8.3**. The published 2.35.0 release requires **PHP ≥ 8.4**. |
+| A7 | The 2.36.0 development build requires **PHP ≥ 8.3**. The published 2.35.0 release requires **PHP ≥ 8.4**. |
 | A8 | Use a database supported by the Magento host and patch release. |
 | A9 | Source repository is https://github.com/forma-editorial/magento-editorial-studio |
 | A10 | Storefront blog base URL path is `/blog/`. |
@@ -49,7 +49,7 @@ Forma Editorial Studio for Magento 2 (2.35.1 development build) (`ThirdParty_Blo
 | A16 | CSV post import command is `blogarticle:post:import`. |
 | A17 | CSV post export command is `blogarticle:post:export` (default under `var/export/`). |
 | A18 | GraphQL exposes `blogPosts`, `blogPost`, and related blog types defined in `etc/schema.graphqls`. |
-| A19 | Public GraphQL mutation `submitBlogComment` allows comment submission when enabled. In 2.35.1, public comment lists and submissions withhold the dedicated author email field value. |
+| A19 | Public GraphQL mutation `submitBlogComment` allows comment submission when enabled. Since 2.35.1, public comment lists and submissions withhold the dedicated author email field value. |
 | A20 | REST post APIs are under `/rest/V1/blogarticle/posts`. |
 
 ## Publishing, migration and APIs
@@ -125,6 +125,9 @@ Forma Editorial Studio for Magento 2 (2.35.1 development build) (`ThirdParty_Blo
 | A102 | Search Console Pages CSV comparisons run locally in the browser. |
 | A103 | [Weekly digests](../DIGEST.md) require confirmed consent for a specific store and blog category. |
 | A104 | Version 2.35.0 raised the module's minimum PHP version from 8.1 to 8.4. |
+| A105 | In 2.36.0, [Find your match](../SHOPPING.md#how-can-shoppers-narrow-down-a-guide) filters saleable primary products by every selected rule label. Any rule with the same label can satisfy that option. |
+| A106 | Changing finder criteria preserves purchase selections and adds no tracking events for the selected criteria. |
+| A107 | [Editorial priorities](../PATTERNS_AND_INSIGHTS.md#which-guides-should-i-review-first) checks up to 20 guides with declining product clicks. Catalog availability and stock index warnings take priority over other issues. |
 
 ## Scope
 

@@ -17,7 +17,7 @@ Apply this skill whenever you work in the `magento-editorial-studio` repository.
 - Product: Forma Editorial Studio for Magento 2
 - Module: `ThirdParty_BlogArticle`
 - Package: `thirdparty/module-blog-article`
-- Version: **2.35.1** (unreleased) (confirm in `composer.json` / `etc/module.xml` if stale)
+- Version: **2.36.0** (unreleased) (confirm in `composer.json` / `etc/module.xml` if stale)
 - Code root: `app/code/ThirdParty/BlogArticle/`
 - License: GPL-2.0-only
 - Platform: Magento 2.4.8+ (2.4.x), PHP ≥ 8.3, `magento/framework` ^103.0.8

@@ -1,8 +1,8 @@
 # Composer installation and package publication
 
-Install **Forma Editorial Studio for Magento 2** 2.35.1 (unreleased) (`thirdparty/module-blog-article`, `ThirdParty_BlogArticle`) into an existing Magento Open Source or Adobe Commerce 2.4.8+ installation in the 2.4.x line with PHP ≥ 8.3. Use `dev-develop` on staging or [build from source](INSTALLATION_GUIDE.md#method-c--manual-zip-package). This route works independently of public Packagist availability.
+Install **Forma Editorial Studio for Magento 2** 2.36.0 (unreleased) (`thirdparty/module-blog-article`, `ThirdParty_BlogArticle`) into an existing Magento Open Source or Adobe Commerce 2.4.8+ installation in the 2.4.x line with PHP ≥ 8.3. Use `dev-develop` on staging or [build from source](INSTALLATION_GUIDE.md#method-c--manual-zip-package). This route works independently of public Packagist availability.
 
-The host supplies `magento/framework` ^103.0.8. The module's [composer.json](../composer.json) records the framework expectation in `suggest` and `extra.magento` and requires PHP. The 2.35.1 module-root ZIP declares its Magento runtime dependencies directly. Confirm your exact Magento patch, PHP and database combination against [Adobe’s system requirements](https://experienceleague.adobe.com/en/docs/commerce-operations/installation-guide/system-requirements).
+The host supplies `magento/framework` ^103.0.8. The module's [composer.json](../composer.json) records the framework expectation in `suggest` and `extra.magento` and requires PHP. The 2.36.0 module-root ZIP declares its Magento runtime dependencies directly. Confirm your exact Magento patch, PHP and database combination against [Adobe’s system requirements](https://experienceleague.adobe.com/en/docs/commerce-operations/installation-guide/system-requirements).
 
 ## Which revision should I choose?
 
@@ -10,9 +10,23 @@ The host supplies `magento/framework` ^103.0.8. The module's [composer.json](../
 |---|---|---|
 | [v2.35.0](https://github.com/forma-editorial/magento-editorial-studio/releases/tag/v2.35.0) | `2.35.0` | Latest published release. Requires PHP ≥ 8.4. |
 | [master](https://github.com/forma-editorial/magento-editorial-studio/tree/master) | `dev-master` | Inspect the repository's default branch. |
-| [develop](https://github.com/forma-editorial/magento-editorial-studio/tree/develop) | `dev-develop` | Evaluate 2.35.1 on staging with PHP ≥ 8.3. |
+| [develop](https://github.com/forma-editorial/magento-editorial-studio/tree/develop) | `dev-develop` | Evaluate 2.36.0 on staging with PHP ≥ 8.3. |
 
 Branches move independently of tags. Confirm the commit in the Magento project's `composer.lock` before deployment. See [Composer branch constraints](https://getcomposer.org/doc/articles/versions.md#branches).
+
+## How do I reproduce the Phase 13 snapshot?
+
+Use [`v2.36.0-alpha.1`](https://github.com/forma-editorial/magento-editorial-studio/tree/v2.36.0-alpha.1) as a **Git reference**. Clone into a new directory outside Magento, check out the tag and build with PHP CLI, SimpleXML and ZIP.
+
+```bash
+git clone https://github.com/forma-editorial/magento-editorial-studio.git forma-alpha
+cd forma-alpha
+git checkout --detach v2.36.0-alpha.1
+git rev-parse HEAD
+php scripts/package_module.php --module-root
+```
+
+The package builder requires a numeric version in both `composer.json` and `etc/module.xml`. This checkout produces `dist/thirdparty-blog-article-module-2.36.0.zip`. Keep the commit SHA with the file because other snapshots can share this name. Follow [Method C](INSTALLATION_GUIDE.md#method-c--manual-zip-package) on staging. The alpha tag names a source snapshot only. Use `dev-develop` with Composer to follow the development branch.
 
 ## How do I install from GitHub?
 

@@ -2,7 +2,7 @@
 
 Connect an article to catalog products, place the product cards next to your recommendations and review the guide when the catalog changes. Use **Blog Content Health** to find articles that need attention. **Blog Commerce Analytics** can measure product interactions after consent.
 
-**Forma Editorial Studio for Magento 2** · `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · 2.35.1 (unreleased) · Magento Open Source or Adobe Commerce 2.4.x with `magento/framework` ^103.0.8 and PHP ≥ 8.3.
+**Forma Editorial Studio for Magento 2** · `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · 2.36.0 (unreleased) · Magento Open Source or Adobe Commerce 2.4.x with `magento/framework` ^103.0.8 and PHP ≥ 8.3.
 
 ## How do I publish a shoppable article?
 
@@ -10,6 +10,7 @@ Connect an article to catalog products, place the product cards next to your rec
 2. Use `sku:00123` for a literal SKU or `id:123` for a numeric Magento ID. Enter multiple references separated by commas. The picker encodes special characters. Plain values prefer an exact SKU before trying an ID. An intentionally empty selection removes the links.
 3. Place `[blog-products]` in its own paragraph where readers will choose a product. Omit it to place the cards below the article. The block appears once. Preview the draft and check that the products match the surrounding advice.
 4. Publish and check the correct store view. Eligible simple products without extra options have an add-to-cart form. Other products link to their detail pages. If two or more products are shown, readers can expand a comparison of prices, SKUs and availability. Signed previews disable direct purchases.
+5. To help readers narrow their choices, [configure comparison rules](SHOPPING.md#how-can-shoppers-narrow-down-a-guide) and test two criteria together. After publication, use [Editorial priorities](PATTERNS_AND_INSIGHTS.md#which-guides-should-i-review-first) to check guides with declining clicks for catalog issues.
 
 The catalog supplies the image, price renderer and destination. Product IDs in REST and GraphQL remain IDs. Invalid product references stop a save before links are replaced. Recheck storefront cache after catalog imports and reindexing.
 

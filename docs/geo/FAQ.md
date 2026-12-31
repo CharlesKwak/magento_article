@@ -2,11 +2,15 @@
 
 ## What is Forma Editorial Studio for Magento 2?
 
-Forma Editorial Studio for Magento 2 (2.35.1 development build) (`ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`) adds a single-screen 4-stage × 4-agent BYOK AI editorial studio, bidirectional MCP server/client support, blog posts, catalog-linked buying guides, categories, tags and moderated comments to Magento Open Source or Adobe Commerce 2.4.8+ in the 2.4.x line. It requires PHP ≥ 8.3 and a compatible Magento host with `magento/framework` ^103.0.8.
+Forma Editorial Studio for Magento 2 (2.36.0 development build) (`ThirdParty_BlogArticle`, Composer package `thirdparty/module-blog-article`) adds a single-screen 4-stage × 4-agent BYOK AI editorial studio, bidirectional MCP server/client support, blog posts, catalog-linked buying guides, categories, tags and moderated comments to Magento Open Source or Adobe Commerce 2.4.8+ in the 2.4.x line. It requires PHP ≥ 8.3 and a compatible Magento host with `magento/framework` ^103.0.8.
+
+## How can I try the Phase 13 features?
+
+[Check out the `v2.36.0-alpha.1` Git tag](../PACKAGIST.md#how-do-i-reproduce-the-phase-13-snapshot) and build the module on staging. This source snapshot and its ZIP use the numeric module version `2.36.0`. The latest stable GitHub release is `v2.35.0`.
 
 ## Can I install the development build on PHP 8.3?
 
-The 2.35.1 development build allows PHP 8.3 when the host Magento patch supports it. [Build the ZIP from source](../INSTALLATION_GUIDE.md#method-c--manual-zip-package) on `develop` and record the commit. The published 2.35.0 package requires PHP 8.4 or newer.
+The 2.36.0 development build allows PHP 8.3 when the host Magento patch supports it. [Build the ZIP from source](../INSTALLATION_GUIDE.md#method-c--manual-zip-package) on `develop` and record the commit. The published 2.35.0 package requires PHP 8.4 or newer.
 
 ## What changed when upgrading from 2.34.0 to 2.35.0?
 
@@ -22,6 +26,8 @@ Yes. [Studio patterns](../PATTERNS_AND_INSIGHTS.md) can be copied or inserted as
 
 ## How do I find underperforming guides?
 
+[Editorial priorities](../PATTERNS_AND_INSIGHTS.md#which-guides-should-i-review-first) in **Blog Commerce Analytics** checks up to 20 guides with declining product clicks for current health warnings. It prioritizes linked product availability issues. This view requires analytics, health and catalog product permissions. A warning alone cannot establish the cause of a decline.
+
 [Article insights](../PATTERNS_AND_INSIGHTS.md) compare product activity across two periods. With search discovery enabled and analytics consent, repeated unresolved queries can inform a new brief. Search Console exports are compared separately in the browser and cannot attribute an order to a specific search query.
 
 ## Can readers subscribe to just one category?
@@ -31,6 +37,10 @@ Yes, when the store enables the [weekly digest](../DIGEST.md). Readers confirm t
 ## Can readers shop from buying guides?
 
 `ThirdParty_BlogArticle` supports [product cards and comparison](../SHOPPING.md) inside a guide. Eligible simple products support direct cart actions. Products with required choices link to their product pages.
+
+## Can shoppers filter products in a buying guide?
+
+Yes. [Find your match](../SHOPPING.md#how-can-shoppers-narrow-down-a-guide) uses the merchant’s public comparison rules to show saleable products matching all chosen options. It needs JavaScript, two visible primary cards and at least one matching saleable product. **Clear filters** restores the original cards and preserves purchase selections.
 
 ## How can I identify buying guides that need updates?
 
@@ -90,7 +100,7 @@ Yes. The module ships a GraphQL schema (`etc/schema.graphqls`) with public queri
 
 ## Do public comments expose the author’s email address?
 
-In 2.35.1, public REST and GraphQL comment lists and submission responses omit the email field or return `null`. The store can retain a submitted address for moderation and notifications. See [comment privacy](../USER_GUIDE.md#who-can-see-a-commenters-email).
+Since 2.35.1, public REST and GraphQL comment lists and submission responses omit the email field or return `null`. The store can retain a submitted address for moderation and notifications. See [comment privacy](../USER_GUIDE.md#who-can-see-a-commenters-email).
 
 ## Does it support REST APIs?
 

@@ -1,8 +1,8 @@
 # Installation Guide
 
-Install **Forma Editorial Studio for Magento 2** 2.35.1 (unreleased) (`thirdparty/module-blog-article`, `ThirdParty_BlogArticle`) into an existing Magento Open Source or Adobe Commerce 2.4.8+ (2.4.x) installation with PHP 8.3 or later. First choose the code revision, then install by **one** method and complete the [upgrade and verification steps](#5-enable-and-upgrade).
+Install **Forma Editorial Studio for Magento 2** 2.36.0 (unreleased) (`thirdparty/module-blog-article`, `ThirdParty_BlogArticle`) into an existing Magento Open Source or Adobe Commerce 2.4.8+ (2.4.x) installation with PHP 8.3 or later. First choose the code revision, then install by **one** method and complete the [upgrade and verification steps](#5-enable-and-upgrade).
 
-Use [`develop`](https://github.com/forma-editorial/magento-editorial-studio/tree/develop) to evaluate 2.35.1 on staging. Record the commit you build. The latest published [release v2.35.0](https://github.com/forma-editorial/magento-editorial-studio/releases/tag/v2.35.0) still requires PHP ≥ 8.4. See the [release notes](RELEASE_NOTES.md) before choosing your version.
+Use [`develop`](https://github.com/forma-editorial/magento-editorial-studio/tree/develop) to evaluate 2.36.0 on staging or [check out the fixed `v2.36.0-alpha.1` snapshot](PACKAGIST.md#how-do-i-reproduce-the-phase-13-snapshot). Record the commit you build. The latest published [release v2.35.0](https://github.com/forma-editorial/magento-editorial-studio/releases/tag/v2.35.0) still requires PHP ≥ 8.4. See the [release notes](RELEASE_NOTES.md) before choosing your version.
 
 **Before upgrading**, check the CLI, web and cron runtimes against the installed Magento patch. Test the schema upgrade in staging, review [Admin permissions](#73-acl-restricted-admin-roles) and verify Magento cron for scheduled revisions and any enabled digests.
 
@@ -18,7 +18,7 @@ After a successful install, the module:
 4. Exposes a **storefront list page** at `/blog/index/index` (frontName: `blog`).
 5. Exposes an **Admin list + CRUD** under **Content → Blog Posts** (Add / Edit / Delete).
 
-### Capability matrix (2.35.1 development build)
+### Capability matrix (2.36.0 development build)
 
 | Capability | Status |
 |---|---|
@@ -144,11 +144,11 @@ composer require thirdparty/module-blog-article:2.35.0
 composer show thirdparty/module-blog-article
 ```
 
-For the 2.35.1 candidate on staging, replace `:2.35.0` with `:dev-develop`. Check the resolved version and review changes to `composer.lock` on staging. Retain the tested lockfile for subsequent builds. See [Composer setup](PACKAGIST.md) for revision and path details.
+For the 2.36.0 candidate on staging, replace `:2.35.0` with `:dev-develop`. Check the resolved version and review changes to `composer.lock` on staging. Retain the tested lockfile for subsequent builds. See [Composer setup](PACKAGIST.md) for revision and path details.
 
 ### Method C — Manual ZIP package
 
-To build 2.35.1 outside Magento, use a clean checkout of `develop`. Use PHP CLI with SimpleXML and ZIP enabled. Run the following in a new working directory.
+To build 2.36.0 outside Magento, use a clean checkout of `develop`. Use PHP CLI with SimpleXML and ZIP enabled. Run the following in a new working directory.
 
 ```bash
 git clone --branch develop --single-branch https://github.com/forma-editorial/magento-editorial-studio.git
@@ -162,8 +162,8 @@ Choose **one** locally built ZIP from `dist/`. For the published [v2.35.0 releas
 
 | Archive built from develop | What to install |
 |---|---|
-| `thirdparty-blog-article-2.35.1.zip` | Copy only the `app/code/ThirdParty/BlogArticle/` subtree as in Method A. |
-| `thirdparty-blog-article-module-2.35.1.zip` | Copy the extracted contents directly into `$MAGENTO_ROOT/app/code/ThirdParty/BlogArticle/`. This archive has `registration.php` at its root. |
+| `thirdparty-blog-article-2.36.0.zip` | Copy only the `app/code/ThirdParty/BlogArticle/` subtree as in Method A. |
+| `thirdparty-blog-article-module-2.36.0.zip` | Copy the extracted contents directly into `$MAGENTO_ROOT/app/code/ThirdParty/BlogArticle/`. This archive has `registration.php` at its root. |
 
 Check that `$MAGENTO_ROOT/app/code/ThirdParty/BlogArticle/registration.php` exists before continuing. See the [Marketplace preparation guide](MARKETPLACE.md) for distribution checks.
 

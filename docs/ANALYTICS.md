@@ -2,7 +2,7 @@
 
 The **Blog Commerce Analytics** report shows how often readers see a linked product, follow its link, add it to a cart and reach the order success page. Both collection and data layer events are off by default. Enable collection only after configuring consent for the target website.
 
-Forma Editorial Studio for Magento 2 · `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · 2.35.1 (unreleased) · Magento Open Source or Adobe Commerce 2.4.x · `magento/framework` ^103.0.8 · PHP 8.3 or newer
+Forma Editorial Studio for Magento 2 · `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · 2.36.0 (unreleased) · Magento Open Source or Adobe Commerce 2.4.x · `magento/framework` ^103.0.8 · PHP 8.3 or newer
 
 ## How do I enable collection?
 
@@ -10,6 +10,10 @@ Forma Editorial Studio for Magento 2 · `thirdparty/module-blog-article` · `Thi
 2. In **Stores → Configuration → Third Party → Blog Article → Blog Commerce Analytics**, select a store view. Enable **Enable Commerce Analytics** and save. Refresh configuration, layout, block HTML and full-page caches.
 3. Use a consent mechanism that covers analytics for the current website. Without a positive choice, there are no events. See the rules below before turning this on for real visitors.
 4. Grant the report's ACL resource `ThirdParty_BlogArticle::analytics` to the appropriate Admin roles. Open **Content → Blog Commerce Analytics**, select a store view and choose 7, 30 or 90 days.
+
+## How can I prioritize articles with fewer product clicks?
+
+The [Editorial priorities table](PATTERNS_AND_INSIGHTS.md#which-guides-should-i-review-first) uses the existing store and date range. It checks up to 20 declining articles for current catalog and editorial warnings. Roles also need `ThirdParty_BlogArticle::health` and `Magento_Catalog::products` to see the table. The report uses existing counters. Selecting [product finder criteria](SHOPPING.md#how-can-shoppers-narrow-down-a-guide) adds no analytics events.
 
 ## Which consent signals count?
 

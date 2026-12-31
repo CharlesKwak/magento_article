@@ -2,7 +2,7 @@
 
 Readers can subscribe to a weekly email for a blog category in one store view. A subscription starts only after the recipient confirms the email address. Each message includes a link to stop that topic without signing in.
 
-**Forma Editorial Studio for Magento 2** · `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · 2.35.1 (unreleased) · Magento Open Source or Adobe Commerce 2.4.8+ · `magento/framework` ^103.0.8 · PHP ≥ 8.3
+**Forma Editorial Studio for Magento 2** · `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · 2.36.0 (unreleased) · Magento Open Source or Adobe Commerce 2.4.8+ · `magento/framework` ^103.0.8 · PHP ≥ 8.3
 
 ## How do I enable the digest?
 

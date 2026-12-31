@@ -1,6 +1,6 @@
 # Search Autocomplete — Design & Implementation Plan
 
-**Implementation status in 2.35.1 (unreleased)**
+**Implementation status in 2.36.0 (unreleased)**
 
 The storefront endpoint and both inputs are implemented. The original design below records the proposed work. The current implementation searches titles with `PostFilter::applyTitleSearch()`, sharing literal wildcard escaping with full search. The store comes from Magento, the response uses `Cache-Control: no-store`, and the UI styles live in `blogarticle-search.css`.
 

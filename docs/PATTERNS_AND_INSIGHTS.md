@@ -2,7 +2,7 @@
 
 In **Content → Blog Posts**, open **Wireframe → Templates, linked blocks and publication checks**. Start with a guide template, reuse a block, or check a recommendation. In **Content → Blog Commerce Analytics**, look for unanswered catalog searches and articles with falling product clicks.
 
-Forma Editorial Studio for Magento 2 (Magento Blog Article Module) · `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · 2.35.1 (unreleased) · Magento Open Source or Adobe Commerce 2.4.8+ within 2.4.x, Magento Framework ^103.0.8 and PHP ≥ 8.3. Apply the schema upgrade and run Magento cron. These features require no AI provider.
+Forma Editorial Studio for Magento 2 (Magento Blog Article Module) · `thirdparty/module-blog-article` · `ThirdParty_BlogArticle` · 2.36.0 (unreleased) · Magento Open Source or Adobe Commerce 2.4.8+ within 2.4.x, Magento Framework ^103.0.8 and PHP ≥ 8.3. Apply the schema upgrade and run Magento cron. These features require no AI provider.
 
 ## How do I create and reuse a pattern?
 
@@ -30,6 +30,16 @@ Enable **Stores → Configuration → Third Party → Blog Article → Guide Dis
 Search counters also require **Commerce Analytics**, website consent and a valid form key. Tracking respects Do Not Track and Global Privacy Control. The module uses Magento's existing store-scoped query ID. A first search without a persisted ID can show guides without being counted. Within 30 minutes, a session counts once per query and store and contributes at most the first observed guide or product click.
 
 Daily counts expire after 90 UTC days through cron. The module stores query IDs and counters. It reads display text from Magento's native search table. Short, long, punctuation-heavy and long numeric inputs are filtered, but even plain words may identify individuals. Limit report access and review your store's retention policy for the native search table.
+
+## Which guides should I review first?
+
+Open **Content → Blog Commerce Analytics**, choose a store and select 7, 30 or 90 days. **Editorial priorities** combines a decline in product clicks with current [Blog Content Health](COMMERCE_GUIDES.md) warnings. This read-only table requires Blog Commerce Analytics, Blog Content Health and catalog product permissions. Opening an article for editing also requires Blog Posts access.
+
+1. The report compares the selected UTC period, including today, with the preceding period of equal length. It considers up to 100 active published articles for that store or all stores, ranked by previous product clicks.
+2. It checks up to 20 of the largest declines for current issues. Guides with linked product availability or stock index warnings come first. Other warnings, including the 180-day article age check, come next. Remaining declines follow.
+3. Within each group, larger click losses come first. An equal loss is resolved by ascending post ID.
+
+For example, a chair guide with fewer clicks and a newly unavailable product deserves a catalog check before a rewrite. The report cannot establish why clicks fell. Review consent coverage, campaigns and the partial current day before acting. For articles without a measured decline, use **Blog Content Health** directly.
 
 ## How should I interpret the reports?
 

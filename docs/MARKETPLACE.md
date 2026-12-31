@@ -1,10 +1,12 @@
 # Commerce Marketplace submission
 
-Use the **module-root ZIP** for Forma Editorial Studio for Magento 2 version **2.35.1**. This development build installs as `thirdparty/module-blog-article` (`ThirdParty_BlogArticle`, GPL-2.0-only) into an existing Magento Open Source or Adobe Commerce 2.4.8+ store in the 2.4.x line. It requires PHP ≥ 8.3 and `magento/framework` ^103.0.8. Choose a PHP version supported by the exact host patch.
+Use the **module-root ZIP** for Forma Editorial Studio for Magento 2 version **2.36.0**. This development build installs as `thirdparty/module-blog-article` (`ThirdParty_BlogArticle`, GPL-2.0-only) into an existing Magento Open Source or Adobe Commerce 2.4.8+ store in the 2.4.x line. It requires PHP ≥ 8.3 and `magento/framework` ^103.0.8. Choose a PHP version supported by the exact host patch.
 
-## What has been tested?
+The [2.35.1 Marketplace candidate](https://github.com/forma-editorial/magento-editorial-studio/tree/944eecb2d7e1dc8a9169c85eb711e01e8ebd6211) uses the seller package name `forma-editorial/module-blog-article`. Both distributions register the same Magento module. Keep the original candidate archive separate from 2.36.0 development builds and install only one distribution per store.
 
-The package was installed with Composer in disposable Magento Open Source stores on 2.4.8-p5 with PHP 8.3 and 8.4 and on 2.4.9 with PHP 8.5. The [Docker instructions](../tests/magento/README.md) reproduce the checks. They cover database setup, Admin and storefront behavior, guest cart actions, production compilation, English and Korean static deployment, reindexing and Varnish 7.7 cache hits. Tests use a fake mail transport and offline editorial requests.
+## What should I test?
+
+Use Composer to install the exact candidate in disposable Magento Open Source stores on 2.4.8-p5 with PHP 8.3 and 8.4 and on 2.4.9 with PHP 8.5. The [Docker instructions](../tests/magento/README.md) reproduce the checks. They cover database setup, Admin and storefront behavior, guest cart actions, production compilation, English and Korean static deployment, reindexing and Varnish 7.7 cache hits. Tests use a fake mail transport and offline editorial requests.
 
 Review the [CI run for the exact commit](https://github.com/forma-editorial/magento-editorial-studio/actions/workflows/ci.yml?query=branch%3Adevelop) and verify any additional editions separately. Adobe Commerce, live AI providers and real mail delivery need separate checks. The seller portal records the actual submission and review status.
 
@@ -18,8 +20,8 @@ composer install --no-interaction
 DUMMY_DATA_FILE=tests/Data/dummy_posts.json vendor/bin/phpunit --configuration tests/phpunit.xml
 bash scripts/check_magento_cs.sh
 php scripts/package_module.php --module-root --marketplace-vendor="${MARKETPLACE_VENDOR:?Set the registered vendor}"
-unzip -tq dist/thirdparty-blog-article-module-2.35.1.zip
-sha256sum dist/thirdparty-blog-article-module-2.35.1.zip
+unzip -tq dist/thirdparty-blog-article-module-2.36.0.zip
+sha256sum dist/thirdparty-blog-article-module-2.36.0.zip
 ```
 
 3. Review the full coding standard report at `dist/magento-coding-standard.json`. The local check fails on PHPCS errors or severity 10 findings. Lower-severity warnings remain visible for review. Adobe runs its own [technical review](https://developer.adobe.com/commerce/marketplace/guides/sellers/technical-review-guidelines).
