@@ -20,7 +20,7 @@ class GuideComparison
 
     public function describe(array $ids, int $store): array
     {
-        $result = ['rows' => [], 'matches' => []];
+        $result = ['rows' => [], 'matches' => [], 'criteria' => []];
         if ($store < 1 || !$ids || !$this->config->isSetFlag('blogarticle/shopping/compare', ScopeInterface::SCOPE_STORE, $store)) {
             return $result;
         }
@@ -70,9 +70,11 @@ class GuideComparison
                 }
                 $value = trim(strip_tags(is_array($value) ? implode(', ', $value) : (string) $value));
                 $cells[$id] = $value === '' ? null : $value . ($unit === '' ? '' : ' ' . $unit);
-                foreach ($profile['rules'] ?? [] as $rule) {
+                foreach ($profile['rules'] ?? [] as $index => $rule) {
                     if ($rule['attribute'] === $code && ComparisonProfiles::match($rule, $value)) {
                         $result['matches'][$id][] = $rule['label'] . ' · ' . $label . ' ' . $cells[$id];
+                        $result['criteria'][$index]['label'] = trim($rule['label']);
+                        $result['criteria'][$index]['products'][] = $id;
                     }
                 }
             }
@@ -80,6 +82,7 @@ class GuideComparison
                 $result['rows'][] = ['label' => $label, 'cells' => $cells];
             }
         }
+        ksort($result['criteria']);
         return $result;
     }
 }

@@ -30,7 +30,9 @@ const button = {}, status = {}, fieldset = {};
 const form = {...listeners(), action: '/blog/shopping/add',
     querySelector: s => ({button, fieldset, '[role="status"]': status})[s],
     querySelectorAll: () => boxes};
-const root = {dataset: {blogPostId: '39'}, querySelector: s => s === '.blog-product-compare' ? table : form};
+const root = {dataset: {blogPostId: '39'}, querySelector: s => ({
+    '.blog-product-compare': table, '.blog-guide-selection': form
+})[s]};
 const requests = [];
 let active = 0, refreshed = 0;
 const window = {

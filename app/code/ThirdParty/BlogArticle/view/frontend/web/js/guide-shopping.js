@@ -1,6 +1,49 @@
 define(['jquery', 'Magento_Customer/js/customer-data', 'mage/translate', 'mage/cookies'], function ($, customerData) {
     'use strict';
 
+    function finder(root) {
+        const panel = root.querySelector('.blog-guide-finder');
+        if (!panel) {
+            return;
+        }
+        const options = Array.from(panel.querySelectorAll('input[type="checkbox"]'));
+        const cards = Array.from(root.querySelectorAll('[data-guide-fits]')).map(card => ({
+            card,
+            tokens: new Set(card.dataset.guideFits.split(' '))
+        }));
+        const clear = panel.querySelector('button');
+        const status = panel.querySelector('[role="status"]');
+        const scope = panel.querySelector('[data-finder-scope]');
+        if (!options.length || cards.length < 2 || !clear || !status || !scope) {
+            return;
+        }
+
+        function update() {
+            const needs = options.filter(option => option.checked).map(option => option.value);
+            let count = 0;
+            cards.forEach(({card, tokens}) => {
+                card.hidden = !needs.every(token => tokens.has(token));
+                if (!card.hidden) {
+                    count++;
+                }
+            });
+            clear.disabled = !needs.length;
+            scope.hidden = !needs.length;
+            status.textContent = count
+                ? $.mage.__('Showing %1 of %2 products').replace('%1', count).replace('%2', cards.length)
+                : $.mage.__('No matches. Try removing a filter.');
+        }
+
+        panel.addEventListener('change', update);
+        clear.addEventListener('click', function () {
+            options.forEach(option => { option.checked = false; });
+            update();
+            options[0].focus();
+        });
+        update();
+        panel.hidden = false;
+    }
+
     function compare(root) {
         const tools = root.querySelector('.blog-compare-tools');
         if (!tools || !window.matchMedia) {
@@ -139,5 +182,6 @@ define(['jquery', 'Magento_Customer/js/customer-data', 'mage/translate', 'mage/c
             compare(table);
         }
         shopping(root);
+        finder(root);
     };
 });

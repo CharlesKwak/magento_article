@@ -3,6 +3,7 @@
 $storeId = $block->getReportStoreId();
 $days = $block->getReportDays();
 $rows = $block->getReportRows();
+$insights = $block->getChildBlock('insights');
 ?>
 <form action="<?= $block->escapeUrl($block->getUrl('blogarticle/analytics/index')) ?>" method="get"
       class="admin__data-grid-header-row">
@@ -23,6 +24,9 @@ $rows = $block->getReportRows();
         <?php endforeach; ?>
     </select>
     <button class="action-primary" type="submit"><?= $block->escapeHtml(__('Apply')) ?></button>
+    <?php if ($insights && $insights->canReviewPriorities()): ?>
+        <a href="#blog-priority-title"><?= $block->escapeHtml(__('Editorial priorities')) ?></a>
+    <?php endif; ?>
 </form>
 <?php if (!$block->isTrackingEnabled()): ?>
     <p class="message message-notice">

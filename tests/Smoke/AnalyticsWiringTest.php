@@ -7,6 +7,26 @@ final class AnalyticsWiringTest extends TestCase
 {
     private const ROOT = __DIR__ . '/../../app/code/ThirdParty/BlogArticle/';
 
+    public function testEditorialPrioritiesRespectReportPermissionsAndEscapeFindings(): void
+    {
+        $block = file_get_contents(self::ROOT . 'Block/Adminhtml/Insights.php');
+        foreach (['ThirdParty_BlogArticle::analytics', 'ThirdParty_BlogArticle::health', 'Magento_Catalog::products'] as $acl) {
+            self::assertStringContainsString("isAllowed('$acl')", $block);
+        }
+        self::assertStringContainsString('->forTrends($id, $rows)', $block);
+        self::assertStringContainsString('if ($this->canReviewPriorities())', $block);
+        $report = file_get_contents(self::ROOT . 'view/adminhtml/templates/analytics/report.phtml');
+        self::assertStringContainsString('$insights->canReviewPriorities()', $report);
+        self::assertStringContainsString('href="#blog-priority-title"', $report);
+        $template = file_get_contents(self::ROOT . 'view/adminhtml/templates/analytics/insights.phtml');
+        self::assertStringContainsString('id="blog-priority-title"', $template);
+        self::assertStringContainsString('id="blog-editorial-priorities"', $template);
+        self::assertStringContainsString('$block->escapeHtml($issue)', $template);
+        self::assertStringContainsString('$parent->editLink(', $template);
+        self::assertStringContainsString('ThirdParty_BlogArticle::posts',
+            file_get_contents(self::ROOT . 'Block/Adminhtml/Analytics.php'));
+    }
+
     public function testSchemaHasOnlyDailyAnonymousAggregates(): void
     {
         $table = 'thirdparty_blogarticle_analytics';

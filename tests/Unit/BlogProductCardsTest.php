@@ -170,6 +170,30 @@ final class BlogProductCardsTest extends TestCase
         self::assertSame('<section>cards</section>', $normal->getProductCardsHtml());
     }
 
+    public function testFinderMergesIdenticalNeedsAndExcludesUnavailableOrUnrelatedProducts(): void
+    {
+        $block = new class extends Products {
+            public function __construct() {}
+        };
+        $items = [];
+        foreach ([42 => true, 17 => false, 8 => true] as $id => $saleable) {
+            $items[] = ['id' => $id, 'product' => new Product(['saleable' => $saleable])];
+        }
+        $rules = [
+            ['label' => 'Unavailable', 'products' => [17, 99]],
+            ['label' => 'Compact', 'products' => [42]],
+            ['label' => 'Compact', 'products' => [42, 8]],
+            ['label' => 'Oak', 'products' => [8]],
+        ];
+        self::assertSame([], $block->getFinder([$items[0]], $rules)['labels']);
+        self::assertSame([], $block->getFinder($items, [])['labels']);
+        self::assertSame([], $block->getFinder($items, [$rules[0]])['labels']);
+        self::assertSame([
+            'labels' => ['Compact', 'Oak'],
+            'tokens' => [42 => [0], 8 => [0, 1]],
+        ], $block->getFinder($items, $rules));
+    }
+
     public function testOnlySaleableSimpleProductsHaveFormKeysAndPreviewsHaveNoTracking(): void
     {
         $block = new class extends Products {
@@ -182,6 +206,10 @@ final class BlogProductCardsTest extends TestCase
                 return [
                     'rows' => [['label' => 'Width', 'cells' => [1 => '40 cm', 2 => '<untrusted>']]],
                     'matches' => [1 => ['Narrow room · Width 40 cm']],
+                    'criteria' => [
+                        ['label' => 'Compact <script>', 'products' => [1, 3]],
+                        ['label' => 'Oak', 'products' => [1, 2]],
+                    ],
                     'offers' => $this->extras ? [5 => [
                         'source' => 1, 'role' => 'extras',
                         'product' => new Product(['id' => 5, 'type_id' => 'simple', 'saleable' => true,
@@ -237,6 +265,11 @@ final class BlogProductCardsTest extends TestCase
         self::assertStringNotContainsString('In stock', $html);
         self::assertStringContainsString('Compare products', $html);
         self::assertStringContainsString('Narrow room · Width 40 cm', $html);
+        self::assertStringContainsString('class="blog-guide-finder" hidden', $html);
+        self::assertStringContainsString('Compact &lt;script&gt;', $html);
+        self::assertStringContainsString('data-guide-fits="0 1"', $html);
+        self::assertStringContainsString('data-guide-fits="1"', $html);
+        self::assertSame(2, substr_count($html, 'data-guide-fits=""'));
         self::assertStringContainsString('&lt;untrusted&gt;', $html);
         self::assertStringContainsString('Unknown', $html);
         self::assertStringContainsString('Show differences only', $html);

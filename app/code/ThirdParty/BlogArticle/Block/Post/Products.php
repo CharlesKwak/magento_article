@@ -28,7 +28,7 @@ class Products extends AbstractProduct implements IdentityInterface
 
     public function getGuide(array $items, bool $preview): array
     {
-        $guide = ['rows' => [], 'matches' => [], 'offers' => [], 'selection' => false];
+        $guide = ['rows' => [], 'matches' => [], 'criteria' => [], 'offers' => [], 'selection' => false];
         $store = (int) $this->_storeManager->getStore()->getId();
         $products = array_column($items, 'product', 'id');
         try {
@@ -45,6 +45,33 @@ class Products extends AbstractProduct implements IdentityInterface
             $this->_logger->warning('Guide offers unavailable', ['exception' => $e]);
         }
         return $guide;
+    }
+
+    /** Build page-local filter tokens without exposing attribute codes, rule values or private product IDs. */
+    public function getFinder(array $items, array $criteria): array
+    {
+        $finder = ['labels' => [], 'tokens' => []];
+        if (count($items) < 2 || !$criteria) {
+            return $finder;
+        }
+        $products = array_column($items, 'product', 'id');
+        $availability = [];
+        foreach ($criteria as $rule) {
+            foreach ($rule['products'] as $id) {
+                $availability[$id] ??= isset($products[$id]) && $products[$id]->isSaleable();
+                if (!$availability[$id]) {
+                    continue;
+                }
+                // Repeated labels describe a single shopper need, even if multiple rules satisfy it.
+                $token = array_search($rule['label'], $finder['labels'], true);
+                if ($token === false) {
+                    $token = count($finder['labels']);
+                    $finder['labels'][] = $rule['label'];
+                }
+                $finder['tokens'][$id][$token] = $token;
+            }
+        }
+        return $finder;
     }
 
     public function getIdentities(): array

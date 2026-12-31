@@ -1,9 +1,76 @@
 <?php
 /** @var \ThirdParty\BlogArticle\Block\Adminhtml\Insights $block */
+use ThirdParty\BlogArticle\Model\Analytics\ReviewPriorities;
+
 $parent = $block->getParentBlock();
 $data = $block->report();
 ?>
 <section class="admin__fieldset">
+    <?php if (array_key_exists('priorities', $data)): ?>
+        <h2 id="blog-priority-title" tabindex="-1"><?= $block->escapeHtml(__('Editorial priorities')) ?></h2>
+        <?php if ($data['priorities'] === null): ?>
+            <p class="message message-notice">
+                <?= $block->escapeHtml(__('Content checks are unavailable. The article trends below are still available.')) ?>
+            </p>
+        <?php elseif (!$data['priorities']): ?>
+            <p><?= $block->escapeHtml(__('No product click declines in this report.')) ?></p>
+        <?php else: ?>
+            <p id="blog-priority-explanation">
+                <?= $block->escapeHtml(__(
+                    'The %1 largest product click declines are checked against current article and catalog data.',
+                    ReviewPriorities::LIMIT
+                )) ?>
+                <?= $block->escapeHtml(__('Product availability issues come first, then other warnings, then click declines alone.')) ?>
+                <?= $block->escapeHtml(__('These checks cannot establish why clicks fell.')) ?>
+            </p>
+            <div class="admin__data-grid-wrap">
+                <table class="data-grid" id="blog-editorial-priorities" aria-labelledby="blog-priority-title"
+                       aria-describedby="blog-priority-explanation">
+                    <thead>
+                    <tr>
+                        <?php foreach ([__('Priority'), __('Article'), __('Product clicks'), __('Clicks lost'), __('Review findings')] as $heading): ?>
+                            <th scope="col" class="data-grid-th"><?= $block->escapeHtml($heading) ?></th>
+                        <?php endforeach; ?>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <?php foreach ($data['priorities'] as $index => $item): ?>
+                        <tr>
+                            <td>
+                                <strong><?= (int) ($index + 1) ?>. <?= $block->escapeHtml(match ($item['priority']) {
+                                    1 => __('Check products'),
+                                    2 => __('Review content'),
+                                    default => __('Check placement')
+                                }) ?></strong>
+                            </td>
+                            <th scope="row">
+                                <?php if ($edit = $parent->editLink($item['id'])): ?>
+                                    <a href="<?= $block->escapeUrl($edit) ?>"><?= $block->escapeHtml($item['title']) ?></a>
+                                <?php else: ?>
+                                    <?= $block->escapeHtml($item['title']) ?>
+                                <?php endif; ?>
+                                (#<?= (int) $item['id'] ?>)
+                            </th>
+                            <td><?= (int) $item['prior_clicks'] ?> → <?= (int) $item['clicks'] ?></td>
+                            <td><?= (int) $item['lost'] ?></td>
+                            <td>
+                                <?php if ($item['issues']): ?>
+                                    <ul>
+                                        <?php foreach ($item['issues'] as $issue): ?>
+                                            <li><?= $block->escapeHtml($issue) ?></li>
+                                        <?php endforeach; ?>
+                                    </ul>
+                                <?php else: ?>
+                                    <?= $block->escapeHtml(__('No issues detected')) ?>
+                                <?php endif; ?>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+        <?php endif; ?>
+    <?php endif; ?>
     <h2><?= $block->escapeHtml(__('Articles to review')) ?></h2>
     <p><?= $block->escapeHtml(__('Previous period → selected period, including today in UTC. Product events are summed across SKUs.')) ?></p>
     <?php if (!$data['rows']): ?>

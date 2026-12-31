@@ -65,17 +65,19 @@ $settings = static function ($key, $value) use ($config, $storeId): void {
 };
 $settings('compare', 1);
 $settings('selection', 1);
-$settings('profiles', '[{"category":0,"attributes":{"name":"","cost":""},'
-    . '"rules":[{"attribute":"name","operator":"eq","value":"Blog QA Simple","label":"Test match"}]}]');
+$settings('profiles', '[{"category":0,"attributes":{"name":"","cost":"","sku":""},"rules":['
+    . '{"attribute":"sku","operator":"eq","value":"BLOG-QA-ACCESSORY","label":"Private SKU"},'
+    . '{"attribute":"name","operator":"eq","value":"Blog QA Simple","label":"Test match"},'
+    . '{"attribute":"name","operator":"eq","value":"Blog QA Missing","label":"No matching products"}]}]');
 $resources = $om->get(ResourceConnection::class);
 $db = $resources->getConnection();
 $catalog = $om->get(StorefrontProducts::class);
 $links = $om->get(Link::class);
 $db->beginTransaction();
 try {
-    // Make one real text attribute eligible and one private for this transaction only.
+    // Only the name is public. The SKU rule would match a real product if private fields leaked.
     $eav = $om->get(\Magento\Eav\Model\Config::class);
-    foreach (['name' => 1, 'cost' => 0] as $code => $public) {
+    foreach (['name' => 1, 'cost' => 0, 'sku' => 0] as $code => $public) {
         $db->update($resources->getTableName('catalog_eav_attribute'), [
             'is_visible_on_front' => $public, 'is_comparable' => 1,
         ], ['attribute_id = ?' => (int) $eav->getAttribute(Product::ENTITY, $code)->getId()]);
@@ -85,6 +87,12 @@ try {
     $check(count($details['rows']) === 1 && $details['rows'][0]['cells'][$target] === 'Blog QA Accessory',
         'public EAV attribute and hidden cost');
     $check(isset($details['matches'][$source]) && !isset($details['matches'][$target]), 'use case rule');
+    $check($details['criteria'] === [1 => ['label' => 'Test match', 'products' => [$source]]],
+        'finder must retain rule IDs and exclude private and unmatched rules');
+    $check($comparison->describe([$target], $storeId)['criteria'] === [], 'finder leaked a previous selection');
+    $settings('compare', 0);
+    $check($comparison->describe([$source, $target], $storeId)['criteria'] === [], 'finder when comparison is off');
+    $settings('compare', 1);
     foreach ([LinkType::LINK_TYPE_UPSELL, LinkType::LINK_TYPE_CROSSSELL] as $type) {
         $links->saveProductLinks($source, [$target => ['position' => 1], $hidden => ['position' => 2]], $type);
     }
@@ -113,4 +121,4 @@ try {
 } finally {
     $db->rollBack();
 }
-echo "Shopping comparison, use cases, offer revalidation and guest cart selections passed.\n";
+echo "Shopping comparison, finder criteria, use cases, offer revalidation and guest cart selections passed.\n";

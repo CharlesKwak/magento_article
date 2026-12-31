@@ -333,6 +333,82 @@
     display: none !important;
 }
 
+.blog-post-view .blog-guide-finder {
+    min-inline-size: 0;
+    margin: 0 0 var(--blog-space-4);
+    padding: var(--blog-space-4);
+    color: var(--blog-ink);
+    border: 1px solid var(--blog-line);
+    box-shadow: inset 0 0 0 3px var(--blog-surface);
+    font-size: var(--blog-type-sm);
+    line-height: 24px;
+}
+
+.blog-guide-finder legend {
+    width: auto;
+    padding-inline: var(--blog-space-2);
+    font: 600 var(--blog-type-md)/1.4 var(--blog-serif);
+}
+
+.blog-post-view .blog-guide-finder p {
+    margin: 0;
+    font-size: var(--blog-type-sm);
+}
+
+.blog-finder-options,
+.blog-finder-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--blog-space-2);
+    margin-block-start: var(--blog-space-3);
+}
+
+.blog-finder-options label {
+    display: flex;
+    align-items: center;
+    gap: var(--blog-space-2);
+    min-height: 44px;
+    min-width: 0;
+    padding: var(--blog-space-2) var(--blog-space-3);
+    border: 1px solid var(--blog-line);
+    border-radius: var(--blog-space-2);
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+.blog-finder-options input {
+    margin: 0;
+    flex: none;
+    accent-color: var(--blog-accent);
+}
+
+.blog-finder-options label:has(:checked) {
+    border-color: var(--blog-accent);
+    background: var(--blog-surface);
+}
+
+.blog-finder-options label:focus-within,
+.blog-finder-summary button:focus-visible {
+    outline: 3px solid var(--blog-accent);
+    outline-offset: 2px;
+}
+
+.blog-finder-summary {
+    justify-content: space-between;
+    font-weight: 600;
+}
+
+.blog-finder-summary button {
+    min-height: 44px;
+}
+
+.blog-post-view .blog-guide-finder [data-finder-scope] {
+    margin-top: var(--blog-space-2);
+    color: var(--blog-muted);
+    font-size: var(--blog-type-xs);
+}
+
 .blog-guide-reason,
 .blog-guide-offer span:first-child,
 .blog-guide-selection [data-item-result] {

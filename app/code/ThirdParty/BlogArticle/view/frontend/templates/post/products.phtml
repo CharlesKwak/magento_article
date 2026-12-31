@@ -9,6 +9,7 @@ if (!$items) {
 $postId = (int) $article->getPost()->getId();
 $preview = $article->isPreviewMode();
 $guide = $block->getGuide($items, $preview);
+$finder = $block->getFinder($items, $guide['criteria']);
 $names = array_column($items, 'name', 'id');
 $choices = [];
 if ($guide['selection']) {
@@ -27,6 +28,29 @@ if ($guide['selection']) {
 <section class="blog-related-products" data-mage-init='{"ThirdParty_BlogArticle/js/guide-shopping":{}}'
          <?php if (!$preview): ?>data-blog-post-id="<?= (int) $postId ?>"<?php endif; ?>>
     <h2><?= $block->escapeHtml(__('Related products')) ?></h2>
+    <?php if ($finder['labels']): ?>
+        <fieldset class="blog-guide-finder" hidden>
+            <legend><?= $block->escapeHtml(__('Find your match')) ?></legend>
+            <p><?= $block->escapeHtml(__('Show available products that meet all selected needs.')) ?></p>
+            <div class="blog-finder-options">
+                <?php foreach ($finder['labels'] as $token => $label): ?>
+                    <label>
+                        <input type="checkbox" value="<?= (int) $token ?>" autocomplete="off"/>
+                        <span><?= $block->escapeHtml($label) ?></span>
+                    </label>
+                <?php endforeach; ?>
+            </div>
+            <div class="blog-finder-summary">
+                <span role="status" aria-atomic="true"></span>
+                <button type="button" class="action secondary" disabled>
+                    <?= $block->escapeHtml(__('Clear filters')) ?>
+                </button>
+            </div>
+            <p data-finder-scope hidden>
+                <?= $block->escapeHtml(__('Filters affect these cards only. Comparison and cart choices stay unchanged.')) ?>
+            </p>
+        </fieldset>
+    <?php endif; ?>
     <ul class="blog-related-products-list">
         <?php foreach ($items as $item): ?>
             <?php
@@ -35,6 +59,9 @@ if ($guide['selection']) {
             $saleable = $product->isSaleable();
             ?>
             <li class="blog-product-card"
+                <?php if ($finder['labels']): ?>
+                    data-guide-fits="<?= $block->escapeHtmlAttr(implode(' ', $finder['tokens'][$item['id']] ?? [])) ?>"
+                <?php endif; ?>
                 <?php if (!$preview): ?>
                     data-blog-product-id="<?= (int) $item['id'] ?>"
                     data-blog-sku="<?= $block->escapeHtmlAttr($item['sku']) ?>"
